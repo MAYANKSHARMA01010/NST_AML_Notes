@@ -26,7 +26,8 @@ AML/
 │   └── sync_labs.sh                   # Upstream pull script for new assignments & questions
 ├── 01_Notes/                          # Lecture notes and foundational reference guides
 │   └── AML_Foundations_Lecture_0_Guide.pdf
-├── docs/                              # Beginner-friendly study guides ("Machine Learning Made Simple")
+├── docs/                              # Beginner-friendly study guides & master syllabus
+│   ├── 00_All_Worksheets_Topics_and_Key_Messages.md
 │   ├── 01_ML_Project_Lifecycle_EDA_and_Preprocessing.md
 │   ├── 02_ML_Project_Lifecycle_Feature_Engineering_and_Evaluation.md
 │   ├── 03_Simple_Linear_Regression_OLS.md
@@ -236,6 +237,8 @@ AML/
 ---
 
 ## Course Module Map
+
+> 📖 **Master Syllabus:** See [All Worksheets Topics, Subtopics & Key Messages](docs/00_All_Worksheets_Topics_and_Key_Messages.md) for a complete structured summary of every worksheet (Lectures 00–21).
 
 ### Module 0: Foundations — From Code to Learning
 *Transitioning from traditional rule-based software development to statistical learning. Data types, structured vs. unstructured data, learning paradigms (supervised, unsupervised, reinforcement), and core learning tasks.*
