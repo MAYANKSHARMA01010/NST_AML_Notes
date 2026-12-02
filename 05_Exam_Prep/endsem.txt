@@ -1,0 +1,30 @@
+Advanced Machine Learning – Examination Pattern
+
+Paper Pattern:
+The examination will be completely written-based. There will be no coding questions. The focus will be entirely on testing your conceptual understanding and theoretical knowledge of the Advanced Machine Learning course.
+
+Types of Questions:
+
+Multiple-Choice Questions (MCQs)
+True/False
+Match the Following
+Very Short Answer Questions
+Numerical Problems
+Derivations
+Weightage:
+Topics covered in lectures conducted after the Mid-Semester Examination will carry more weightage than those covered before the Mid-Semester Examination.
+
+Preparation Guidelines:
+You can practice questions from the Mid-Semester Examination, Contest 1, and the worksheets provided during the course.
+
+Additionally, I am sharing two PDFs containing question banks to help you prepare:
+
+1. MCQ Question Bank: Contains multiple-choice questions.
+2. Subjective and Numerical Question Bank: Contains subjective questions and numerical problems.
+
+Please use these question banks as additional resources for your examination preparation.
+
+All the best for your preparation!
+
+Regards 
+Shobhit Johri

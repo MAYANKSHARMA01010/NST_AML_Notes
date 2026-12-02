@@ -231,6 +231,10 @@ AML/
 │       └── solved/                    # Ready to solve in Jupyter with tracking
 │           ├── .ipynb_checkpoints/
 │           └── Lab_20_AML_Lab_KMeans_Clustering_Student_TODO.ipynb
+├── 05_Exam_Prep/                      # End-Semester exam pattern & practice question banks
+│   ├── AML_Practice_MCQs.pdf          # 50-question MCQ bank (Student Copy)
+│   ├── AML_Practice_Subjective.pdf    # Lectures 0–21: 29 subjective Qs + 15 numericals + key
+│   └── endsem.txt                     # Official End-Semester paper pattern & prep guidelines
 └── .upstream/                         # Hidden git mirror for aml_lab (used by sync_labs.sh)
 ```
 
@@ -495,6 +499,18 @@ AML/
 | Category | File | Description |
 | :--- | :--- | :--- |
 | **Worksheet** | [Worksheet_21_DBSCAN_and_Introduction_to_GMM.pdf](02_Worksheets/Worksheet_21_DBSCAN_and_Introduction_to_GMM.pdf) | Density-based clustering (DBSCAN) point types, algorithm, and soft clustering with GMM (Teacher Copy) |
+
+---
+
+## End-Semester Examination Prep (`05_Exam_Prep/`)
+
+*Completely written-based conceptual and theoretical assessment (no coding questions). Higher weightage is placed on post-Mid-Semester lectures.*
+
+| Resource | File | Description |
+| :--- | :--- | :--- |
+| **Exam Pattern & Guidelines** | [endsem.txt](05_Exam_Prep/endsem.txt) | Official paper pattern (MCQs, True/False, Match, Very Short Answer, Numericals, Derivations) & weightage notes |
+| **MCQ Question Bank** | [AML_Practice_MCQs.pdf](05_Exam_Prep/AML_Practice_MCQs.pdf) | 50-question Student Copy MCQ bank covering concepts, math, and code-reasoning outputs |
+| **Subjective & Numerical Bank** | [AML_Practice_Subjective.pdf](05_Exam_Prep/AML_Practice_Subjective.pdf) | Lectures 0–21 bank: 29 subjective questions (Parts A–D), 15 numerical problems (N1–N15), and Numerical Answer Key |
 
 ---
 
