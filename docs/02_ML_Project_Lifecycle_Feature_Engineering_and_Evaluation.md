@@ -1,12 +1,12 @@
 # Machine Learning Made Simple — Doc 2: The ML Project Lifecycle (Part 2)
-**Worksheet:** [Worksheet 02](file:///Users/mayanksharma/Downloads/AML/02_Worksheets/Worksheet_02_ML_Project_Lifecycle_Feature_Engineering_and_Evaluation.pdf)  
+**Worksheet:** [Worksheet 02](../02_Worksheets/Worksheet_02_ML_Project_Lifecycle_Feature_Engineering_and_Evaluation.pdf)  
 **Topics:** Data Splitting · Feature Engineering · Training & Gradient Descent · Evaluation Metrics · Deployment & Drift
 
 ---
 
 ## 🗺️ Where Are We in the Journey?
 
-In [Doc 1](file:///Users/mayanksharma/Downloads/AML/docs/01_ML_Project_Lifecycle_EDA_and_Preprocessing.md), we completed the first 4 steps:
+In [Doc 1](01_ML_Project_Lifecycle_EDA_and_Preprocessing.md), we completed the first 4 steps:
 1. Define the Problem
 2. Collect the Data
 3. Run EDA (Check our data)

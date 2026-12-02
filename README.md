@@ -36,7 +36,7 @@ AML/
 │   ├── 07_Regression_and_Classification_Evaluation_Metrics.md
 │   ├── 08_Polynomial_Regression_and_Assumptions.md
 │   └── 09_Bias_Variance_and_Tradeoff.md
-├── 02_Worksheets/                     # Theoretical & practical worksheets (Lectures 00 to 15)
+├── 02_Worksheets/                     # Theoretical & practical worksheets (Lectures 00 to 21)
 │   ├── Worksheet_00_Foundations_From_Code_to_Learning.pdf
 │   ├── Worksheet_01_ML_Project_Lifecycle_EDA_and_Preprocessing.pdf
 │   ├── Worksheet_02_ML_Project_Lifecycle_Feature_Engineering_and_Evaluation.pdf
@@ -52,11 +52,16 @@ AML/
 │   ├── Worksheet_12_Regularization_Ridge_and_Lasso.pdf
 │   ├── Worksheet_13_Time_Series_Analysis.pdf
 │   ├── Worksheet_14_MLE_and_Logistic_Regression.pdf
-│   └── Worksheet_15_Gradient_Descent_and_Multiclass_Classification.pdf
+│   ├── Worksheet_15_Gradient_Descent_and_Multiclass_Classification.pdf
+│   ├── Worksheet_16_Decision_Trees_Part_I_CART.pdf
+│   ├── Worksheet_17_Decision_Trees_Part_II_ID3_and_Pruning.pdf
+│   ├── Worksheet_18_Ensemble_Techniques_Part_1_Bagging_and_Random_Forest.pdf
+│   ├── Worksheet_19_Ensemble_Learning_Part_2_Boosting.pdf
+│   └── Worksheet_21_DBSCAN_and_Introduction_to_GMM.pdf
 ├── 03_HTML_Visualizations/            # Interactive browser-based learning explorables
 │   ├── Module_06_Gradient_Descent_Interactive_Lecture.html
 │   └── Module_07_Momentum_and_NAG_Interactive_Worksheet.html
-├── 04_Notebooks/                      # Hands-on Jupyter lab assignments (Labs 01 to 19)
+├── 04_Notebooks/                      # Hands-on Jupyter lab assignments (Labs 01 to 20)
 │   ├── Lab_01_EDA_and_Preprocessing/
 │   │   └── Lab_01_EDA_and_Preprocessing.ipynb
 │   ├── Lab_02_Feature_Engineering_and_Outliers/
@@ -213,12 +218,18 @@ AML/
 │   │   └── solved/                    # Ready to solve in Jupyter with tracking
 │   │       ├── .ipynb_checkpoints/
 │   │       └── Lab_18_Ensemble_Techniques_Student_TODO.ipynb
-│   └── Lab_19_Boosting_Algorithms/
+│   ├── Lab_19_Boosting_Algorithms/
+│   │   ├── raw/                       # Exact question from GitHub (untouched)
+│   │   │   └── Lecture_19_Boosting_Lab_Student.ipynb
+│   │   └── solved/                    # Ready to solve in Jupyter with tracking
+│   │       ├── .ipynb_checkpoints/
+│   │       └── Lecture_19_Boosting_Lab_Student.ipynb
+│   └── Lab_20_KMeans_Clustering/
 │       ├── raw/                       # Exact question from GitHub (untouched)
-│       │   └── Lecture_19_Boosting_Lab_Student.ipynb
+│       │   └── Lab_20_AML_Lab_KMeans_Clustering_Student_TODO.ipynb
 │       └── solved/                    # Ready to solve in Jupyter with tracking
 │           ├── .ipynb_checkpoints/
-│           └── Lecture_19_Boosting_Lab_Student.ipynb
+│           └── Lab_20_AML_Lab_KMeans_Clustering_Student_TODO.ipynb
 └── .upstream/                         # Hidden git mirror for aml_lab (used by sync_labs.sh)
 ```
 
@@ -426,6 +437,7 @@ AML/
 
 | Category | File | Description |
 | :--- | :--- | :--- |
+| **Worksheet** | [Worksheet_16_Decision_Trees_Part_I_CART.pdf](02_Worksheets/Worksheet_16_Decision_Trees_Part_I_CART.pdf) | Decision Trees Part I: learned rules and CART classification & regression (Teacher Copy) |
 | **Solved Notebook** | [Lab_16_Colab_Notebook_TODO.ipynb](04_Notebooks/Lab_16_Decision_Trees/solved/Lab_16_Colab_Notebook_TODO.ipynb) | Working student notebook: manual split calculation, DecisionTreeClassifier & Regressor on bike rental data |
 | **Raw Assignment** | [Lab_16 Raw Question](04_Notebooks/Lab_16_Decision_Trees/raw/) | Clean unmodified question set directly from upstream GitHub |
 
@@ -436,6 +448,7 @@ AML/
 
 | Category | File | Description |
 | :--- | :--- | :--- |
+| **Worksheet** | [Worksheet_17_Decision_Trees_Part_II_ID3_and_Pruning.pdf](02_Worksheets/Worksheet_17_Decision_Trees_Part_II_ID3_and_Pruning.pdf) | Decision Trees Part II: ID3 algorithm, information gain, and controlling tree size (Teacher Copy) |
 | **Solved Notebook** | [Lab_17_Student_TODO_Decision_Tree.ipynb](04_Notebooks/Lab_17_Decision_Trees_Pruning/solved/Lab_17_Student_TODO_Decision_Tree.ipynb) | Working student notebook: cost-complexity pruning path, parameter search, and validation comparisons |
 | **Raw Assignment** | [Lab_17 Raw Question](04_Notebooks/Lab_17_Decision_Trees_Pruning/raw/) | Clean unmodified question set directly from upstream GitHub |
 
@@ -446,6 +459,7 @@ AML/
 
 | Category | File | Description |
 | :--- | :--- | :--- |
+| **Worksheet** | [Worksheet_18_Ensemble_Techniques_Part_1_Bagging_and_Random_Forest.pdf](02_Worksheets/Worksheet_18_Ensemble_Techniques_Part_1_Bagging_and_Random_Forest.pdf) | Ensemble Techniques Part 1: combining predictions, bagging, and Random Forests (Teacher Copy) |
 | **Solved Notebook** | [Lab_18_Ensemble_Techniques_Student_TODO.ipynb](04_Notebooks/Lab_18_Ensemble_Techniques/solved/Lab_18_Ensemble_Techniques_Student_TODO.ipynb) | Working student notebook: voting, stacking, bagging, RF, Extra Trees, OOB evaluation, and UCI Rice classification |
 | **Raw Assignment** | [Lab_18 Raw Question](04_Notebooks/Lab_18_Ensemble_Techniques/raw/) | Clean unmodified question set directly from upstream GitHub |
 
@@ -456,8 +470,28 @@ AML/
 
 | Category | File | Description |
 | :--- | :--- | :--- |
+| **Worksheet** | [Worksheet_19_Ensemble_Learning_Part_2_Boosting.pdf](02_Worksheets/Worksheet_19_Ensemble_Learning_Part_2_Boosting.pdf) | Ensemble Learning Part 2: sequential boosting, AdaBoost, and Gradient Boosting (Teacher Copy) |
 | **Solved Notebook** | [Lecture_19_Boosting_Lab_Student.ipynb](04_Notebooks/Lab_19_Boosting_Algorithms/solved/Lecture_19_Boosting_Lab_Student.ipynb) | Working student notebook: stratified evaluation of AdaBoost, GradientBoostingClassifier, XGBoost, and CatBoost |
 | **Raw Assignment** | [Lab_19 Raw Question](04_Notebooks/Lab_19_Boosting_Algorithms/raw/) | Clean unmodified question set directly from upstream GitHub |
+
+---
+
+### Module 20: K-Means Clustering (Unsupervised Learning)
+*Centroid-based unsupervised clustering: objective function (Within-Cluster Sum of Squares / inertia), Lloyd's iterative assignment-update procedure, impact of feature scaling on Euclidean distance, Elbow method & Silhouette score for choosing $K$, and geometry limitations (non-convex clusters like moons).*
+
+| Category | File | Description |
+| :--- | :--- | :--- |
+| **Solved Notebook** | [Lab_20_AML_Lab_KMeans_Clustering_Student_TODO.ipynb](04_Notebooks/Lab_20_KMeans_Clustering/solved/Lab_20_AML_Lab_KMeans_Clustering_Student_TODO.ipynb) | Working student notebook: K-Means from scratch/scikit-learn, feature scaling, Elbow & Silhouette analysis on UCI Wine dataset |
+| **Raw Assignment** | [Lab_20 Raw Question](04_Notebooks/Lab_20_KMeans_Clustering/raw/) | Clean unmodified question set directly from upstream GitHub |
+
+---
+
+### Module 21: DBSCAN & Introduction to Gaussian Mixture Models (GMM)
+*Density-based spatial clustering and probabilistic soft clustering: core/border/noise point definitions ($\varepsilon$, `minPts`), reachability & density-connectivity, DBSCAN algorithm vs. K-Means on non-convex shapes, and Gaussian Mixture Models (soft assignments & EM intuition).*
+
+| Category | File | Description |
+| :--- | :--- | :--- |
+| **Worksheet** | [Worksheet_21_DBSCAN_and_Introduction_to_GMM.pdf](02_Worksheets/Worksheet_21_DBSCAN_and_Introduction_to_GMM.pdf) | Density-based clustering (DBSCAN) point types, algorithm, and soft clustering with GMM (Teacher Copy) |
 
 ---
 

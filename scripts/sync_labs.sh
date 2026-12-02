@@ -48,7 +48,8 @@ KNOWN_TOPICS = {
     16: "Decision_Trees",
     17: "Decision_Trees_Pruning",
     18: "Ensemble_Techniques",
-    19: "Boosting_Algorithms"
+    19: "Boosting_Algorithms",
+    20: "KMeans_Clustering"
 }
 
 # Scan for Lab directories in upstream (e.g. Lab_3, Lab_4, Lab 18, lab_19, etc.)

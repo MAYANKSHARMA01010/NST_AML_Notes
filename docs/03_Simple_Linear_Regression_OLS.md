@@ -1,6 +1,6 @@
 # Machine Learning Made Simple — Doc 3: Simple Linear Regression & Ordinary Least Squares (OLS)
-**Worksheet:** [Worksheet 03](file:///Users/mayanksharma/Downloads/AML/02_Worksheets/Worksheet_03_Simple_Linear_Regression_OLS_Teacher_Copy.pdf)  
-**Lab Assignment:** [Lab 03 Simple Linear Regression OLS](file:///Users/mayanksharma/Downloads/AML/04_Notebooks/Lab_03_Simple_Linear_Regression_OLS/solved/Lab_3_student_notebook.ipynb)  
+**Worksheet:** [Worksheet 03](../02_Worksheets/Worksheet_03_Simple_Linear_Regression_OLS_Teacher_Copy.pdf)  
+**Lab Assignment:** [Lab 03 Simple Linear Regression OLS](../04_Notebooks/Lab_03_Simple_Linear_Regression_OLS/solved/Lab_3_student_notebook.ipynb)  
 **Topics:** Supervised Learning · Straight-Line Models · The Infinite Candidate Lines Problem · Extension to 3D Planes · Residuals & Vertical Distances · Loss Functions (Signed vs. Absolute vs. Squared) · Closed-Form vs. Iterative Solutions · The Convex Error Surface · Full Derivations for Intercept $c$ and Slope $m$ · Hand Calculation Walkthrough · Outlier Sensitivity Analysis
 
 ---
@@ -8,8 +8,8 @@
 ## 🗺️ Where Are We in the Journey?
 
 In our previous documents, we mastered the overall project foundation:
-* [Doc 1](file:///Users/mayanksharma/Downloads/AML/docs/01_ML_Project_Lifecycle_EDA_and_Preprocessing.md): Problem Definition, Data Collection, EDA, and Preprocessing (scaling & encoding).
-* [Doc 2](file:///Users/mayanksharma/Downloads/AML/docs/02_ML_Project_Lifecycle_Feature_Engineering_and_Evaluation.md): Data Splitting (Train/Val/Test), Feature Engineering, Baselines, Evaluation Metrics, and Model Drift.
+* [Doc 1](01_ML_Project_Lifecycle_EDA_and_Preprocessing.md): Problem Definition, Data Collection, EDA, and Preprocessing (scaling & encoding).
+* [Doc 2](02_ML_Project_Lifecycle_Feature_Engineering_and_Evaluation.md): Data Splitting (Train/Val/Test), Feature Engineering, Baselines, Evaluation Metrics, and Model Drift.
 
 Now in **Doc 3**, we build our very first mathematical predictive model from scratch: **Simple Linear Regression (SLR)** using **Ordinary Least Squares (OLS)**!
 

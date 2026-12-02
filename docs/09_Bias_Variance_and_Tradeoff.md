@@ -1,7 +1,7 @@
 # Machine Learning Made Simple — Doc 9: Bias, Variance, and the Bias–Variance Tradeoff
-**Worksheet:** [Worksheet 09](file:///Users/mayanksharma/Downloads/AML/02_Worksheets/Worksheet_09_Bias_Variance_and_Tradeoff.pdf)  
-**Lab Assignment:** [Lab 09 Bias–Variance Tradeoff](file:///Users/mayanksharma/Downloads/AML/04_Notebooks/Lab_09_Bias_Variance_Tradeoff/solved/Lab_9_Bias_Variance.ipynb)  
-**Dataset:** [academic_outcomes.csv](file:///Users/mayanksharma/Downloads/AML/04_Notebooks/Lab_09_Bias_Variance_Tradeoff/solved/academic_outcomes.csv)  
+**Worksheet:** [Worksheet 09](../02_Worksheets/Worksheet_09_Bias_Variance_and_Tradeoff.pdf)  
+**Lab Assignment:** [Lab 09 Bias–Variance Tradeoff](../04_Notebooks/Lab_09_Bias_Variance_Tradeoff/solved/Lab_9_Bias_Variance.ipynb)  
+**Dataset:** [academic_outcomes.csv](../04_Notebooks/Lab_09_Bias_Variance_Tradeoff/solved/academic_outcomes.csv)  
 **Topics:** Signal vs. Noise ($Y = f(x) + \varepsilon$) · The Estimator as a Random Variable · The "God's-Eye View" Simulation · Underfitting (High Bias) vs. Overfitting (High Variance) · The Bias–Variance Tradeoff Curve · Mathematical Definitions of Bias and Variance · Complete Step-by-Step Bias–Variance Decomposition Proof ($\text{MSE} = \text{Bias}^2 + \text{Variance} + \sigma^2$) · The Dartboard Analogy · Theory vs. Real World · Practical Diagnosis via Train/Val Splits · $K$-Fold Cross-Validation as a Stability Meter · Learning Curves (Diagnosing Bias vs. Variance) · Comprehensive Treatment Guide · Worked Practice Problems (P1–P4)
 
 ---
@@ -9,10 +9,10 @@
 ## 🗺️ Where Are We in the Journey?
 
 In our previous documents:
-* [Doc 3](file:///Users/mayanksharma/Downloads/AML/docs/03_Simple_Linear_Regression_OLS.md) & [Doc 4](file:///Users/mayanksharma/Downloads/AML/docs/04_Multiple_Linear_Regression_OLS.md): Closed-form OLS solutions for linear regression.
-* [Doc 5](file:///Users/mayanksharma/Downloads/AML/docs/05_Batch_Gradient_Descent_MLR.md) & [Doc 6](file:///Users/mayanksharma/Downloads/AML/docs/06_Stochastic_and_MiniBatch_Gradient_Descent.md): Iterative optimization (Batch, Mini-Batch, and Stochastic Gradient Descent).
-* [Doc 7](file:///Users/mayanksharma/Downloads/AML/docs/07_Regression_and_Classification_Evaluation_Metrics.md): Quantitative evaluation metrics (MAE, RMSE, $R^2$, Confusion Matrices).
-* [Doc 8](file:///Users/mayanksharma/Downloads/AML/docs/08_Polynomial_Regression_and_Assumptions.md): Transforming linear models into flexible curves via polynomial feature maps ($\phi(x) = [x, x^2, \dots, x^d]$) and validating linear assumptions.
+* [Doc 3](03_Simple_Linear_Regression_OLS.md) & [Doc 4](04_Multiple_Linear_Regression_OLS.md): Closed-form OLS solutions for linear regression.
+* [Doc 5](05_Batch_Gradient_Descent_MLR.md) & [Doc 6](06_Stochastic_and_MiniBatch_Gradient_Descent.md): Iterative optimization (Batch, Mini-Batch, and Stochastic Gradient Descent).
+* [Doc 7](07_Regression_and_Classification_Evaluation_Metrics.md): Quantitative evaluation metrics (MAE, RMSE, $R^2$, Confusion Matrices).
+* [Doc 8](08_Polynomial_Regression_and_Assumptions.md): Transforming linear models into flexible curves via polynomial feature maps ($\phi(x) = [x, x^2, \dots, x^d]$) and validating linear assumptions.
 
 In Doc 8, we discovered a dangerous double-edged sword: **increasing the polynomial degree lets our model fit virtually any curvy dataset, but setting the degree too high makes the model go wild, memorizing random noise.**
 
@@ -606,7 +606,7 @@ A **Learning Curve** plots the Training Error and Validation Error as a function
 
 # PART IV: CODE WALKTHROUGH (LAB 09 INSIGHTS)
 
-In [Lab 09](file:///Users/mayanksharma/Downloads/AML/04_Notebooks/Lab_09_Bias_Variance_Tradeoff/solved/Lab_9_Bias_Variance.ipynb), we implement both the controlled theoretical experiment and the real-world diagnosis.
+In [Lab 09](../04_Notebooks/Lab_09_Bias_Variance_Tradeoff/solved/Lab_9_Bias_Variance.ipynb), we implement both the controlled theoretical experiment and the real-world diagnosis.
 
 ### 1. Controlled Experiment: Estimating Empirical Bias & Variance
 ```python

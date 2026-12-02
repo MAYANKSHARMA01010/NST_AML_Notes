@@ -1,6 +1,6 @@
 # Machine Learning Made Simple — Doc 4: Multiple Linear Regression & The Normal Equation (OLS)
-**Worksheet:** [Worksheet 04](file:///Users/mayanksharma/Downloads/AML/02_Worksheets/Worksheet_04_Multiple_Linear_Regression_OLS.pdf)  
-**Lab Assignment:** [Lab 04 Multiple Linear Regression OLS](file:///Users/mayanksharma/Downloads/AML/04_Notebooks/Lab_04_Multiple_Linear_Regression_OLS/solved/Lab_4_student_notebook.ipynb)  
+**Worksheet:** [Worksheet 04](../02_Worksheets/Worksheet_04_Multiple_Linear_Regression_OLS.pdf)  
+**Lab Assignment:** [Lab 04 Multiple Linear Regression OLS](../04_Notebooks/Lab_04_Multiple_Linear_Regression_OLS/solved/Lab_4_student_notebook.ipynb)  
 **Topics:** Multiple Features & Hyperplanes · The Design Matrix $\mathbf{X}$ · The Bias Trick (Column of 1s) · Vectorizing Predictions $\mathbf{\hat{y}} = \mathbf{X}\boldsymbol{\beta}$ · Residual Vectors & Loss as $\mathbf{e}^T \mathbf{e}$ · Expanding the Loss Function · Matrix Calculus Identities (Constant, Linear, Quadratic Forms) · Full Derivation of the Normal Equation · The Closed-Form Solution $\boldsymbol{\beta}^* = (\mathbf{X}^T \mathbf{X})^{-1}\mathbf{X}^T \mathbf{y}$ · Multicollinearity & Invertibility · Computational Complexity $O(m^3)$ · Complete $3 \times 3$ Hand Calculation Walkthrough · SLR vs. MLR Deep Comparison
 
 ---
@@ -8,9 +8,9 @@
 ## 🗺️ Where Are We in the Journey?
 
 In our previous documents:
-* [Doc 1](file:///Users/mayanksharma/Downloads/AML/docs/01_ML_Project_Lifecycle_EDA_and_Preprocessing.md): Problem Definition, Data Collection, EDA, and Preprocessing.
-* [Doc 2](file:///Users/mayanksharma/Downloads/AML/docs/02_ML_Project_Lifecycle_Feature_Engineering_and_Evaluation.md): Data Splitting, Feature Engineering, Evaluation Metrics, and Model Drift.
-* [Doc 3](file:///Users/mayanksharma/Downloads/AML/docs/03_Simple_Linear_Regression_OLS.md): Simple Linear Regression with **one feature ($x$)**, deriving slope $m$ and intercept $c$ using standard calculus.
+* [Doc 1](01_ML_Project_Lifecycle_EDA_and_Preprocessing.md): Problem Definition, Data Collection, EDA, and Preprocessing.
+* [Doc 2](02_ML_Project_Lifecycle_Feature_Engineering_and_Evaluation.md): Data Splitting, Feature Engineering, Evaluation Metrics, and Model Drift.
+* [Doc 3](03_Simple_Linear_Regression_OLS.md): Simple Linear Regression with **one feature ($x$)**, deriving slope $m$ and intercept $c$ using standard calculus.
 
 Now in **Doc 4**, we graduate to the real world: **Multiple Linear Regression (MLR)**!  
 In real problems, a single feature is rarely enough. A student's stipend depends on CGPA, IQ, coding projects, and internship experience. An apartment's rent depends on square footage, bedrooms, floor number, and distance to the metro.

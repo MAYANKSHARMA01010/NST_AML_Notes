@@ -1,6 +1,6 @@
 # Machine Learning Made Simple — Doc 5: Batch Gradient Descent for Multiple Linear Regression
-**Worksheet:** [Worksheet 05](file:///Users/mayanksharma/Downloads/AML/02_Worksheets/Worksheet_05_Batch_Gradient_Descent_MLR.pdf)  
-**Lab Assignment:** [Lab 05 Batch Gradient Descent MLR](file:///Users/mayanksharma/Downloads/AML/04_Notebooks/Lab_05_Batch_Gradient_Descent_MLR/solved/Lab_5_Final_BGD_MLR_student_todo.ipynb)  
+**Worksheet:** [Worksheet 05](../02_Worksheets/Worksheet_05_Batch_Gradient_Descent_MLR.pdf)  
+**Lab Assignment:** [Lab 05 Batch Gradient Descent MLR](../04_Notebooks/Lab_05_Batch_Gradient_Descent_MLR/solved/Lab_5_Final_BGD_MLR_student_todo.ipynb)  
 **Topics:** Why OLS Fails at Scale · Geometric Meaning of the Gradient · Downhill Optimization Analogy · The Gradient Descent Update Rule · Simultaneous vs. Sequential Updates · Vectorizing the MSE Loss · Step-by-Step Gradient Derivation $\nabla L = \frac{2}{n}\mathbf{X}^T(\mathbf{X}\boldsymbol{\theta} - \mathbf{y})$ · Complete By-Hand Epoch Calculation · Feature Scale Imbalance & Need for Standardization · Epochs & The Full Training Loop · Learning Rate Dynamics (Too Small vs. Too Large vs. Just Right) · Validation-Based Hyperparameter Tuning · Advantages & Disadvantages of Batch GD
 
 ---
@@ -8,10 +8,10 @@
 ## 🗺️ Where Are We in the Journey?
 
 In our previous documents:
-* [Doc 1](file:///Users/mayanksharma/Downloads/AML/docs/01_ML_Project_Lifecycle_EDA_and_Preprocessing.md): Problem Framing, Data Collection, EDA, and Preprocessing.
-* [Doc 2](file:///Users/mayanksharma/Downloads/AML/docs/02_ML_Project_Lifecycle_Feature_Engineering_and_Evaluation.md): Data Splitting, Feature Engineering, Evaluation Metrics, and Model Drift.
-* [Doc 3](file:///Users/mayanksharma/Downloads/AML/docs/03_Simple_Linear_Regression_OLS.md): Simple Linear Regression with 1 feature, deriving slope $m$ and intercept $c$.
-* [Doc 4](file:///Users/mayanksharma/Downloads/AML/docs/04_Multiple_Linear_Regression_OLS.md): Multiple Linear Regression, matrix calculus, and the closed-form Normal Equation: $\boldsymbol{\beta}^* = (\mathbf{X}^T \mathbf{X})^{-1}\mathbf{X}^T \mathbf{y}$.
+* [Doc 1](01_ML_Project_Lifecycle_EDA_and_Preprocessing.md): Problem Framing, Data Collection, EDA, and Preprocessing.
+* [Doc 2](02_ML_Project_Lifecycle_Feature_Engineering_and_Evaluation.md): Data Splitting, Feature Engineering, Evaluation Metrics, and Model Drift.
+* [Doc 3](03_Simple_Linear_Regression_OLS.md): Simple Linear Regression with 1 feature, deriving slope $m$ and intercept $c$.
+* [Doc 4](04_Multiple_Linear_Regression_OLS.md): Multiple Linear Regression, matrix calculus, and the closed-form Normal Equation: $\boldsymbol{\beta}^* = (\mathbf{X}^T \mathbf{X})^{-1}\mathbf{X}^T \mathbf{y}$.
 
 In Doc 4, we saw that the closed-form solution has a fatal flaw: **inverting $\mathbf{X}^T \mathbf{X}$ takes $O(m^3)$ operations**. When you have 10,000 or 100,000 features, inverting the matrix runs out of memory and takes days or weeks! Furthermore, if two features are collinear, the matrix cannot be inverted at all!
 

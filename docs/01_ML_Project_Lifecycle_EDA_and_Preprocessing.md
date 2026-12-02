@@ -1,5 +1,5 @@
 # Machine Learning Made Simple — Doc 1: The ML Project Lifecycle (Part 1)
-**Worksheet:** [Worksheet 01](file:///Users/mayanksharma/Downloads/AML/02_Worksheets/Worksheet_01_ML_Project_Lifecycle_EDA_and_Preprocessing.pdf)  
+**Worksheet:** [Worksheet 01](../02_Worksheets/Worksheet_01_ML_Project_Lifecycle_EDA_and_Preprocessing.pdf)  
 **Topics:** Problem Definition · Data Collection · EDA (Checking Your Data) · Preprocessing (Cleaning & Preparing Data)
 
 ---

@@ -1,7 +1,7 @@
 # Machine Learning Made Simple — Doc 6: Stochastic & Mini-Batch Gradient Descent
-**Worksheet:** [Worksheet 06](file:///Users/mayanksharma/Downloads/AML/02_Worksheets/Worksheet_06_Stochastic_and_MiniBatch_Gradient_Descent.pdf)  
-**Lab Assignment:** [Lab 06 MiniBatch SGD MLR](file:///Users/mayanksharma/Downloads/AML/04_Notebooks/Lab_06_MiniBatch_SGD_MLR/solved/Lab_6_Final_BGD_MLR_student_todo.ipynb)  
-**Interactive Visualizer:** [Module 06 Gradient Descent Visualizer](file:///Users/mayanksharma/Downloads/AML/03_HTML_Visualizations/Module_06_Gradient_Descent_Interactive_Lecture.html)  
+**Worksheet:** [Worksheet 06](../02_Worksheets/Worksheet_06_Stochastic_and_MiniBatch_Gradient_Descent.pdf)  
+**Lab Assignment:** [Lab 06 MiniBatch SGD MLR](../04_Notebooks/Lab_06_MiniBatch_SGD_MLR/solved/Lab_6_Final_BGD_MLR_student_todo.ipynb)  
+**Interactive Visualizer:** [Module 06 Gradient Descent Visualizer](../03_HTML_Visualizations/Module_06_Gradient_Descent_Interactive_Lecture.html)  
 **Topics:** The Waiting Problem of Batch GD · 5 Real-World Limitations of BGD · Stochastic Gradient Descent (SGD) · Shuffling and Order Randomization · Mathematical Derivations of Sample Gradients · Visualizing the Parameter Plane ($\theta_0 - \theta_1$) · Complete Step-by-Step Dry Run (BGD vs. SGD vs. Mini-Batch) · Pseudocode Comparison · Why Gradient Noise Helps Non-Convex Losses · The Goldilocks Compromise: Mini-Batch Gradient Descent · GPU Parallelism & Powers of 2 · Uneven Mini-Batch Splits · Comprehensive 3-Way Comparison Table
 
 ---
@@ -9,9 +9,9 @@
 ## 🗺️ Where Are We in the Journey?
 
 In our previous documents:
-* [Doc 3](file:///Users/mayanksharma/Downloads/AML/docs/03_Simple_Linear_Regression_OLS.md): Simple Linear Regression with 1 feature.
-* [Doc 4](file:///Users/mayanksharma/Downloads/AML/docs/04_Multiple_Linear_Regression_OLS.md): Multiple Linear Regression and the closed-form Normal Equation: $\boldsymbol{\beta}^* = (\mathbf{X}^T \mathbf{X})^{-1}\mathbf{X}^T \mathbf{y}$.
-* [Doc 5](file:///Users/mayanksharma/Downloads/AML/docs/05_Batch_Gradient_Descent_MLR.md): Batch Gradient Descent (BGD), taking iterative downhill steps using the entire dataset: $\boldsymbol{\theta}_{\text{new}} = \boldsymbol{\theta}_{\text{old}} - \alpha \frac{2}{n}\mathbf{X}^T(\mathbf{X}\boldsymbol{\theta} - \mathbf{y})$.
+* [Doc 3](03_Simple_Linear_Regression_OLS.md): Simple Linear Regression with 1 feature.
+* [Doc 4](04_Multiple_Linear_Regression_OLS.md): Multiple Linear Regression and the closed-form Normal Equation: $\boldsymbol{\beta}^* = (\mathbf{X}^T \mathbf{X})^{-1}\mathbf{X}^T \mathbf{y}$.
+* [Doc 5](05_Batch_Gradient_Descent_MLR.md): Batch Gradient Descent (BGD), taking iterative downhill steps using the entire dataset: $\boldsymbol{\theta}_{\text{new}} = \boldsymbol{\theta}_{\text{old}} - \alpha \frac{2}{n}\mathbf{X}^T(\mathbf{X}\boldsymbol{\theta} - \mathbf{y})$.
 
 In Doc 5, we solved the feature-scaling bottleneck ($O(m^3)$) of OLS. But Batch Gradient Descent introduces a massive new problem:
 **What if our dataset has 10,000,000 rows?**

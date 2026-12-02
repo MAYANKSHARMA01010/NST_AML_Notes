@@ -1,6 +1,6 @@
 # Machine Learning Made Simple — Doc 8: Polynomial Regression & The 5 Assumptions of Linear Regression
-**Worksheet:** [Worksheet 08](file:///Users/mayanksharma/Downloads/AML/02_Worksheets/Worksheet_08_Polynomial_Regression_and_Assumptions.pdf)  
-**Lab Assignment:** [Lab 08 Polynomial Regression](file:///Users/mayanksharma/Downloads/AML/04_Notebooks/Lab_08_Polynomial_Regression/solved/Poly_using_gradient_final.ipynb)  
+**Worksheet:** [Worksheet 08](../02_Worksheets/Worksheet_08_Polynomial_Regression_and_Assumptions.pdf)  
+**Lab Assignment:** [Lab 08 Polynomial Regression](../04_Notebooks/Lab_08_Polynomial_Regression/solved/Poly_using_gradient_final.ipynb)  
 **Topics:** Failure of a Straight Line on Curved Data · Feature Transformation ($\phi(x) = (x, x^2)$) · Why Polynomial Regression is Still a "Linear" Model · The 3D Mental Model (A Curve Becomes a Plane) · Higher-Degree Polynomials & Degree-vs-Flexibility · The Overfitting Danger · Why Assumptions Matter (Inference vs. Prediction) · Assumption 1: Linearity · Assumption 2: Normality of Residuals · Assumption 3: Homoscedasticity vs. Heteroscedasticity · Assumption 4: Independence & Autocorrelation · Assumption 5: Multicollinearity · Proof of Singularity in $(\mathbf{X}^T \mathbf{X})$ · Comprehensive Diagnostic & Fix Guide
 
 ---
@@ -8,9 +8,9 @@
 ## 🗺️ Where Are We in the Journey?
 
 In our previous documents:
-* [Doc 3](file:///Users/mayanksharma/Downloads/AML/docs/03_Simple_Linear_Regression_OLS.md) & [Doc 4](file:///Users/mayanksharma/Downloads/AML/docs/04_Multiple_Linear_Regression_OLS.md): Fitting straight lines and hyperplanes using Ordinary Least Squares (OLS).
-* [Doc 5](file:///Users/mayanksharma/Downloads/AML/docs/05_Batch_Gradient_Descent_MLR.md) & [Doc 6](file:///Users/mayanksharma/Downloads/AML/docs/06_Stochastic_and_MiniBatch_Gradient_Descent.md): Iterative optimization (Batch, Stochastic, and Mini-Batch Gradient Descent).
-* [Doc 7](file:///Users/mayanksharma/Downloads/AML/docs/07_Regression_and_Classification_Evaluation_Metrics.md): Judging model performance using MAE, RMSE, $R^2$, Adjusted $R^2$, and Confusion Matrices.
+* [Doc 3](03_Simple_Linear_Regression_OLS.md) & [Doc 4](04_Multiple_Linear_Regression_OLS.md): Fitting straight lines and hyperplanes using Ordinary Least Squares (OLS).
+* [Doc 5](05_Batch_Gradient_Descent_MLR.md) & [Doc 6](06_Stochastic_and_MiniBatch_Gradient_Descent.md): Iterative optimization (Batch, Stochastic, and Mini-Batch Gradient Descent).
+* [Doc 7](07_Regression_and_Classification_Evaluation_Metrics.md): Judging model performance using MAE, RMSE, $R^2$, Adjusted $R^2$, and Confusion Matrices.
 
 Up to this point, we have assumed that a straight line or flat plane can model the data.  
 **But what if the real world is curved?**

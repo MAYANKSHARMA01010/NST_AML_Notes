@@ -1,6 +1,6 @@
 # Machine Learning Made Simple — Doc 7: Regression & Classification Evaluation Metrics
-**Worksheet:** [Worksheet 07](file:///Users/mayanksharma/Downloads/AML/02_Worksheets/Worksheet_07_Regression_and_Classification_Evaluation_Metrics.pdf)  
-**Lab Assignment:** [Lab 07 Student Performance and Placement](file:///Users/mayanksharma/Downloads/AML/04_Notebooks/Lab_07_Student_Performance_and_Placement/solved/lab_7_St_c.ipynb)  
+**Worksheet:** [Worksheet 07](../02_Worksheets/Worksheet_07_Regression_and_Classification_Evaluation_Metrics.pdf)  
+**Lab Assignment:** [Lab 07 Student Performance and Placement](../04_Notebooks/Lab_07_Student_Performance_and_Placement/solved/lab_7_St_c.ipynb)  
 **Topics:** Training Loss vs. Evaluation Metrics · Signed Residuals · Error-Magnitude Metrics (MAE, MAPE, MSE, RMSE) · $R^2$ Score from the Mean-Only Baseline (TSS, RSS) · Why $R^2$ Is Not "Accuracy" · Overfitting & The Adjusted $R^2$ Penalty · The Bridge to Classification · Why Accuracy Fails on Imbalanced Data · The Confusion Matrix (Scikit-Learn Standard) · Precision, Recall / Sensitivity, and the F1 Score · The Precision-Recall Trade-off · Multiclass Aggregation (Macro, Weighted, Micro Averages) · Decision-Driven Metric Selection Matrix
 
 ---
@@ -8,8 +8,8 @@
 ## 🗺️ Where Are We in the Journey?
 
 In our previous documents:
-* [Doc 3](file:///Users/mayanksharma/Downloads/AML/docs/03_Simple_Linear_Regression_OLS.md) & [Doc 4](file:///Users/mayanksharma/Downloads/AML/docs/04_Multiple_Linear_Regression_OLS.md): Closed-form Ordinary Least Squares regression for single and multiple features.
-* [Doc 5](file:///Users/mayanksharma/Downloads/AML/docs/05_Batch_Gradient_Descent_MLR.md) & [Doc 6](file:///Users/mayanksharma/Downloads/AML/docs/06_Stochastic_and_MiniBatch_Gradient_Descent.md): First-order optimization engines (Batch GD, Stochastic GD, and Mini-Batch GD).
+* [Doc 3](03_Simple_Linear_Regression_OLS.md) & [Doc 4](04_Multiple_Linear_Regression_OLS.md): Closed-form Ordinary Least Squares regression for single and multiple features.
+* [Doc 5](05_Batch_Gradient_Descent_MLR.md) & [Doc 6](06_Stochastic_and_MiniBatch_Gradient_Descent.md): First-order optimization engines (Batch GD, Stochastic GD, and Mini-Batch GD).
 
 We have built models, computed gradients, and converged to optimal weights.  
 **Now comes the critical question: How do we know if our trained model is actually good?**
