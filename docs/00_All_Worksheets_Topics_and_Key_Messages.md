@@ -1,6 +1,6 @@
 # Advanced Machine Learning (AML) End-Semester Study Guide
 
-Jump to [YouTube links by topic](#youtube-by-topic) or use the topic index for all 21 worksheets and Lab 20. Each topic lists its subtopics, key ideas, three language options for YouTube, and a written practice task.
+Jump to [YouTube links by topic](#youtube-by-topic) or use the topic index for all **22 worksheets** (Lectures 00–21) and Lab 20. Each topic lists its subtopics, key ideas, three language options for YouTube, and a written practice task.
 
 ---
 
@@ -81,7 +81,7 @@ Choose a language and open the video title. Click the topic name for subtopics, 
 | [Worksheet 17](../02_Worksheets/Worksheet_17_Decision_Trees_Part_II_ID3_and_Pruning.pdf) | [**Decision Trees Part II (ID3 & Pruning)**](#topic-17) | Shannon Entropy, Information Gain, CART vs. ID3, Overfitting, Pre-Pruning & Post-Pruning ($\alpha$) |
 | [Worksheet 18](../02_Worksheets/Worksheet_18_Ensemble_Techniques_Part_1_Bagging_and_Random_Forest.pdf) | [**Ensemble Techniques Part 1**](#topic-18) | Hard/Soft Voting, Stacking (OOF), Bagging, Random Forest, Out-of-Bag (OOB), Extra Trees |
 | [Worksheet 19](../02_Worksheets/Worksheet_19_Ensemble_Learning_Part_2_Boosting.pdf) | [**Ensemble Learning Part 2 (Boosting)**](#topic-19) | Sequential Residual Corrections, Gradient Boosting (Regression & Classification), Log-Odds & Newton Step |
-| *Module 20 (Lab Only)* | [**K-Means Clustering**](#topic-20) | *Covered in [Lab 20 Notebook](../04_Notebooks/Lab_20_KMeans_Clustering/solved/Lab_20_AML_Lab_KMeans_Clustering_Student_TODO.ipynb) (Lab 20 is the local course source)* |
+| [Worksheet 20](../02_Worksheets/Worksheet_20_KMeans_Clustering.pdf) | [**K-Means Clustering**](#topic-20) | Unsupervised Map, WCSS, Lloyd's Algorithm, Elbow & Silhouette ($S_i$), Drawbacks, K-Means++ |
 | [Worksheet 21](../02_Worksheets/Worksheet_21_DBSCAN_and_Introduction_to_GMM.pdf) | [**DBSCAN & Introduction to GMM**](#topic-21) | Core/Border/Noise Points, $(\varepsilon, \text{MinPts})$, Density Reachability/Connectivity, Hard vs. Soft Clustering |
 
 ---
@@ -690,24 +690,29 @@ Choose a language and open the video title. Click the topic name for subtopics, 
 ---
 
 <a id="topic-20"></a>
-### Module 20: K-Means Clustering *(Lab notebook)*
-**File:** [Lab_20_AML_Lab_KMeans_Clustering_Student_TODO.ipynb](../04_Notebooks/Lab_20_KMeans_Clustering/solved/Lab_20_AML_Lab_KMeans_Clustering_Student_TODO.ipynb)
+### Worksheet 20: K-Means Clustering
+**File:** [Worksheet_20_KMeans_Clustering.pdf](../02_Worksheets/Worksheet_20_KMeans_Clustering.pdf) · **Lab:** [Lab_20_AML_Lab_KMeans_Clustering_Student_TODO.ipynb](../04_Notebooks/Lab_20_KMeans_Clustering/solved/Lab_20_AML_Lab_KMeans_Clustering_Student_TODO.ipynb)
 
-**Written practice.** Assign points, recompute centroids and inertia, and choose a K from elbow and silhouette evidence. Subjective Q28 and the Lab 20 worked exercises.
+**Written practice.** Run two rounds of Lloyd's algorithm on a 2D dataset (computing squared distances, means, and WCSS), compute point Silhouette scores $S_i = \frac{b_i - a_i}{\max(a_i, b_i)}$, and trace one K-Means++ probabilistic centroid draw. Subjective Q28 and Lab 20 exercises.
 
 - **English** — [StatQuest · K-Means Clustering](https://youtu.be/4b5d3muPQmA)
 - **Hindi** — [Gate Smashers · K-Means Numerical Example](https://youtu.be/5FpsGnkbEpM)
 - **Hinglish** — [CampusX · K-Means Geometric Intuition](https://youtu.be/5shTLzwAdEc)
 
 - **Topics & Subtopics:**
-  - **Part 1 — Unsupervised Problem & UCI Wine Recognition Dataset**
-  - **Part 2 — K-Means Algorithm & Initialization** (Lloyd's iterative assignment-update loop, random initialization vs. K-Means++, centroid trajectories)
-  - **Part 3 — Why Feature Scaling Matters** (Euclidean distance sensitivity)
-  - **Part 4–6 — Model Fitting & Choosing $K$** (Elbow Method / inertia WCSS and Silhouette Analysis)
-  - **Part 7 — High-Dimensional Visualization via PCA**
-  - **Part 8 — Limitations & Failure Cases** (non-convex / moon-shaped clusters motivating density-based clustering)
+  - **1. Unsupervised Learning & Task Map:** Removing target $y$; Clustering, Association, Dimensionality Reduction, Anomaly Detection, Language Modeling
+  - **2–3. Clusters, Centroids & WCSS:** Coordinate-wise mean centroids; squared Euclidean distance & Within-Cluster Sum of Squares ($\text{WCSS} = \sum_{k=1}^K \sum_{x_i \in C_k} \|x_i - \mu_k\|^2$)
+  - **4. Objective & Three Rules for Valid Groups:** No overlap ($C_i \cap C_j = \emptyset$), complete assignment ($\bigcup C_k = X$), non-empty clusters ($C_k \ne \emptyset$); NP-hardness & local minima
+  - **5–7. Lloyd's Algorithm & 2D Dry Run:** Initialize $\to$ Assign nearest centroid $\to$ Update means $\to$ Repeat until convergence; multi-round worked trace ($\text{WCSS}: 153 \to 56 \to 34.4 \to 8$)
+  - **8. Choosing $K$ — The Elbow Method:** Plotting WCSS (inertia) vs. $K$, interpreting bends, why $K=n$ ($\text{WCSS}=0$) is useless, unclear elbows
+  - **9–10. Geometry & Misleading Cases:** Favorable conditions (compact/round, clear gaps, comparable size & spread) vs. failures (curved clusters, outliers pulling means, unscaled features, hard membership, irrelevant dimensions)
+  - **11–12. Silhouette Score:** Cohesion $a_i$ & separation $b_i$ (point-to-point distances, not centroids); $S_i = \frac{b_i - a_i}{\max(a_i, b_i)} \in [-1, 1]$; interpreting sign & comparing WCSS vs. Silhouette
+  - **13–14. Initialization Sensitivity & Eight Drawbacks:** Different starts reaching different local optima; tying all 8 drawbacks to Euclidean distance, arithmetic mean, and local updates
+  - **15. K-Means++ Initialization:** Uniform first centroid, squared-distance sampling $P(x_i) = \frac{D(x_i)^2}{\sum_j D(x_j)^2}$, worked probability table
 - **Key Messages & Takeaways:**
-  - K-Means minimizes within-cluster squared Euclidean distance (inertia), making **feature scaling** and **smart initialization (K-Means++)** critical—and causing it to fail on non-convex or ring-shaped clusters.
+  - Lloyd's algorithm alternates assignment and mean updates to decrease WCSS monotonically, but converges only to a **local** optimum—inspect clusters directly rather than trusting low WCSS alone.
+  - **K-Means++** fixes initialization sensitivity by spreading starting centers probabilistically, but does *not* choose $K$ or fix non-convex shapes, outlier sensitivity, or scale dominance.
+  - WCSS measures spread around centroids while Silhouette compares point-to-point cohesion vs. separation; a lower WCSS run does not automatically have a higher Silhouette score.
 
 ---
 

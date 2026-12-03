@@ -58,6 +58,7 @@ AML/
 │   ├── Worksheet_17_Decision_Trees_Part_II_ID3_and_Pruning.pdf
 │   ├── Worksheet_18_Ensemble_Techniques_Part_1_Bagging_and_Random_Forest.pdf
 │   ├── Worksheet_19_Ensemble_Learning_Part_2_Boosting.pdf
+│   ├── Worksheet_20_KMeans_Clustering.pdf
 │   └── Worksheet_21_DBSCAN_and_Introduction_to_GMM.pdf
 ├── 03_HTML_Visualizations/            # Interactive browser-based learning explorables
 │   ├── Module_06_Gradient_Descent_Interactive_Lecture.html
@@ -488,6 +489,7 @@ AML/
 
 | Category | File | Description |
 | :--- | :--- | :--- |
+| **Worksheet** | [Worksheet_20_KMeans_Clustering.pdf](02_Worksheets/Worksheet_20_KMeans_Clustering.pdf) | Unsupervised learning map, WCSS, Lloyd's algorithm, Elbow & Silhouette, drawbacks, and K-Means++ (Teacher Copy) |
 | **Solved Notebook** | [Lab_20_AML_Lab_KMeans_Clustering_Student_TODO.ipynb](04_Notebooks/Lab_20_KMeans_Clustering/solved/Lab_20_AML_Lab_KMeans_Clustering_Student_TODO.ipynb) | Working student notebook: K-Means from scratch/scikit-learn, feature scaling, Elbow & Silhouette analysis on UCI Wine dataset |
 | **Raw Assignment** | [Lab_20 Raw Question](04_Notebooks/Lab_20_KMeans_Clustering/raw/) | Clean unmodified question set directly from upstream GitHub |
 
