@@ -1,0 +1,1212 @@
+[
+  {
+    "stem": "Contest_01_2026_Quiz_Solutions",
+    "title": "Contest 1 - 2024 Batch",
+    "date": "25 September 2026",
+    "source": "https://my.newtonschool.co/course/hw9744p7cdhu/assessment/bsny397f77pj",
+    "questions": [
+      {
+        "number": 1,
+        "prompt_html": "<div><span><span><p>For symmetric values <span> x∈{-2,-1,0,1,2} </span> and target <span> y=x^2 </span>, the Pearson correlation between <span> x </span> and <span> y </span> is zero. What conclusion is justified?</p></span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>Zero Pearson correlation can miss a strong nonlinear relationship, so <span> x </span> should not be discarded without further validation.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>The target is independent of <span> x </span>.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>The feature has zero variance.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>A variance threshold will always identify <span> x </span> as irrelevant.</span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span>Positive and negative linear contributions cancel under symmetry, even though <span> y </span> is completely determined by <span> x </span>. Pearson correlation measures linear association, not all dependence.</span></div>"
+      },
+      {
+        "number": 2,
+        "prompt_html": "<div><span><span>Which feature-selection family repeatedly trains and validates a chosen model on candidate feature subsets?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>Scaling</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>Imputation</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>Filter methods</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>Wrapper methods</span></div>"
+          }
+        ],
+        "answer": "D",
+        "explanation_html": "<div>Explanation: <span>Wrapper methods compare candidate subsets through model training and validation; filter methods screen features using simpler statistical or structural rules.</span></div>"
+      },
+      {
+        "number": 3,
+        "prompt_html": "<div><span><span><p>The four labelled points are candidate model complexities on the total expected error curve. Which represents the most optimal model complexity?<br/>\n<br/>\n<img alt=\"Original question figure\" src=\"assets/5ee061da21dd44079fca003693aaf722.png\"/><div><div><div><div></div></div></div><div><div></div></div></div></p></span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>Point A</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>Point B</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>Point C</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>Point D</span></div>"
+          }
+        ],
+        "answer": "B",
+        "explanation_html": "<div>Explanation: <span>Point B is at the minimum of total expected error, where the reduction in squared bias is balanced against the growth in variance.</span></div>"
+      },
+      {
+        "number": 4,
+        "prompt_html": "<div><span><span><img alt=\"Original question figure\" src=\"assets/d428869ed55947bc9ab0105a16d56c78.png\"/><div><div><div><div></div></div></div><div><div></div></div></div>Which set of matches is correct?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>(i)--b--p, (ii)--c--q, (iii)--a--r</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>(i)--a--r, (ii)--b--p, (iii)--c--q</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>(i)--b--r, (ii)--c--p, (iii)--a--q</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>(i)--c--q, (ii)--a--r, (iii)--b--p</span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span>High and similar scores indicate a good fit with low bias and variance; low and similar scores indicate underfitting with high bias; a large training-validation gap indicates overfitting and high variance.</span></div>"
+      },
+      {
+        "number": 5,
+        "prompt_html": "<div><span><span>\nHow many of the following statements are correct, and which are they?<br/>\na) The true bias and variance can always be calculated from a real-world dataset.<br/>\nb) <span> MSE=Bias+Variance+Irreducible Error </span>.<br/>\nc) Very high training accuracy but low validation accuracy is evidence of high variance.<br/>\nd) Adding more data always fixes a high-bias problem.<br/>\ne) Cross-validation helps estimate the stability of model performance.</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>One statement: c only</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>Two statements: c and e</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>Three statements: b, c, and e</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>Two statements: a and d</span></div>"
+          }
+        ],
+        "answer": "B",
+        "explanation_html": "<div>Explanation: <span>Statements c and e are correct. Exact theoretical bias and variance are generally unavailable in real problems; the correct decomposition is <span> MSE=Bias^2+Variance+Irreducible Error </span>; and more data does not necessarily repair underfitting.</span></div>"
+      },
+      {
+        "number": 6,
+        "prompt_html": "<div><span><span>\nAssertion (A): Including <span> x^2 </span> as a column in the design matrix allows the model to fit a non-linear (curved) relationship with respect to the input <span> x </span>, while remaining a linear model in its parameters.<br/>\n<br/>\nReason (R): Ordinary Least Squares (OLS) requires every feature column in the design matrix to be a linear transformation of the raw input variables.</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>Both A and R are true, and R correctly explains A.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>Both A and R are true, but R does not explain A.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>A is true, but R is false.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>A is false, but R is true.</span></div>"
+          }
+        ],
+        "answer": "C",
+        "explanation_html": "<div>Explanation: <span>The assertion is true but the reason is false. OLS requires linearity in the coefficients; predictor columns may contain transformations such as <span> x^2 </span>, provided the model remains linear in the unknown parameters.</span></div>"
+      },
+      {
+        "number": 7,
+        "prompt_html": "<div><span><span><p>Suppose a dataset contains 11 features. Match the requirement in Column I with the appropriate feature-selection technique in Column II.<br/>\n<br/>\n<img alt=\"Original question figure\" src=\"assets/3dc93c8881314242981d4692f088fd5d.png\"/><div><div><div><div></div></div></div><div><div></div></div></div></p>\nWhich of the following is the correct matching?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>A–2, B–3, C–4, D–1</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>A–3, B–2, C–4, D–1</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>A–2, B–4, C–3, D–1</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>A–1, B–3, C–2, D–4</span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": ""
+      },
+      {
+        "number": 8,
+        "prompt_html": "<div><span><span>\nAssume an epoch visits every training example once. Which statements are correct?<br/>\n<br/>\nI. BGD forms one update from all n training examples.<br/>\n<br/>\nII. SGD forms n one-example updates.<br/>\n<br/>\nIII. Mini-batch GD with batch size b forms <span> ⌈n/b⌉ </span> updates.<br/>\n<br/>\nIV. Validation examples contribute to the training gradient by default.</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>I, II, and III only</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>I and IV only</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>II and III only</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>I, II, III, and IV</span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span>BGD, SGD, and mini-batch GD differ in the number of training examples used per update. Validation data is not used to compute training gradients.</span></div>"
+      },
+      {
+        "number": 9,
+        "prompt_html": "<div><span><span>\nThe operations below are deliberately shuffled:<br/>\nI. Initialise <span> θ </span> and choose the number of epochs.<br/>\nII. Compute <span> ∇L=2/mX^⊤(Xθ-y) </span>.<br/>\nIII. Update <span> θ←θ-α∇L </span>.<br/>\nIV. Compute predictions <span> ŷ=Xθ </span>.<br/>\nV. Compute residuals <span> ŷ-y </span>.<br/>\nVI. Repeat until the chosen number of epochs is completed. Which ordering is correct?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span><span> I, IV, II, V, III, VI </span></span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span><span> I, IV, V, II, III, VI </span></span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span><span> I, V, IV, III, II, VI </span></span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span><span> I, II, IV, V, III, VI </span></span></div>"
+          }
+        ],
+        "answer": "B",
+        "explanation_html": "<div>Explanation: <span>After initialisation, predictions produce residuals; residuals produce the gradient; the gradient produces the parameter update; and the loop repeats. Every option keeps the first and last stages fixed, so the middle dependencies determine the answer.</span></div>"
+      },
+      {
+        "number": 10,
+        "prompt_html": "<div><span><span>Which equation is the normal equation obtained by setting the gradient of the MLR squared-error loss to zero?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span><span> Xθ=X^⊤y </span></span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span><span> X^⊤Xθ=X^⊤y </span></span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span><span> θ^⊤X=y^⊤X </span></span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span><span> XX^⊤θ=y </span></span></div>"
+          }
+        ],
+        "answer": "B",
+        "explanation_html": "<div>Explanation: <span>Differentiating the squared-error loss gives <span> X^⊤(Xθ-y)=0 </span>, which rearranges to the normal equation.</span></div>"
+      },
+      {
+        "number": 11,
+        "prompt_html": "<div><span><span>Assertion (A): Even when the training, validation, and test sets are drawn from an identical distribution, scaling and imputation statistics must still be estimated from the training set alone.<br/>\n<br/>\nReason (R): If evaluation-set statistics are used during preprocessing, the reported validation or test performance may appear better than the model's true generalisation ability, because the fitted transformations have absorbed information that should have remained unseen. Choose the correct relationship.</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>Both A and R are true, and R correctly explains A.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>Both A and R are true, but R does not explain A.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>A is true, but R is false.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>A is false, but R is true.</span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span>Both statements are true. The assertion holds regardless of distributional similarity - what matters is procedural separation, not distributional identity. The reason correctly explains why: using evaluation data in preprocessing causes optimistic bias in reported performance, which is precisely the definition of data leakage.</span></div>"
+      },
+      {
+        "number": 12,
+        "prompt_html": "<div><span><span>\nMatch each quantity in Column I with its formula in Column II.<br/>\n<br/>\n<img alt=\"Original question figure\" src=\"assets/6e038e4b81e040dbb1f1cba789836fcb.png\"/><div><div><div><div></div></div></div><div><div></div></div></div><br/>\n<br/>\nWhich set of pairings is correct?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>1--c, 2--a, 3--d, 4--e, 5--b</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>1--c, 2--a, 3--e, 4--d, 5--b</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>1--d, 2--a, 3--c, 4--e, 5--b</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>1--c, 2--b, 3--d, 4--e, 5--a</span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span>1--c: SLR slope uses the sum of products of deviations divided by the sum of squared deviations of <span> x </span>. 2--a: intercept is <span> y̅-mx̅ </span>. 3--d: MSE gradient is <span> 2/nX^⊤(Xθ-y) </span>. 4--e: BGD subtracts the scaled gradient from current parameters. 5--b: expected MSE decomposes into squared bias, variance, and irreducible noise. Option B swaps the gradient with the update rule. Option C confuses the slope formula with the gradient. Option D swaps the intercept formula with the decomposition.</span></div>"
+      },
+      {
+        "number": 13,
+        "prompt_html": "<div><span><span>The following workflow stages are labelled but not presented in execution order:<br/>\nI. Define a measurable target and success metric.<br/>\nII. Deploy the approved model.<br/>\nIII. Acquire and inspect relevant data.<br/>\nIV. Train candidate models and validate the choices.<br/>\nV. Fit preprocessing and feature transformations on training data.<br/>\n<br/>\nWhich of the following sequence is correct?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>I, III, V, IV, II</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>I, V, III, IV, II</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>III, I, V, IV, II</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>I, III, IV, V, II</span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span>Problem definition precedes data work; data is then inspected, training-fitted transformations are prepared, candidates are trained and validated, and only an approved model is deployed.</span></div>"
+      },
+      {
+        "number": 14,
+        "prompt_html": "<div><span><span><p>The three figures A, B, and C show different training-loss behaviors during gradient descent. Match each figure with the appropriate optimization method.<br/>\n<br/>\n<img alt=\"Original question figure\" src=\"assets/6db6dcc94f06444d89bc8b56e9f3ea6c.png\"/><div><div><div><div></div></div></div><div><div></div></div></div></p>\n<p>1. Stochastic Gradient Descent (SGD)<br/>\n2. Mini-Batch Gradient Descent (Mini-Batch GD)<br/>\n3. Batch Gradient Descent (BGD)</p>\n<p>Which of the following correctly matches the figures with the optimization methods?</p></span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>A-1, B-2, C-3</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>A-3, B-1, C-2</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>A-2, B-1, C-3</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>A-1, B-3, C-2</span></div>"
+          }
+        ],
+        "answer": "B",
+        "explanation_html": "<div>Explanation: <span>Figure A → BGD: Uses the entire training dataset to calculate each gradient update, producing a relatively smooth loss curve.<br/>\nFigure B → SGD: Uses one training sample at a time, so the gradient estimate has high variance, producing a highly noisy and fluctuating loss curve.<br/>\nFigure C → Mini-Batch GD: Uses a small batch of samples for each update, giving a balance between the smoothness of BGD and the noise of SGD.<br/></span></div>"
+      },
+      {
+        "number": 15,
+        "prompt_html": "<div><span><span>Assertion (A): A degree-3 polynomial regression model <span> ŷ=β_0+β_1 x+β_2 x^2+β_3 x^3 </span> satisfies the linearity assumption of linear regression. Reason (R): The linearity assumption requires the model to be linear in its parameters <span> β </span>, not in the input variable <span> x </span>. Choose the correct relationship.</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>Both A and R are true, and R correctly explains A.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>Both A and R are true, but R does not explain A.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>A is true, but R is false.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>A is false, but R is true.</span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span>The assertion is true: despite the nonlinear features <span> x^2 </span> and <span> x^3 </span>, the model is a linear combination of its parameters <span> β_0,β_1,β_2,β_3 </span>, so it satisfies the linearity assumption. The reason correctly explains why - linearity refers to linearity in the parameters, not in the original input.</span></div>"
+      },
+      {
+        "number": 16,
+        "prompt_html": "<div><span><span>Which pair of statements is false?<br/>\na) Linearity does not require every observed point to lie exactly on the fitted line.<br/>\nb) Homoscedasticity requires the residual spread to be approximately constant across fitted values.<br/>\nc) Residual normality requires every input feature to be normally distributed.<br/>\nd) The independence assumption requires that the residual for one observation is not correlated with the residual for any other observation.<br/>\ne) The no-multicollinearity assumption means that no predictor can have any correlation at all with another predictor.</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>a and d</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>c and e</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>b and c</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>b and e</span></div>"
+          }
+        ],
+        "answer": "B",
+        "explanation_html": "<div>Explanation: <span>Statements c and e are false. Normality concerns the residuals, not each input feature. No-multicollinearity forbids perfect or near-perfect linear dependence among predictors, not all correlation - some correlation is expected in real data. Statements a, b, and d are correct descriptions of the five linear regression assumptions.</span></div>"
+      },
+      {
+        "number": 17,
+        "prompt_html": "<div><span><span>\nA placement cell builds a multiple linear regression model to predict the annual package (<span> y </span>, in Lakhs) using three features: CGPA (<span> x_1 </span>), IQ score (<span> x_2 </span>), and Project Score (<span> x_3 </span>). The fitted prediction equation on the training data is:<br/>\n<span> ŷ = 2.5 + 1.8(CGPA) + 0.05(IQ) + 0.3(Project Score) </span>.<br/>\nThe model is trained on <span> n=20 </span> students and yields <span> RSS  (Residual Sum of Squares)=80 </span> and <span> TSS  (Total Sum of Squares)=400 </span>.<br/>\nUse the formula <span> R^2_adj=1-n-1/n-p-1(1-R^2) </span> where <span> p </span> is the number of predictors (excluding the intercept).<br/>\nLet <span> a=R^2 </span> and <span> b=R^2_adj </span>. Which of the following is correct?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span><span> a+b=1.5625 </span></span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span><span> a-b=0.05 </span></span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span><span> 10a+10b=15.00 </span></span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span><span> a×b=0.70 </span></span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span><span> R^2=1-80/400=0.80 </span>, so <span> a=0.80 </span>. <span> R^2_adj=1-(19/16)(0.20)=1-0.2375=0.7625 </span>, so <span> b=0.7625 </span>. Correct Option : <span> 0.80+0.7625=1.5625 </span>.</span></div>"
+      },
+      {
+        "number": 18,
+        "prompt_html": "<div><span><span>\nAssertion (A): On a fixed training sample, adding a predictor that produces a small positive reduction in SSE (Sum of Squared Errors) can raise ordinary <span> R^2 </span> while lowering Adjusted <span> R^2 </span>.<br/>\n<br/>\nReason (R): Adjusted <span> R^2 </span> scales the unexplained proportion by a degrees-of-freedom factor involving both the sample size and the number of predictors, whereas ordinary <span> R^2 </span> does not penalise the predictor count. Choose the correct relationship.</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>Both A and R are true, and R correctly explains A.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>Both A and R are true, but R does not explain A.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>A is true, but R is false.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>A is false, but R is true.</span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span>Both statements are true, and the reason explains the apparently conflicting movement: any SSE reduction can raise ordinary <span> R^2 </span>, but the adjusted measure requires enough improvement to compensate for the lost degree of freedom.</span></div>"
+      },
+      {
+        "number": 19,
+        "prompt_html": "<div><span><span>\nConsider the following five statements about regression evaluation metrics.<br/>\n<br/>\nI. Adding a predictor to an OLS (Oridinary Least Squares) model with an intercept can never decrease training <span> R^2 </span>.<br/>\n<br/>\nII. Adjusted <span> R^2 </span> can decrease when a new predictor does not reduce SSE (Sum of Squared Errors) enough to justify the extra degree of freedom.<br/>\n<br/>\nIII. Under MSE (Mean Square Error), a residual of magnitude 10 contributes exactly twice as much loss as a residual of magnitude 5.<br/>\n<br/>\nIV. A model with <span> R^2=0.95 </span> on training data is guaranteed to generalise well to unseen data.<br/>\n<br/>\nV. MSE (Mean Square Error) penalises large errors more heavily than MAE (Mean Absolute Error) because it squares each residual.<br/>\n<br/>\nLet <span> a </span> be the number of correct statements and <span> b </span> the number of false statements. Which of the following holds?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span><span> 2a+b=8 </span></span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span><span> a×b=8 </span></span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span><span> a-b=3 </span></span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span><span> a+2b=5 </span></span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span>Statements I, II, and V are correct (<span> a=3 </span>). Statement III is false (<span> 10^2/5^2=4 </span> times, not twice). Statement IV is false (high training <span> R^2 </span> does not guarantee generalisation - overfitting is possible). Thus <span> b=2 </span>, and <span> 2a+b=2(3)+2=8 </span>. Option B: <span> a×b=6≠8 </span>. Option C: <span> a-b=1≠3 </span>. Option D: <span> a+2b=3+4=7≠5 </span>.</span></div>"
+      },
+      {
+        "number": 20,
+        "prompt_html": "<div><span><span>\nAssertion (A): In Batch Gradient Descent, if the learning rate <span> α </span> is halved while the gradient <span> ∇L </span> remains unchanged, the direction of the parameter update vector stays the same but its magnitude is halved.<br/>\nReason (R): The BGD update rule is <span> θ←θ-α∇L </span>, so the update vector <span> -α∇L </span> scales linearly with <span> α </span>.<br/>\nChoose the correct relationship.</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>Both A and R are true, and R correctly explains A.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>Both A and R are true, but R does not explain A.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>A is true, but R is false.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>A is false, but R is true.</span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span>Both statements are true. The update vector is <span> -α∇L </span>. Halving <span> α </span> multiplies every component by <span> 1/2 </span>, preserving direction (sign of each component unchanged) and halving magnitude. The reason directly explains this via the linear dependence on <span> α </span>.</span></div>"
+      },
+      {
+        "number": 21,
+        "prompt_html": "<div><span><span>A model <span> ŷ = Xβ </span> is trained with an intercept. The dataset and coefficient vector are:<br/>\n<br/>\n<img alt=\"Original question figure\" src=\"assets/038ee110b8e047d598ffa1d41c3491e4.png\"/><div><div><div><div></div></div></div><div><div></div></div></div><br/>\n<br/>\nCompute the predictions <span> ŷ_1 </span>, <span> ŷ_2 </span>, and <span> ŷ_3 </span>. Which of the following is correct?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span><span> ŷ_1^2+ŷ_2^2+ŷ_3^2=279.20 </span></span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span><span> ŷ_1^2+ŷ_2^2+ŷ_3^2=289.20 </span></span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span><span> ŷ_1^2+ŷ_2^2+ŷ_3^2=280.20 </span></span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span><span> ŷ_1^2+ŷ_2^2+ŷ_3^2=269.20 </span></span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span>Predictions: <span> ŷ_1=1.5+0.7(3)+1.3(4)=8.8 </span>, <span> ŷ_2=1.5+0.7(5)+1.3(2)=7.6 </span>, <span> ŷ_3=1.5+0.7(2)+1.3(7)=12.0 </span>. Sum of squares: <span> 77.44+57.76+144.00=279.20 </span>.</span></div>"
+      },
+      {
+        "number": 22,
+        "prompt_html": "<div><span><span>\nFit <span> ŷ=mx+c </span> using the four observations below and the usual OLS formulas.<br/>\n<br/>\n<img alt=\"Original question figure\" src=\"assets/2039cc428ed34a80910f9789171b3188.png\"/><div><div><div><div></div></div></div><div><div></div></div></div><br/>\n<br/>\nIf the fitted prediction at <span> x=5 </span> is <span> ŷ(5) </span>, report <span> 2ŷ(5) </span>.</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>10</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>15</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>18</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>20</span></div>"
+          }
+        ],
+        "answer": "D",
+        "explanation_html": "<div>Explanation: <span>Here <span> x̅=2.5 </span>, <span> y̅=5 </span>, <span> ∑(x_i-x̅)(y_i-y̅)=(-1.5)(-3)+(-0.5)(0)+(0.5)(-1)+(1.5)(4)=10 </span>, <span> ∑(x_i-x̅)^2=2.25+0.25+0.25+2.25=5 </span>. Thus <span> m=10/5=2 </span>, <span> c=5-2(2.5)=0 </span>, <span> ŷ(5)=2(5)=10 </span>, and <span> 2ŷ(5)=20 </span>.</span></div>"
+      },
+      {
+        "number": 23,
+        "prompt_html": "<div><span><span>Consider the following statements about simple and multiple linear regression.<br/>\n<br/>\na) Squaring the residuals before summing prevents large positive and negative errors from cancelling, which is why MSE uses squared differences rather than signed differences.<br/>\n<br/>\nb) In SLR(Simple Linear Regression), the slope formula <span> m=∑(x_i-x̅)(y_i-y̅)/∑(y_i-y̅)^2 </span> divides the sum of products of deviations of <span> x </span> and <span> y </span> from their means by the sum of squared deviations of <span> y </span> from its mean.<br/>\n<br/>\nc) If <span> X </span> is <span> n×(p+1) </span>, then <span> (X^⊤X)^-1 </span> exists only when the <span> (p+1) </span> columns of <span> X </span> are linearly independent.<br/>\n<br/>\nd) Two perfectly correlated but non-identical feature columns (e.g., <span> x </span> and <span> 2x+1 </span>) cannot cause <span> X^⊤X </span> to become singular.<br/>\n<br/>\ne) The MLR prediction equation <span> ŷ=Xβ </span> produces an <span> n×1 </span> vector when <span> X </span> is <span> n×(p+1) </span> and <span> β </span> is <span>  (p+1)×1 </span>.<br/>\n<br/>\nWhich statements are correct?<br/>\n </span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>a, b, and e only</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>a, c, and d only</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>a, c, and e only</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>b, c, and e only</span></div>"
+          }
+        ],
+        "answer": "C",
+        "explanation_html": "<div>Explanation: <span>Statement a is correct (squaring prevents cancellation). Statement b is false - the SLR slope denominator uses <span> ∑(x_i-x̅)^2 </span>, not <span> ∑(y_i-y̅)^2 </span>; a subtle but critical difference. Statement c is correct (invertibility requires linearly independent columns). Statement d is false - perfectly correlated columns (one is an affine transformation of the other) are linearly dependent and do make <span> X^⊤X </span> singular. Statement e is correct (matrix dimensions match).</span></div>"
+      },
+      {
+        "number": 24,
+        "prompt_html": "<div><span><span>\nA student collects the following four observations and attempts to fit <span> ŷ=mx+c </span> using the standard OLS formulas for <span> m </span> and <span> c </span>.<br/>\n<br/>\n<img alt=\"Original question figure\" src=\"assets/31a9d05eae074ed59ef08ca4ff0cdc8e.png\"/><div><div><div><div></div></div></div><div><div></div></div></div><br/>\n<br/>\nWhich conclusion is most accurate?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span><span> ∑_i(x_i-x̅)^2=0 </span> and <span> ∑_i(x_i-x̅)(y_i-y̅)=0 </span>, so the slope <span> m=0 </span> and the intercept <span> c=y̅=4 </span>.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span><span> ∑_i(x_i-x̅)^2=0 </span>, making the slope formula undefined; the only identifiable prediction is the intercept-only value <span> y̅=4 </span>.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>Since <span> x̅=4 </span> and <span> y̅=4 </span>, the line <span> ŷ=x </span> is the unique OLS solution.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>The slope is identifiable because the variation in <span> y </span> (<span> σ_y^2&gt;0 </span>) compensates for the zero variation in <span> x </span>.</span></div>"
+          }
+        ],
+        "answer": "B",
+        "explanation_html": "<div>Explanation: <span>All <span> x_i </span> equal <span> x̅=4 </span>, so <span> ∑_i(x_i-x̅)^2=0 </span>. The denominator of the slope formula is zero, making <span> m </span> undefined - not zero</span></div>"
+      },
+      {
+        "number": 25,
+        "prompt_html": "<div><span><span>A dataset has the following columns: Age (numerical, no missing values), City (categorical with 120 unique cities), Annual_Income (numerical, right-skewed with extreme outliers, 8% missing), and Customer_ID (unique integer identifier for each row).<br/>\nA student proposes these preprocessing steps after splitting into train/validation/test:<br/>\na) Mean-impute Annual_Income using training statistics.<br/>\nb) Apply min-max scaling to Age using training statistics.<br/>\nc) One-hot encode City, fitting categories on training data.<br/>\nd) Include Customer_ID as a numerical predictor.<br/>\ne) Apply median imputation to Annual_Income using training statistics.<br/>\nWhich combination produces a leakage-free and technically sound pipeline?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>a, b, c, and d</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>a, b, and c only</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>b, c, and e only</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>b, c, d, and e</span></div>"
+          }
+        ],
+        "answer": "C",
+        "explanation_html": "<div>Explanation: <span>Median imputation (e) is preferred over mean imputation (a) for skewed data with outliers. Customer_ID is a unique identifier with no predictive value and risks overfitting, so (d) is wrong. Steps b, c, and e are leakage-free (fitted on training data) and technically appropriate.</span></div>"
+      },
+      {
+        "number": 26,
+        "prompt_html": "<div><span><span>A classification algorithm produces the following Multi-class Confusion Matrix:<br/>\n<br/>\n<img alt=\"Original question figure\" src=\"assets/9909efcce7af43bcb5ce3d7cee966d60.png\"/><div><div><div><div></div></div></div><div><div></div></div></div><br/>\n<br/>\nFor <strong>Class 2</strong>, calculate the <strong>F1-score</strong>. Which of the following is correct?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span><span> F1 = 0.667 </span></span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span><span> F1 = 0.750 </span></span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span><span> F1 = 0.800 </span></span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span><span> F1 = 0.720 </span></span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span>For Class 2:\n\n<span> TP = 30 </span>.\n\n\n<span> FP = 5 + 5 = 10 </span>.\n\n\n<span> FN = 10 + 10 = 20 </span>.\n\n\n<span> Precision = TP/TP + FP = 30/30 + 10 = 0.750 </span>.\n\n\n<span> Recall = TP/TP + FN = 30/30 + 20 = 0.600 </span>.\n\n\n<span> F1 = 2 ×(Precision ×Recall)/Precision + Recall </span>.\n\n\n<span> = 2 ×(0.750 ×0.600)/0.750 + 0.600 = 0.667 </span>.</span></div>"
+      },
+      {
+        "number": 27,
+        "prompt_html": "<div><span><span>\nExam score is predicted from hours studied (<span> x_1 </span>) and attendance percentage (<span> x_2 </span>) with an intercept,<br/>\nusing the MSE loss <span> L=1/n∑_i(ŷ_i-y_i)^2 </span> and <br/>\ngradient <span> ∇L=2/nX^⊤(Xθ-y) </span>.<br/>\n<br/>\n<img alt=\"Original question figure\" src=\"assets/599c0c68ee284c90be73a54149976cda.png\"/><div><div><div><div></div></div></div><div><div></div></div></div><br/>\n<br/>\nUse <span> θ_0=[0,0,0]^⊤ </span> and <span> α=0.0001 </span>. The dry-run steps for one epoch of Batch Gradient Descent are shown below with eight blanks labelled a-h.<br/>\nStep 1. Design matrix and targets: <br/>\n<img alt=\"Original question figure\" src=\"assets/5594f27b96e44cbbafac060cb639a4e6.png\"/><div><div><div><div></div></div></div><div><div></div></div></div><br/>\nStep 2. Predictions: <span> ŷ=Xθ_0=[0,0,0,0]^⊤ </span>.<br/>\nStep 3. Residuals: <span> r=ŷ-y=[-25, a, -45, b]^⊤ </span>.<br/>\nStep 4. <span> X^⊤r=[c, d, e]^⊤ </span>.<br/>\nStep 5. Gradient: <span> ∇L=24 X^⊤r=[f, g, h]^⊤ </span>.<br/>\nStep 6. Update: <span> θ_1=θ_0-α ∇L </span>.<br/>\n<br/>\nLet <span> S=a+b+c+d+e+f+g+h </span>. What is <span> -2S </span>?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span><span> 29,910 </span></span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span><span> -29,910 </span></span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span><span> 14,955 </span></span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span><span> 29,660 </span></span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span>The blanks are <span> a=-35 </span>, <span> b=-55 </span>, <span> c=-160 </span>, <span> d=-450 </span>, <span> e=-9,300 </span>, <span> f=-80 </span>, <span> g=-225 </span>, <span> h=-4,650 </span>. Thus <span> S=-35-55-160-450-9,300-80-225-4,650=-14,955 </span> and <span> -2S=29,910 </span>.</span></div>"
+      },
+      {
+        "number": 28,
+        "prompt_html": "<div><span><span><p><strong>Integrated real-world case study</strong></p>\n<p>Campus placement package prediction. An engineering college’s placement cell collects data on <span> n = 150 </span> graduating students over three years. Four features are recorded for each student: CGPA on a <span> 10 </span>-point scale (<span> x_1 </span>), number of internships completed (<span> x_2 </span>), coding-contest score out of <span> 100 </span> (<span> x_3 </span>), and communication-skills rating on a <span> 1–5 </span> scale from mock interviews (<span> x_4 </span>). The target variable is the annual package offered (<span> y </span>, in Lakhs).</p>\n<p>The data is split into <span> 100 </span> training students, <span> 25 </span> validation students, and <span> 25 </span> test students. Three models are fitted on the training data:<br/>\n<br/>\n<img alt=\"Original question figure\" src=\"assets/d5d9f11d40e24545a853a36f7b1d8a7b.png\"/><div><div><div><div></div></div></div><div><div></div></div></div><br/>\n<br/>\nUse the Adjusted <span> R^2 </span> formula: <span> R^2_adj = 1 - n-1/n-p-1(1-R^2) </span>, where <span> n </span> is the number of observations in the relevant set and <span> p </span> is the number of predictors (excluding the intercept).<br/>\n<br/>\nQ. Compute the validation <span> R^2 </span> for each of the three models. Let <span> j ∈{1, 2, 3} </span> be the model number of the model with the highest validation <span> R^2 </span> (i.e., <span> j=1 </span> for M1, <span> j=2 </span> for M2, <span> j=3 </span> for M3). Let <span> v = ⌊100 ×R^2_val, j ⌋ </span>, where <span> ⌊·⌋ </span> denotes the floor function (rounding down to the nearest integer). Enter the value of <span> 10j + v </span>.</p></span></span></div>",
+        "options": [],
+        "answer": "90.0",
+        "explanation_html": "<div>Explanation: <span><span> R^2_val,M1 = 1 - 140/300 ≈0.5333 </span>, <span> R^2_val,M2 = 1 - 90/300 = 0.70 </span>, <span> R^2_val,M3 = 1 - 210/300 = 0.30 </span>. Model M2 has the highest validation <span> R^2 </span> (<span> j = 2 </span>, <span> v = ⌊70.0 ⌋= 70 </span>). Answer: <span> 10(2) + 70 = 90 </span>. Trap: M3 has the highest training <span> R^2 </span> (0.98) but the worst validation <span> R^2 </span> (0.30), a classic overfitting scenario.</span></div>"
+      },
+      {
+        "number": 29,
+        "prompt_html": "<div><span><span><p><strong>Integrated real-world case study</strong></p>\n<p>Campus placement package prediction. An engineering college’s placement cell collects data on <span> n = 150 </span> graduating students over three years. Four features are recorded for each student: CGPA on a <span> 10 </span>-point scale (<span> x_1 </span>), number of internships completed (<span> x_2 </span>), coding-contest score out of <span> 100 </span> (<span> x_3 </span>), and communication-skills rating on a <span> 1–5 </span> scale from mock interviews (<span> x_4 </span>). The target variable is the annual package offered (<span> y </span>, in Lakhs).</p>\n<p>The data is split into <span> 100 </span> training students, <span> 25 </span> validation students, and <span> 25 </span> test students. Three models are fitted on the training data:<br/>\n<br/>\n<img alt=\"Original question figure\" src=\"assets/d5d9f11d40e24545a853a36f7b1d8a7b.png\"/><div><div><div><div></div></div></div><div><div></div></div></div><br/>\n<br/>\nQ. Use the Adjusted <span> R^2 </span> formula: <span> R^2_adj = 1 - n-1/n-p-1(1-R^2) </span>, where <span> n </span> is the number of observations in the relevant set and <span> p </span> is the number of predictors (excluding the intercept).<br/>\nFor the model selected in the previous question (the model with the highest validation <span> R^2 </span>), compute its Adjusted <span> R^2 </span> on the training set and on the validation set. Let <span> t = ⌊1000 ×R^2_adj,train ⌋ </span> and <span> v = ⌊1000 ×R^2_adj,val ⌋ </span>, where <span> ⌊·⌋ </span> denotes the floor function (rounding down to the nearest integer).<br/>\n<br/>\nEnter the value of <span> t - v </span>.</p></span></span></div>",
+        "options": [],
+        "answer": "203.0",
+        "explanation_html": "<div>Explanation: <span>M2 has the highest validation <span> R^2 = 1 - 90/300 = 0.70 </span> with <span> p = 4 </span>. Training: <span> R^2 = 1 - 180/1200 = 0.85 </span>, <span> R^2_adj = 1 - 99/95(0.15) ≈0.84368 </span>, so <span> t = ⌊843.68 ⌋= 843 </span>. Validation: <span> R^2 = 1 - 90/300 = 0.70 </span>, <span> R^2_adj = 1 - 24/20(0.30) = 0.6400 </span>, so <span> v = ⌊640.0 ⌋= 640 </span>. Thus, <span> t - v = 843 - 640 = 203 </span>.</span></div>"
+      },
+      {
+        "number": 30,
+        "prompt_html": "<div><span><span><p><strong>Integrated real-world case study</strong></p>\n<p>Campus placement package prediction. An engineering college’s placement cell collects data on <span> n = 150 </span> graduating students over three years. Four features are recorded for each student: CGPA on a <span> 10 </span>-point scale (<span> x_1 </span>), number of internships completed (<span> x_2 </span>), coding-contest score out of <span> 100 </span> (<span> x_3 </span>), and communication-skills rating on a <span> 1–5 </span> scale from mock interviews (<span> x_4 </span>). The target variable is the annual package offered (<span> y </span>, in Lakhs).</p>\n<p>The data is split into <span> 100 </span> training students, <span> 25 </span> validation students, and <span> 25 </span> test students. Three models are fitted on the training data:<br/>\n<br/>\n<img alt=\"Original question figure\" src=\"assets/d5d9f11d40e24545a853a36f7b1d8a7b.png\"/><div><div><div><div></div></div></div><div><div></div></div></div><br/>\n<br/>\nUse the Adjusted <span> R^2 </span> formula: <span> R^2_adj = 1 - n-1/n-p-1(1-R^2) </span>, where <span> n </span> is the number of observations in the relevant set and <span> p </span> is the number of predictors (excluding the intercept).<br/>\n<br/>\nQ. A model is defined as overfitting if the generalization gap satisfies the strict inequality <span> R^2_train - R^2_val &gt; 0.15 </span>. Compute <span> R^2_train </span> and <span> R^2_val </span> for each of the three models (M1, M2, and M3). Let <span> k </span> be the total number of overfitting models. Among the models that overfit, let <span> g = ⌊100 ×max(R^2_train - R^2_val) ⌋ </span>, where <span> ⌊·⌋ </span> denotes the floor function (rounding down to the nearest integer). Enter the value of <span> 10k + g </span>.</p></span></span></div>",
+        "options": [],
+        "answer": "78.0",
+        "explanation_html": "<div>Explanation: <span>M1: <span> R^2_train = 0.60 </span>, <span> R^2_val = 0.5333 </span>, gap = 0.0667 <span> ≤0.15 </span>. M2: <span> R^2_train = 0.85 </span>, <span> R^2_val = 0.70 </span>, gap = 0.15 (not strictly &gt; 0.15). M3: <span> R^2_train = 0.98 </span>, <span> R^2_val = 0.30 </span>, gap = 0.68 &gt; <span> 0.15 </span> ✓. Only M3 overfits (<span> k = 1 </span>), <span> g = ⌊68.0 ⌋= 68 </span>. Answer: <span> 10(1) + 68 = 78 </span>. Trap: M2’s gap is exactly 0.15, which does not satisfy the strict inequality, so it is not classified as overfitting.</span></div>"
+      }
+    ]
+  },
+  {
+    "stem": "Mid_Sem_2026_Quiz_Solutions",
+    "title": "Mid-Semester Part 2 - MCQs + Puzzles",
+    "date": "15 October 2026",
+    "source": "https://my.newtonschool.co/course/hw9744p7cdhu/assessment/qsf5vno31q0z",
+    "questions": [
+      {
+        "number": 1,
+        "prompt_html": "<div><span><span>A researcher builds the following classifier for <b>three mutually exclusive classes</b>.<br/>\n<br/>\n<b>Model pipeline</b><br/>\n <img alt=\"Original question figure\" src=\"assets/57c5fe92f0e54ce69871456f25956768.png\"/><div><div><div><div></div></div></div><div><div></div></div></div><br/>\n<br/>\n<br/>\n<br/>\n<br/>\n<br/>\n<br/>\n<br/>\n<br/>\n<br/>\n<br/>\n<br/>\n<br/>\n<br/>\n<br/>\n<br/>\n<br/>\n<br/>\n<br/>\n<br/>\nDuring model development, the researcher observes:\n<ul>\n<li>The three classes are mutually exclusive.</li>\n<li>The class boundary is curved.</li>\n<li>The polynomial expansion creates very large coefficients.</li>\n<li>Two predictors are strongly correlated.</li>\n<li>Several observations come from the same individual.</li>\n<li> The researcher interprets β1 as: “A one-unit increase in x1 increases probability by β1.”</li>\n</ul>\n<br/>\nThe researcher concludes: “The pipeline is theoretically sound because sigmoid gives probabilities, BCE corresponds to maximum likelihood, gradient descent finds the parameters, and polynomial features allow nonlinear classification.”   \n<p><strong>Which evaluation of the pipeline is most defensible?</strong></p></span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>The pipeline is mostly valid; replace sigmoid with Softmax, retain polynomial features, and interpret coefficients directly as probability changes.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>The pipeline needs revision; use Softmax for joint multiclass probabilities, retain polynomial features with L2, and interpret coefficients through log-odds.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>The pipeline is mostly valid; use independent sigmoid models, remove L2, and interpret each coefficient as its direct probability effect.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>The pipeline needs revision; replace BCE with squared error, remove polynomial features, and use gradient descent only after independent observations are ensured.</span></div>"
+          }
+        ],
+        "answer": "B",
+        "explanation_html": "<div>Explanation: <span>Since the three classes are mutually exclusive (①), Softmax should replace Sigmoid, which is for independent binary outcomes. BCE is incorrect for a single multiclass label. L2 regularisation is correctly retained to handle large polynomial coefficients (③) and correlated predictors (④). The coefficient <span> β_1 </span> changes log-odds, not probabilities directly, making the researcher's interpretation (⑥) flawed.</span></div>"
+      },
+      {
+        "number": 2,
+        "prompt_html": "<div><span><span>Two input features are used: monthly salary (range 20,000–80,000) and years of experience (range 1–30). PCA (principal component analysis) is applied <i>without</i> standardising the inputs to equal spread.<br/>\n<br/>\nWhich statement best describes the first principal component?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>It is dominated by salary because salary has a much larger numerical range and variance.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>It gives equal weight to both features because PCA automatically adjusts for different scales.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>It aligns with experience because experience has fewer distinct values in the dataset.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>It captures correlation between the two features without being affected by their units.</span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span>PCA finds directions of maximum variance. Without standardisation, the feature with the larger numerical range (salary, spanning tens of thousands) dominates the variance, so the first component aligns almost entirely with salary. PCA does not automatically correct for different measurement scales; the inputs must be standardised beforehand if they have different units or ranges.</span></div>"
+      },
+      {
+        "number": 3,
+        "prompt_html": "<div><span><span>Match Column I with Column II. Use each label once.\n<table>\n<tbody>\n<tr>\n<th>Column I: Example</th>\n<th>Column II: Type</th>\n</tr>\n<tr>\n<td>1. Student table with fixed columns</td>\n<td>a. Ordinal</td>\n</tr>\n<tr>\n<td>2. Nested records with flexible named fields</td>\n<td>b. Unstructured</td>\n</tr>\n<tr>\n<td>3. Raw photographs</td>\n<td>c. Continuous</td>\n</tr>\n<tr>\n<td>4. Shirt colour: red, blue, green</td>\n<td>d. Structured</td>\n</tr>\n<tr>\n<td>5. Priority: low, medium, high</td>\n<td>e. Discrete</td>\n</tr>\n<tr>\n<td>6. Number of books borrowed</td>\n<td>f. Nominal</td>\n</tr>\n<tr>\n<td>7. Height measured on a continuous scale</td>\n<td>g. Semi-structured</td>\n</tr>\n</tbody>\n</table></span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>1-d; 2-b; 3-g; 4-f; 5-a; 6-c; 7-e.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>1-g; 2-d; 3-b; 4-a; 5-f; 6-e; 7-c.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>1-d; 2-g; 3-b; 4-f; 5-a; 6-e; 7-c.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>1-d; 2-g; 3-b; 4-a; 5-f; 6-c; 7-e.</span></div>"
+          }
+        ],
+        "answer": "C",
+        "explanation_html": "<div>Explanation: <span>Fixed tables are structured; flexible named fields are semi-structured; raw images are unstructured. Colour has no order (nominal), priority has an order (ordinal), book counts are discrete, and height is continuous.</span></div>"
+      },
+      {
+        "number": 4,
+        "prompt_html": "<div><span><span>A feature is an input column. Match the methods, in order.<br/>\ni. Remove constant inputs without fitting a prediction model.<br/>\nii. Add one input feature at a time, using validation scores.<br/>\niii. Fit with an L1 (absolute-coefficient) penalty, allowing zero coefficients.<br/>\niv. Combine original inputs into new principal-component coordinates.</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>Wrapper; embedded; extraction; filter.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>Filter; wrapper; embedded; extraction.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>Extraction; filter; wrapper; embedded.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>Filter; embedded; wrapper; extraction.</span></div>"
+          }
+        ],
+        "answer": "B",
+        "explanation_html": "<div>Explanation: <span>The methods are filter screening, wrapper selection, embedded selection using Lasso, and feature extraction using PCA. D swaps wrapper and embedded selection. B is now the only correct option.</span></div>"
+      },
+      {
+        "number": 5,
+        "prompt_html": "<div><span><span>Mark each statement True (T) or False (F), in order.<br/>\nI. Define the prediction goal, success measure and resource limits before training.<br/>\nII. Learned weights are parameters; the chosen learning rate is a hyperparameter.<br/>\nIII. Repeatedly choosing settings from test results leaves the test set independent.<br/>\nIV. After deployment (real use), monitor prediction errors and changes in data.</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>T; T; F; T.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>T; F; T; T.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>T; T; F; F.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>F; F; T; F.</span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span>I, II and IV are true. Using test results to choose settings makes the model selection depend on the test set, so III is false. Option C incorrectly rejects post-deployment monitoring.</span></div>"
+      },
+      {
+        "number": 6,
+        "prompt_html": "<div><span><span>Two Ridge models use the same features and training data. Only the penalty strength differs. Ridge adds a penalty on squared input coefficients to the training loss.<br/>\n<br/>\n<b>Assertion:</b> The stronger-penalty model need not have lower validation error.<br/>\n<br/>\n<b>Reason:</b> Stronger shrinkage can reduce sensitivity to training samples but increase systematic prediction error.</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>Both are true, and the Reason correctly explains the Assertion.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>Both are true, but the Reason cannot explain the Assertion.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>Assertion is true, but the given Reason statement is false.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>Assertion is false, but the given Reason statement is true.</span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span>Both statements are true and the reason explains the assertion. Regularisation can reduce variance while increasing bias. Too much can cause underfitting, so choose penalty strength using validation performance rather than assuming that stronger is better.</span></div>"
+      },
+      {
+        "number": 7,
+        "prompt_html": "<div><span><span><p>A fraud detection model flags transactions when the predicted fraud probability exceeds a threshold.</p>\n<p>Results on <span> 1,000 </span> validation transactions (<span> 20 </span> actual frauds, <span> 980 </span> legitimate):</p>\n<img alt=\"Original question figure\" src=\"assets/029c6a954105463eb1cb49486cd10bb8.png\"/><div><div><div><div></div></div></div><div><div></div></div></div>\n<p>Each missed fraud costs <span> 500 </span> units; each false alarm costs <span> 10 </span> units. The total costs are shown above.</p>\n<p>How many of the following recommendations are justified?</p>\n<p><strong>I.</strong> At these costs, threshold <span> 0.40 </span> is the better choice because its total cost is lower.</p>\n<p><strong>II.</strong> Threshold <span> 0.60 </span> is always better because fewer false alarms guarantees lower total cost.</p>\n<p><strong>III.</strong> If both error types had equal cost per error, threshold <span> 0.40 </span> would still be the cheaper choice.</p>\n<p><strong>IV.</strong> The best threshold depends on the business costs assigned to each type of error.</p></span></span></div>",
+        "options": [],
+        "answer": "2.0",
+        "explanation_html": "<div>Explanation: <span>I and IV are justified. I: 1,500 &lt;3,150, so threshold 0.4 has lower cost at these rates. II: “always”\nis wrong; high missed-fraud costs can outweigh savings from fewer false alarms. III: at equal cost per error,\nthreshold 0.4 has 2 + 50 = 52 total errors versus 6 + 15 = 21 for threshold 0.6, making 0.6 cheaper — so III is\nfalse. IV: the optimal threshold changes with cost ratios, so it is a business decision</span></div>"
+      },
+      {
+        "number": 8,
+        "prompt_html": "<div><span><span>For time-ordered data, match the descriptions below. AR means autoregressive; MA means moving-average model.<br/>\ni. Sales rise steadily over several years.<br/>\nii. A sales pattern repeats every December.<br/>\niii. A model uses earlier observed values.<br/>\niv. A model uses current and earlier random shocks (unpredictable new errors).</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>Seasonality; trend; AR; MA.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>Trend; seasonality; AR; MA.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>Trend; seasonality; MA; AR.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>Seasonality; trend; MA; AR.</span></div>"
+          }
+        ],
+        "answer": "B",
+        "explanation_html": "<div>Explanation: <span>Trend is long-term movement; seasonality repeats at a fixed period. AR uses earlier observations; MA uses random shocks. An MA model is not a rolling average of observations.</span></div>"
+      },
+      {
+        "number": 9,
+        "prompt_html": "<div><span><span>A machine gets an alert when its predicted fault probability <inlinemath>p</inlinemath> is at least threshold <inlinemath>t</inlinemath>.\n<table>\n<tbody>\n<tr>\n<th>Actual condition</th>\n<th>Alert</th>\n<th>No alert</th>\n</tr>\n<tr>\n<td>Fault</td>\n<td>Detected fault</td>\n<td>Missed fault (false negative)</td>\n</tr>\n<tr>\n<td>No fault</td>\n<td>False alarm (false positive)</td>\n<td>Correct rejection</td>\n</tr>\n</tbody>\n</table>\n<br/>\nKeep the same machines and probabilities, but lower <inlinemath>t</inlinemath>. Which statement is guaranteed, even if no probability lies between the two thresholds?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>False negatives cannot increase; false positives cannot decrease.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>False negatives cannot decrease; false positives cannot increase.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>False negatives cannot increase; false positives cannot increase.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>False negatives cannot decrease; false positives cannot decrease.</span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span>Lowering the threshold can add alerts but cannot remove an existing alert. It can therefore reduce missed faults and increase false alarms. Either count may stay unchanged; a strict improvement or deterioration is not guaranteed. No numerical calculation is needed.</span></div>"
+      },
+      {
+        "number": 10,
+        "prompt_html": "<div><span><span>A disease screening model assigns each patient a risk probability p. Patients are flagged when p ≥ t<br/>\n(the threshold). Results on 500 validation patients:\n<table>\n<tbody>\n<tr>\n<th>Threshold <inlinemath>t</inlinemath></th>\n<th>Diseases detected</th>\n<th>Diseases missed</th>\n<th>False alarms</th>\n</tr>\n<tr>\n<td>0.5</td>\n<td>42 out of 50</td>\n<td>8</td>\n<td>15</td>\n</tr>\n<tr>\n<td>0.3</td>\n<td>48 out of 50</td>\n<td>2</td>\n<td>35</td>\n</tr>\n</tbody>\n</table>\n<br/>\nThe hospital wants to miss as few diseases as possible while keeping false alarms below 40. Which evaluation is best supported?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>Use <span> t=0.5 </span>; fewer false alarms always indicates a more effective screening policy overall.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>Use <span> t=0.3 </span>; lowering the threshold always reduces both missed cases and false alarms.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>Use <span> t=0.5 </span>; the miss rate at this threshold is acceptable since false alarms cost more.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>Use <span> t=0.3 </span>; it meets both constraints and detects more diseases than <span> t=0.5 </span> does.</span></div>"
+          }
+        ],
+        "answer": "D",
+        "explanation_html": "<div>Explanation: <span>At <span> t=0.3 </span>, only 2 diseases are missed and false alarms (35) remain below the 40 limit — both constraints are met, and more diseases are detected. A ignores the primary goal of detecting diseases and uses \"always\" incorrectly. B is wrong: lowering the threshold increased false alarms from 15 to 35. C introduces an unsupported cost assumption.</span></div>"
+      },
+      {
+        "number": 11,
+        "prompt_html": "<div><span><span>A team builds a house-price prediction model. Feature A (area in square metres) has a Pearson correlation of 0.85 with price. Feature B (neighbourhood rating) has a correlation of 0.15 with price. When B is added alongside A, the validation RMSE drops from 42 to 31.<br/>\n<br/>\nWhich evaluation is best supported?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>Drop B; its low individual correlation proves it carries no useful information for prediction.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>Drop B; only features with high individual correlation should ever be included in a model.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>Keep B; the validation improvement shows it adds useful information beyond what A provides.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>Keep B; any feature that changes the validation score should always be included automatically.</span></div>"
+          }
+        ],
+        "answer": "C",
+        "explanation_html": "<div>Explanation: <span>A feature with low marginal correlation can still improve predictions by capturing information not already in other features. The validation RMSE drop (42 to 31) directly supports keeping B. A and B rely solely on individual correlation, ignoring joint predictive value. D's \"always\" is too strong: each addition should be evaluated against complexity.</span></div>"
+      },
+      {
+        "number": 12,
+        "prompt_html": "<div><span><span><p>A model with input features  <span> x_1, x_2 </span>  predicts  <span> ŷ=β_0+β_1x_1+β_2x_2+β_3x_1^2+β_4x_1x_2+β_5x_2^2 </span>. Here <span> β_0 </span> is the intercept and the other <span> β </span> values are fitted coefficients. The input table has one column for each term, including a column of 1s for the intercept.</p>\n<p>Residuals (actual minus predicted outputs) have a roughly bell-shaped histogram and similar spread across prediction sizes. However, correlation between each residual and the next residual in time is 0.85; this is called lag-1 correlation.</p>\n<p><strong>Mark these statements T or F:</strong></p>\n<p><strong>I.</strong> The input table has six columns: an intercept column and five other columns.</p>\n<p><strong>II.</strong> Predictions can be curved in the inputs while being linear in the coefficients: no coefficient is squared or multiplied by another coefficient.</p>\n<p><strong>III.</strong> A bell-shaped residual histogram proves that the inputs are also bell-shaped and successive errors are uncorrelated.</p>\n<p><strong>IV.</strong> The strong relationship between successive errors still needs attention, despite the histogram and similar spread.</p></span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>T; T; T; F.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>T; T; F; T.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>T; F; T; T.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>F; T; T; T.</span></div>"
+          }
+        ],
+        "answer": "B",
+        "explanation_html": "<div>Explanation: <span>I, II and IV are true. Squares and interactions create design columns; coefficients still enter linearly. Residual normality neither requires normal predictors nor establishes uncorrelated errors. All options mark three statements true, so the number of true statements cannot identify the answer. A misjudges error dependence, C misclassifies coefficient linearity, and D miscounts the columns; all three wrongly accept III.</span></div>"
+      },
+      {
+        "number": 13,
+        "prompt_html": "<div><span><span>A straight line is fitted by ordinary least squares (OLS) to three data points. Here <inlinemath>x</inlinemath> is the input and <inlinemath>y</inlinemath> is the actual output.<br/>\n \n<table>\n<tbody>\n<tr>\n<th><inlinemath>x</inlinemath></th>\n<th>0</th>\n<th>2</th>\n<th>4</th>\n</tr>\n<tr>\n<td><inlinemath>y</inlinemath></td>\n<td>3</td>\n<td>9</td>\n<td>9</td>\n</tr>\n</tbody>\n</table>\n<br/>\nThe OLS line is <span> ŷ=4+1.5x </span>. Its predictions are 4, 7, 10 — none exactly equal to y.<br/>\n<br/>\n<b>Assertion:</b> It is expected that the OLS line does not pass through every point when the points are not perfectly collinear.<br/>\n<br/>\n<b>Reason:</b> OLS selects the line with the smallest sum of absolute prediction errors.</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>Both are true, and the Reason correctly explains the Assertion.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>Both are true, but the Reason does not explain the Assertion.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>The Assertion is true, but the Reason is false.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>The Assertion is false, but the Reason is true.</span></div>"
+          }
+        ],
+        "answer": "C",
+        "explanation_html": "<div>Explanation: <span>Non-collinear points cannot all lie on a straight line, so the OLS line generally does not pass through all of them — the assertion is true. OLS minimises the sum of <i>squared</i> prediction errors, not absolute errors, so the stated reason is false.</span></div>"
+      },
+      {
+        "number": 14,
+        "prompt_html": "<div><span><span><p>A Ridge regression model is tested at two penalty strengths on the same data.</p>\n<img alt=\"Original question figure\" src=\"assets/8227f8c61c9546cda79eeff3a0929b54.png\"/><div><div><div><div></div></div></div><div><div></div></div></div>\n<p>How many of the following recommendations are justified?</p>\n<p><strong>I.</strong> The <span> λ= 0.01 </span> model is the better choice because its lower training error shows superior learning.</p>\n<p><strong>II.</strong> The <span> λ= 10 </span> model shows signs of underfitting because both errors are high and close together.</p>\n<p><strong>III.</strong> The best <span> λ </span> must be one of these two tested values and no other value needs checking.</p>\n<p><strong>IV.</strong> Trying a moderate <span> λ </span> between <span> 0.01 </span> and <span> 10 </span> is worth exploring using validation performance.</p></span></span></div>",
+        "options": [],
+        "answer": "2.0",
+        "explanation_html": "<div>Explanation: <span>II and IV are justified. The λ= 0.01 model has a large train-validation gap (3 vs 15), indicating\noverfitting, so I is false. At λ= 10, both errors are high and close (12 vs 13), suggesting underfitting (II). The\nbest penalty may lie between these extremes, so III is false. Trying intermediate values and selecting based on\nvalidation is standard practice (IV).</span></div>"
+      },
+      {
+        "number": 15,
+        "prompt_html": "<div><span><span><p>A regression model uses six training examples and two input features.</p>\n<ul>\n<li><span> (X) </span> is the input table written as a matrix: six rows and three columns. The first column is all 1s, for the intercept.</li>\n<li><span> (y) </span> is the column of six actual outputs.</li>\n<li><span> β=(β_0,β_1,β_2)^⊤ </span> contains the intercept and two input coefficients.</li>\n<li>Predictions are <span> Xβ </span>.</li>\n<li>The superscript <span> ⊤ </span> means transpose: interchange rows and columns.</li>\n<li>Let <span> A=X^⊤X </span>.</li>\n<li><span> L(β) </span> is the sum of squared prediction errors:</li>\n</ul>\n<p><span> L(β)=(y-Xβ)^⊤(y-Xβ)=y^⊤y-2β^⊤X^⊤y+β^⊤Aβ </span>.</p>\n<p>The coefficients were found by <strong>differentiating (L)</strong> <strong>with respect to each coefficient</strong> and setting the derivatives to zero. This gives the normal equations:</p>\n<p><span> Aβ̂=X^⊤y </span>.</p>\n<p>The hat marks fitted coefficients.<br/>\n<br/>\n<img alt=\"Original question figure\" src=\"assets/d283cebf1bdf4abe9566175950d1de8f.png\"/><div><div><div><div></div></div></div><div><div></div></div></div></p>\n<p><strong>Mark each statement True (T) or False (F).</strong></p>\n<p><strong>I.</strong> The model has two input features and three fitted coefficients.</p>\n<p><strong>II.</strong> The residual column <span> y-Xβ̂ </span> contains six errors.</p>\n<p><strong>III.</strong> The column of derivatives of <span> β^⊤Aβ </span> is <span> Aβ </span>.</p>\n<p><strong>IV.</strong> Because all diagonal entries of <span> A </span> are positive, <span> A </span> is invertible and the normal equations yield exactly one solution.</p></span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>T; T; F; T.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>F; T; T; T.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>T; F; F; F.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>F; F; T; F.</span></div>"
+          }
+        ],
+        "answer": "A",
+        "explanation_html": "<div>Explanation: <span>I is true: two input features plus an intercept give three coefficients. II is true: six training examples give six residuals. The derivative of <span> β^⊤Aβ </span> is <span> 2Aβ </span>, not <span> Aβ </span>, so III is false. IV is true: <span> A </span> is diagonal with positive entries (6, 2, 4), so it is invertible and the normal equations have exactly one solution.</span></div>"
+      },
+      {
+        "number": 16,
+        "prompt_html": "<div><span><span>A logistic-regression model has two features: <span> z=β_0+β_1x_1+β_2x_2 </span> and the predicted probability is obtained using the sigmoid function.<br/>\n<br/>\nFor one batch, the model produces the following predictions:<br/>\n  <img alt=\"Original question figure\" src=\"assets/57b863820d2e4aa0bf1a9a37709defcf.png\"/><div><div><div><div></div></div></div><div><div></div></div></div><br/>\n<br/>\nFor each feature, the batch gradient is calculated by taking the average of:<br/>\n \n<p><span> (predicted probability-actual value)×feature value </span></p>\n<p>The parameter update is then:</p>\n<p><span> new parameter=old parameter-learning rate×batch gradient </span></p>\n<br/>\nThe learning rate is <b>0.3</b>.<br/>\n<br/>\nThe training process can be viewed as:<br/>\n<img alt=\"Original question figure\" src=\"assets/786613cbe7d441088f4558f39b8cd66b.png\"/><div><div><div><div></div></div></div><div><div></div></div></div><br/>\n<br/>\nA student makes the following argument:<br/>\n\"Observation 1 strongly underpredicts the positive class, so <span> β_1 </span> and <span> β_2 </span> should both increase. Observation 2 is confidently wrong, so its error should dominate the entire batch. Therefore, the batch update should increase both coefficients.\"<br/>\n<br/>\nWhich evaluation is best supported?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>The argument is correct because the prediction error alone determines the direction of every coefficient update.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>The argument is incorrect because feature values also determine each gradient, and all observations contribute before updating.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>The argument is correct because the largest prediction error determines the direction of every coefficient update.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>The argument is incorrect because each coefficient should use only the error of its corresponding observation.</span></div>"
+          }
+        ],
+        "answer": "B",
+        "explanation_html": "<div>Explanation: <span>The student's reasoning is incorrect because a coefficient's gradient depends on <b>both the prediction error and the corresponding feature value</b>.<br/><br/>For Observation 1: <br/>• Prediction error = <span> 0.20 - 1 = -0.80 </span><br/>• Contribution to <span> β_1 </span> = <span> -0.80 ×2 = -1.60 </span><br/>• Contribution to <span> β_2 </span> = <span> -0.80 ×(-1) = +0.80 </span><br/>For Observation 2: <br/>• Prediction error = <span> 0.80 - 0 = +0.80 </span><br/>• Contribution to <span> β_1 </span> = <span> +0.80 ×1 = +0.80 </span><br/>• Contribution to <span> β_2 </span> = <span> +0.80 ×2 = +1.60 </span><br/>For Observation 3: <br/>• Prediction error = <span> 0.60 - 1 = -0.40 </span><br/>• Contribution to <span> β_1 </span> = <span> -0.40 ×(-1) = +0.40 </span><br/>• Contribution to <span> β_2 </span> = <span> -0.40 ×(-2) = +0.80 </span><br/><br/>The batch gradient for <span> β_1 </span> is: <span> (-1.60 + 0.80 + 0.40) / 3 = -0.1333 </span><br/><br/>Therefore: <span> new β_1 = old β_1 - 0.3 ×(-0.1333) ≈old β_1 + 0.04 </span>. So <b><span> β_1 </span> increases</b>.<br/><br/>The batch gradient for <span> β_2 </span> is: <span> (0.80 + 1.60 + 0.80) / 3 = 1.0667 </span><br/><br/>Therefore: <span> new β_2 = old β_2 - 0.3 ×1.0667 ≈old β_2 - 0.32 </span>. So <b><span> β_2 </span> decreases</b>.<br/><br/>Therefore, the two coefficients move in <b>different directions</b>. The largest prediction error does not simply determine every parameter update. Each feature's value affects the direction and magnitude of its gradient, and <b>all observations contribute to the batch gradient before the parameters are updated</b>.</span></div>"
+      },
+      {
+        "number": 17,
+        "prompt_html": "<div><span><span><p><strong>A regression model predicts a numerical output. Several error measures are commonly used:</strong></p>\n<ul>\n<li><strong>MAE (mean absolute error)</strong> averages the absolute prediction errors.</li>\n<li><strong>MSE (mean squared error)</strong> averages the squared prediction errors; RMSE is its square root.</li>\n<li><strong><span> R^2 </span></strong> measures the fraction of output variation explained by the model.</li>\n<li><strong>Adjusted <span> R^2 </span></strong> modifies <span> R^2 </span> by penalising additional input features.</li>\n<li><strong>MAPE</strong> averages <span> 100|y-ŷ/y| </span> over all examples.</li>\n</ul>\n<p><strong>Mark each statement True (T) or False (F).</strong></p>\n<p><strong>I.</strong> RMSE gives more weight to large errors than MAE because squaring amplifies bigger deviations before averaging.</p>\n<p><strong>II.</strong> Adding a feature to a least-squares model can never decrease <span> R^2 </span> on the same training data.</p>\n<p><strong>III.</strong> Adjusted <span> R^2 </span> can decrease when a newly added feature does not reduce error enough to offset the complexity penalty.</p>\n<p><strong>IV.</strong> MAPE is well defined for every dataset regardless of the actual output values.</p></span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>T; F; T; F.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>T; T; F; T.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>F; T; T; F.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>T; T; T; F.</span></div>"
+          }
+        ],
+        "answer": "D",
+        "explanation_html": "<div>Explanation: <span>I: squaring amplifies large errors, so RMSE gives them more weight than MAE — true. II: adding a feature can only maintain or reduce SSE on training data, so <span> R^2 </span> cannot decrease — true. III: the adjusted formula penalises complexity, so adjusted <span> R^2 </span> can drop even when <span> R^2 </span> rises slightly — true. IV: MAPE divides by the actual output <span> y </span>; it is undefined when any <span> y=0 </span> — false.</span></div>"
+      },
+      {
+        "number": 18,
+        "prompt_html": "<div><span><span>A researcher compares four regression models:\n<table>\n<tbody>\n<tr>\n<th><b>Model</b></th>\n<th> </th>\n<th><b>Training RMSE</b></th>\n<th><b>Validation RMSE</b></th>\n</tr>\n<tr>\n<td>A</td>\n<td> </td>\n<td>1.2</td>\n<td>8.5</td>\n</tr>\n<tr>\n<td>B</td>\n<td> </td>\n<td>3.1</td>\n<td>5.2</td>\n</tr>\n<tr>\n<td>C</td>\n<td> </td>\n<td>4.6</td>\n<td>5.0</td>\n</tr>\n<tr>\n<td>D</td>\n<td> </td>\n<td>7.0</td>\n<td>7.3</td>\n</tr>\n</tbody>\n</table>\n<br/>\nThe researcher makes the following observations:<br/>\n1. <b>A</b> has learned the training relationship most accurately because it has the lowest training RMSE.<br/>\n2. <b>D</b> should generalise best because its training and validation errors are closest.<br/>\n3. <b>C</b> provides the strongest evidence of good generalisation among the four models.<br/>\n<b>Which evaluation is best supported by the evidence?</b></span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>Claims 1 and 2 are supported because training fit and error gap indicate generalisation quality.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>Claims 1 and 3 are supported because training fit and validation error indicate generalisation quality.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>Claims 2 and 3 are supported because error gap and validation error indicate generalisation quality.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>Claims 1 and 3 are supported because training fit and error gap indicate generalisation quality.</span></div>"
+          }
+        ],
+        "answer": "B",
+        "explanation_html": "<div>Explanation: <span>Claim 1 is true because lowest training error means the model fits the training data best. Claim 3 is true because Model C has the lowest validation error and a small gap, indicating strong generalisation. Claim 2 is false; D has the closest gap but very high errors, indicating underfitting, not good generalisation. Option D in the question incorrectly uses 'error gap' instead of 'validation error' as the justification for Claim 3.</span></div>"
+      },
+      {
+        "number": 19,
+        "prompt_html": "<div><span><span><p>A flexible polynomial model has training RMSE of 1 and validation RMSE of 15. A simpler linear model has training RMSE of 9 and validation RMSE of 10. Both use the same training data.</p>\n<p>How many of the following conclusions are supported by this evidence?</p>\n<p><strong>I.</strong> The polynomial model likely has high variance because its predictions are overly sensitive to the training sample.</p>\n<p><strong>II.</strong> The linear model generalises better than the polynomial model based on the validation evidence.</p>\n<p><strong>III.</strong> The polynomial model’s low training error proves it will also have low error on new unseen data.</p>\n<p><strong>IV.</strong> Adding more training data is more likely to help the polynomial model than the linear model.</p></span></span></div>",
+        "options": [],
+        "answer": "3.0",
+        "explanation_html": "<div>Explanation: <span>I, II and IV are supported. The polynomial’s large train-validation gap (1 vs 15) indicates high\nvariance and overfitting (I). The linear model’s validation RMSE (10) is lower (II). III is false: low training\nerror with high validation error is the hallmark of overfitting, not a guarantee of good new-data performance.\nHigh-variance models benefit more from additional training data (IV)</span></div>"
+      },
+      {
+        "number": 20,
+        "prompt_html": "<div><span><span>A gradient is the loss derivative with respect to the model weights. Different training examples give different gradients.<br/>\n<br/>\nAt the <i>same weights</i>, compare mean gradients from batches of 4 and 32 examples. Examples are drawn independently, with equal chance, from the same training set.<br/>\n<br/>\nWhich statement about the 32-example batch is justified?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>It divides the expected training gradient by eight.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>Its mean gradient estimates a different training objective.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>Its mean gradient varies less between random batches.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>It guarantees descent for the full training loss.</span></div>"
+          }
+        ],
+        "answer": "C",
+        "explanation_html": "<div>Explanation: <span>Averaging more independent examples reduces variation between batch gradients. It does not change the expected gradient or the underlying loss. A particular batch can still point away from the full-training-loss descent direction.</span></div>"
+      },
+      {
+        "number": 21,
+        "prompt_html": "<div><span><span>Three available features (input columns) are <i>temperature</i>, <i>vibration</i> and a rare 0/1 <i>alarm</i>. The team fits models using different nonempty subsets, such as {temperature} or {temperature, alarm}, and compares validation scores.<br/>\n<br/>\nVariance measures spread; Pearson correlation measures a straight-line relationship. Which statements are correct?<br/>\nI. A constant column cannot distinguish examples. Removing an exact copied column can reduce repeated information.<br/>\nII. An alarm must be useless if it rarely changes, and zero Pearson correlation proves that two variables have no relationship.<br/>\nIII. Checking every nonempty subset of these three features requires checking seven subsets.<br/>\nIV. Adding one input at a time or removing one input at a time must find the best possible group, just because validation scores are used.<br/>\nV. Forward selection adds inputs one at a time; backward elimination removes them one at a time. Either method can miss a useful combination.</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>I, II and IV only.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>I, III and V only.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>II, III and IV only.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>III, IV and V only.</span></div>"
+          }
+        ],
+        "answer": "B",
+        "explanation_html": "<div>Explanation: <span>I, III and V are correct. Low variance or zero Pearson correlation does not establish irrelevance or independence. There are <span> 2^3-1=7 </span> nonempty subsets. One-at-a-time searches are cheaper but can miss the best combination. Use validation for subset choice; reserve the test set for final evaluation.</span></div>"
+      },
+      {
+        "number": 22,
+        "prompt_html": "<div><span><span>Both models have been trained to convergence using representative data and proper training/validation splits.\n<table>\n<tbody>\n<tr>\n<th>Model</th>\n<th>Training versus validation error</th>\n<th>As training data increase</th>\n</tr>\n<tr>\n<td>A</td>\n<td>Both high and nearly equal</td>\n<td>Both stay high</td>\n</tr>\n<tr>\n<td>B</td>\n<td>Training low; validation high</td>\n<td>Validation error decreases</td>\n</tr>\n</tbody>\n</table>\n<br/>\nRegularisation penalises large coefficients. Greater flexibility lets a model represent more complex patterns.<br/>\n<br/>\nWhich pair of next steps is best supported?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>A: increase regularisation strength; B: increase model flexibility.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>A: increase model flexibility; B: increase model flexibility.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>A: increase model flexibility; B: increase training data.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>A: increase regularisation strength; B: increase training data.</span></div>"
+          }
+        ],
+        "answer": "C",
+        "explanation_html": "<div>Explanation: <span>A shows underfitting: similar high errors that do not improve with more comparable data. Greater flexibility is worth testing. B shows a generalisation gap that narrows with more data, supporting additional independent training examples. Neither diagnosis guarantees improvement, so check the changes on validation data.</span></div>"
+      },
+      {
+        "number": 23,
+        "prompt_html": "<div><span><span>In mini-batch gradient descent, the batch size determines how many training examples are used to compute each gradient update. Full-batch gradient descent uses all training examples in every update.<br/>\n<br/>\nWhich statement about full-batch gradient descent is correct?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>It gives the noisiest gradient estimates because it averages over all training examples.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>It computes the exact training gradient, removing all sampling randomness from updates.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>It always converges faster in wall-clock time than using any smaller mini-batch size.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>It guarantees escape from any shallow local minimum because it sees the entire dataset.</span></div>"
+          }
+        ],
+        "answer": "B",
+        "explanation_html": "<div>Explanation: <span>Using all examples gives the exact gradient of the full training loss, with no sampling noise. A is backwards: averaging more examples reduces noise. C ignores that smaller batches allow more frequent updates and better hardware parallelism. D is wrong: the exact gradient can point directly into a local minimum, offering no escape mechanism.</span></div>"
+      },
+      {
+        "number": 24,
+        "prompt_html": "<div><span><span>Choose the correct preprocessing statements.<br/>\n<br/>\nMachine types have no order; severity is low, medium or high. Median means middle value; IQR is the width of the middle 50% of values. Min–max scaling uses the training minimum and maximum.<br/>\n<br/>\nI. Median/IQR scaling is less affected by extreme values than min–max scaling.<br/>\nII. Choose missing-value replacements using training data only.<br/>\nIII. Use separate 0/1 columns for machine types and ordered codes for severity.<br/>\nIV. A copied record in training and validation is independent new evidence.<br/>\nV. Min–max scaling fitted on training data maps all test-set values to <inlinemath>[0,1]</inlinemath>.<br/>\n<br/>\nWhich statements are correct?</span></span></div>",
+        "options": [
+          {
+            "label": "A",
+            "html": "<div><span>I, II and IV only.</span></div>"
+          },
+          {
+            "label": "B",
+            "html": "<div><span>II, III and V only.</span></div>"
+          },
+          {
+            "label": "C",
+            "html": "<div><span>I, IV and V only.</span></div>"
+          },
+          {
+            "label": "D",
+            "html": "<div><span>I, II and III only.</span></div>"
+          }
+        ],
+        "answer": "D",
+        "explanation_html": "<div>Explanation: <span>I–III are correct. Copies are not independent records. A test-set value outside the training range can scale below 0 or above 1. For severity, codes such as 1, 2, 3 preserve the order; they do not prove equal gaps between levels.</span></div>"
+      }
+    ]
+  }
+]

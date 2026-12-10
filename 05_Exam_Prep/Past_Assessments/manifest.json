@@ -1,0 +1,127 @@
+{
+  "verified_date": "2026-12-11",
+  "quiz_count": 2,
+  "question_count": 54,
+  "assessments": [
+    {
+      "title": "Contest 1 - 2024 Batch",
+      "date": "25 September 2026",
+      "source_url": "https://my.newtonschool.co/course/hw9744p7cdhu/assessment/bsny397f77pj",
+      "question_count": 30,
+      "figures": [
+        {
+          "question": 3,
+          "file": "assets/5ee061da21dd44079fca003693aaf722.png",
+          "sha256": "c9d5c365ac1557ece0114913c9a864806b987298fecdc9c8e98c25060d044b33"
+        },
+        {
+          "question": 4,
+          "file": "assets/d428869ed55947bc9ab0105a16d56c78.png",
+          "sha256": "37eb8c2d370e7af3cb4ed849857b459908a0f4358beddbc9d38ddff962b37502"
+        },
+        {
+          "question": 7,
+          "file": "assets/3dc93c8881314242981d4692f088fd5d.png",
+          "sha256": "ed3cd6dd9532c8b09d56de3a9038cb8d5c177eeb6e21c835f67a94d6bd40aabe"
+        },
+        {
+          "question": 12,
+          "file": "assets/6e038e4b81e040dbb1f1cba789836fcb.png",
+          "sha256": "0a187bb8e3faa1f972f2cd284ceb3c130ba1b81f058957a6b07f18fb886d41e0"
+        },
+        {
+          "question": 14,
+          "file": "assets/6db6dcc94f06444d89bc8b56e9f3ea6c.png",
+          "sha256": "d8d9180068730d6135df61dcc2c405e7d984002c84fac1b4b8fb3abf87cf8ed3"
+        },
+        {
+          "question": 21,
+          "file": "assets/038ee110b8e047d598ffa1d41c3491e4.png",
+          "sha256": "9aeb7bc57e816015e9b89ef089ef3c226e04bfa0bc1dcbb712d375757270cc33"
+        },
+        {
+          "question": 22,
+          "file": "assets/2039cc428ed34a80910f9789171b3188.png",
+          "sha256": "f723c5ccdae8be9731ca2ef3c35f8d79efd4a0bbf563edd470303c9f80e34c25"
+        },
+        {
+          "question": 24,
+          "file": "assets/31a9d05eae074ed59ef08ca4ff0cdc8e.png",
+          "sha256": "3b7faeebf26981b35729534055582dcb3b478be7fe3dbc24a049c5ff20390533"
+        },
+        {
+          "question": 26,
+          "file": "assets/9909efcce7af43bcb5ce3d7cee966d60.png",
+          "sha256": "2db7b9d20ebfd3ba157f3621f64507b66954e81fe793c9d61741e2dc93569686"
+        },
+        {
+          "question": 27,
+          "file": "assets/599c0c68ee284c90be73a54149976cda.png",
+          "sha256": "0a777fea70ee24c17a62408b520a267a282cca49a493889654370ccb469353a0"
+        },
+        {
+          "question": 27,
+          "file": "assets/5594f27b96e44cbbafac060cb639a4e6.png",
+          "sha256": "5aa1e28d9b08ccf061b53c262c2c1d41db0e2621d553f2942eb8f58b4fe30558"
+        },
+        {
+          "question": 28,
+          "file": "assets/d5d9f11d40e24545a853a36f7b1d8a7b.png",
+          "sha256": "beaa3ef43b211691f7f6ea70f230a0b3befdd06e9d6b84afdbc75d4cdfca9c81"
+        },
+        {
+          "question": 29,
+          "file": "assets/d5d9f11d40e24545a853a36f7b1d8a7b.png",
+          "sha256": "beaa3ef43b211691f7f6ea70f230a0b3befdd06e9d6b84afdbc75d4cdfca9c81"
+        },
+        {
+          "question": 30,
+          "file": "assets/d5d9f11d40e24545a853a36f7b1d8a7b.png",
+          "sha256": "beaa3ef43b211691f7f6ea70f230a0b3befdd06e9d6b84afdbc75d4cdfca9c81"
+        }
+      ],
+      "pdf": "Contest_01_2026_Quiz_Solutions.pdf",
+      "markdown": "Contest_01_2026_Quiz_Solutions.md"
+    },
+    {
+      "title": "Mid-Semester Part 2 - MCQs + Puzzles",
+      "date": "15 October 2026",
+      "source_url": "https://my.newtonschool.co/course/hw9744p7cdhu/assessment/qsf5vno31q0z",
+      "question_count": 24,
+      "figures": [
+        {
+          "question": 1,
+          "file": "assets/57c5fe92f0e54ce69871456f25956768.png",
+          "sha256": "3e41c43f1c80a5dc1c300ac9651484c287f1bcc1fcbbc593d087b3440e717d69"
+        },
+        {
+          "question": 7,
+          "file": "assets/029c6a954105463eb1cb49486cd10bb8.png",
+          "sha256": "bae430981f4862d9f5bd6d56d5515606ef9e71878afc43b3a55d3bd1a274526b"
+        },
+        {
+          "question": 14,
+          "file": "assets/8227f8c61c9546cda79eeff3a0929b54.png",
+          "sha256": "d0b1a24abc1f0da383815e051b755beea084b8015f2372afa2afd10e7e59a0c8"
+        },
+        {
+          "question": 15,
+          "file": "assets/d283cebf1bdf4abe9566175950d1de8f.png",
+          "sha256": "df2c1dd8c80a8ecd002b4416b71b10d5270991cb3f29040ffc07c51acd163a04"
+        },
+        {
+          "question": 16,
+          "file": "assets/57b863820d2e4aa0bf1a9a37709defcf.png",
+          "sha256": "c5037734230088f0cf65c71f375497d2f8ffed5e7fba2e5bb2bfdf8da6d4e397"
+        },
+        {
+          "question": 16,
+          "file": "assets/786613cbe7d441088f4558f39b8cd66b.png",
+          "sha256": "de3ef10e2e42d2b65d60b5c190a929a7ffe973d65d4bf379a6a2dd2f1479daa6"
+        }
+      ],
+      "pdf": "Mid_Sem_2026_Quiz_Solutions.pdf",
+      "markdown": "Mid_Sem_2026_Quiz_Solutions.md"
+    }
+  ]
+}

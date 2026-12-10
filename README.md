@@ -11,6 +11,17 @@ All materials are categorized into dedicated folders and cross-referenced module
 - 📁 **AML Notes & Worksheets (Google Drive)**: [Google Drive Folder](https://drive.google.com/drive/u/2/folders/1L7aVVAE6_WF0m2sMKjc1BR6zBrrlQnLa)
 - 🐙 **AML Lab Questions (GitHub Repo)**: [gourabrajak-cloud/aml_lab](https://github.com/gourabrajak-cloud/aml_lab)
 
+## Past AML Quizzes
+
+All **2 quizzes / 54 questions** listed in the AML portal's Quiz Contests tab were archived on **11 December 2026**. Each archive includes the original question order, options, tables and figures, a quick answer key, and explanations. Added study clarifications are labelled separately from the portal explanations.
+
+| Quiz | Date | Questions | PDF | Editable notes |
+| :--- | :--- | ---: | :--- | :--- |
+| Contest 1 - 2024 Batch | 25 September 2026 | 30 | [Solutions PDF](05_Exam_Prep/Past_Assessments/Contest_01_2026_Quiz_Solutions.pdf) | [Markdown](05_Exam_Prep/Past_Assessments/Contest_01_2026_Quiz_Solutions.md) |
+| Mid-Semester Part 2 - MCQs + Puzzles | 15 October 2026 | 24 | [Solutions PDF](05_Exam_Prep/Past_Assessments/Mid_Sem_2026_Quiz_Solutions.pdf) | [Markdown](05_Exam_Prep/Past_Assessments/Mid_Sem_2026_Quiz_Solutions.md) |
+
+See the [quiz archive index](05_Exam_Prep/Past_Assessments/README.md) for topic references and source details. This archive covers quizzes only.
+
 ---
 
 ### Directory Structure

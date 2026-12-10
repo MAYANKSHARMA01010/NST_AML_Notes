@@ -17,3 +17,6 @@ __pycache__/
 
 # Logs
 *.log
+
+# Temporary document captures, rendering checks and build environment
+tmp/
