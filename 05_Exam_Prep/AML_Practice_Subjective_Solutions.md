@@ -1,6 +1,6 @@
-# AML Subjective Practice — Easy Answers and Worked Numericals
+# AML Subjective Practice — Exam-Ready Answers and Worked Numericals
 
-Companion to `AML_Practice_Subjective.pdf`. Covers **Q1–Q29, every subpart, and N1–N15**. Each original question, including its tables and figures, appears first, followed by its answer. Numbering matches the original paper. Answers are written so you can understand them and then reproduce the main points in a written exam.
+Companion to `AML_Practice_Subjective.pdf`. Covers **Q1–Q29, every subpart, and N1–N15**. Each original question, including its tables and figures, appears first, followed by its answer. Numbering matches the original paper. The answers use clear English, complete explanations and step-by-step derivations suitable for a written exam. Match the answer length to the marks available: definitions need a short paragraph, while derivations and numerical problems need the shown working.
 
 **Notation:** n = rows, p = input features, ŷ = prediction, e = y−ŷ, SSE/RSS = sum of squared residuals. Use natural logs except entropy/information gain, which use log₂. Unless stated otherwise, the intercept is not penalised. Different loss normalisations change the numerical meaning of λ; the convention is stated where needed.
 
@@ -12,17 +12,47 @@ Companion to `AML_Practice_Subjective.pdf`. Covers **Q1–Q29, every subpart, an
 
 ### Answer
 
-**(a)** Traditional programming uses rules written by a programmer to transform inputs into outputs. A spam rule such as “contains FREE” misses “FR33” unless someone adds another rule. Spammers can keep inventing variations. ML learns patterns from examples, though it can also fail on unfamiliar patterns.
+**(a) Traditional programming and its limitation**
 
-**(b)** Traditional: **Data + Rules → Outputs**. ML training: **Data + Known outputs → Learned model/rules**. At prediction time: new data + learned model → predictions.
+Traditional programming is an approach in which a programmer writes explicit rules to convert input data into the required output. The computer follows these rules; it does not learn them from examples.
 
-**(c)** The relationship is **AI ⊃ ML ⊃ DL**. A rule-based chess/search system can be AI without ML. Every DL model is an ML model.
+For example, a spam filter may contain the rule: “Mark a message as spam if it contains the word FREE.” If a spammer writes FR33, the exact-word rule will not match. The programmer must keep adding new rules for new spellings. This makes a rule-based filter difficult to maintain. A machine-learning filter learns patterns from labelled messages and can use several clues together, instead of depending on one fixed keyword.
 
-**(d)** “Deep” means many successive representation-learning layers. Early image layers can learn edges, later ones shapes and objects; audio layers can learn sound patterns. This reduces the need to hand-design all features, but usually needs more data and computation.
+**(b) Input–output relationships**
 
-**(e)** Labelled data has inputs and correct targets, such as an X-ray plus a diagnosis. Unlabelled data has inputs only. Labels cost expert time, money and quality checks.
+- **Traditional programming: Data + Rules → Output.**
+- **Machine-learning training: Data + Correct outputs → Learned model.**
+- After training: New data + Learned model → Predicted output.
 
-**(f)** Search: route finding; LLMs: a writing assistant; robotics: a warehouse robot; NLP: translating a message; computer vision: face unlock. These areas overlap.
+**(c) Relationship between AI, ML and DL**
+
+Artificial Intelligence (AI) is the broad field of making machines perform tasks that normally require human intelligence. Machine Learning (ML) is a part of AI that learns from data. Deep Learning (DL) is a part of ML that uses neural networks with multiple layers.
+
+Draw three nested boxes: **AI contains ML, and ML contains DL**. Every deep-learning model is a machine-learning model. However, every AI system is not an ML system. For example, an expert system that follows manually written rules is AI without machine learning.
+
+![Diagram to reproduce in the exam](assets/exam_diagrams/ai_ml_dl.png)
+
+**(d) Meaning of “deep”**
+
+“Deep” refers to the presence of multiple layers that learn successive representations of the input. For an image, early layers may identify edges, middle layers may identify shapes, and later layers may identify objects.
+
+Images and audio contain many complex patterns in raw form. Deep learning can learn suitable features directly from this raw data, whereas traditional ML often requires a person to design the features first. Deep learning usually requires more training data and computation.
+
+**(e) Labelled and unlabelled data**
+
+Labelled data contains both the input and its correct target. For example, an X-ray together with the label “pneumonia” is labelled data. Unlabelled data contains the input without the correct target, such as an X-ray with no diagnosis attached.
+
+Labelling is expensive because people must inspect the examples, assign correct labels and check their quality. In specialised fields such as medicine, trained experts are required.
+
+**(f) Five areas of AI with examples**
+
+| Area | Purpose | Everyday example |
+|---|---|---|
+| Search | Explore possible choices to find a suitable solution | Finding a route on a map |
+| Large language models | Learn language patterns to understand and generate text | A writing or question-answering assistant |
+| Robotics | Sense the environment and perform physical actions | A robot moving packages in a warehouse |
+| Natural language processing | Process human language | Translating a message into another language |
+| Computer vision | Extract information from images or videos | Recognising a face for phone unlocking |
 
 ## Q2 — Learning paradigms
 
@@ -32,26 +62,44 @@ Companion to `AML_Practice_Subjective.pdf`. Covers **Q1–Q29, every subpart, an
 
 ### Answer
 
-**(a)** Supervised: learn input-to-target relationships from labelled examples. Unsupervised: discover structure without supplied target labels. Semi-supervised: combine a small labelled set with a larger unlabelled set. Reinforcement learning (RL): learn actions through interaction and rewards.
+**(a) Four learning paradigms**
 
-**(b)** Grouping similar faces without names is unsupervised clustering. Once you name a person, spreading that name to matching photos is label propagation/semi-supervised use of the grouping.
+1. **Supervised learning:** A model learns from input–output pairs so that it can predict the target for new inputs.
+2. **Unsupervised learning:** A model finds patterns or groups in data for which target labels are not supplied.
+3. **Semi-supervised learning:** A model uses a small amount of labelled data together with a larger amount of unlabelled data.
+4. **Reinforcement learning:** An agent learns which actions to take by interacting with an environment and receiving rewards or penalties.
 
-**(c)** Agent = drone; environment = warehouse; actions = move, turn, pick or deliver; reward = successful safe delivery, with penalties for collisions/delay.
+**(b) Google Photos example**
 
-**(d)**
+First, the system groups photos containing similar faces without being told the person's name. This is **unsupervised clustering**. When the user names one face or group, the system can extend that name to other matching photos. This is **label propagation**, which uses a small amount of labelled information to help label unlabelled examples.
 
-| Scenario | Paradigm | Core task |
+**(c) Reinforcement learning in a warehouse**
+
+| RL term | Meaning in the drone example |
+|---|---|
+| Agent | The drone that makes decisions |
+| Environment | The warehouse, including shelves, packages and obstacles |
+| Action | Moving, turning, picking up or delivering a package |
+| Reward | A positive score for a correct delivery and a penalty for a collision or unnecessary delay |
+
+The drone's objective is to learn a policy that maximises its total reward over time, rather than only the immediate reward of one action.
+
+**(d) Classification of scenarios**
+
+| Scenario | Learning paradigm | Core task |
 |---|---|---|
-| Tomorrow's temperature | Supervised | Regression |
-| Cat/dog/fox image | Supervised | Classification |
-| Untagged customer groups | Unsupervised | Clustering |
-| 500 labelled out of 1 million X-rays | Semi-supervised | Usually classification, depending on the labels |
-| Self-play chess bot | Reinforcement | None of the three; sequential action selection |
-| Surge-price multiplier | Supervised if learning historical target multipliers | Regression |
+| Predict tomorrow's peak temperature | Supervised learning | Regression, because temperature is numerical |
+| Tag an image as cat, dog or fox | Supervised learning | Classification, because the output is a category |
+| Group customers without supplied tags | Unsupervised learning | Clustering |
+| Use 500 labelled X-rays to help label 1 million images | Semi-supervised learning | Classification when the labels are diagnoses |
+| Chess bot improving through self-play | Reinforcement learning | Sequential decision-making; none of the three listed prediction tasks |
+| Predict a surge-price multiplier from historical examples | Supervised learning | Regression, because the multiplier is numerical |
 
-Surge pricing can instead be an RL/control problem if prices are actions optimised using demand/revenue rewards. The scenario alone does not uniquely specify its learning setup.
+If the surge-pricing system chooses prices as actions and learns from revenue or demand rewards, it can instead be formulated as reinforcement learning. The table assumes that the task is to predict historical target multipliers.
 
-**(e)** Regression: linear regression, regression tree. Classification: logistic regression, classification tree. Clustering: K-Means, DBSCAN.
+**(e) Algorithms**
+
+Regression: linear regression and regression trees. Classification: logistic regression and classification trees. Clustering: K-Means and DBSCAN.
 
 ## Q3 — Problem framing and EDA
 
@@ -61,20 +109,57 @@ Surge pricing can instead be an RL/control problem if prices are actions optimis
 
 ### Answer
 
-**(a)** Example: “At the start of each month, predict whether an active customer will cancel within 30 days, using only information already available.” Blueprint: define the problem; set measurable goals (e.g. recall at an affordable contact budget); check data/technical feasibility; identify constraints (latency, privacy, cost); identify stakeholders (customers, retention team, engineering).
+**(a) Converting a business concern into an ML problem**
 
-**(b)** Structured: customer SQL table. Unstructured: image or free text. Semi-structured: JSON event. Time series: daily sales. Sources: internal data warehouse; public dataset repository; weather API; permitted website scraping; expert manual image labels.
+A measurable problem statement is: **“At the start of each month, predict whether an active customer will cancel the service within the next 30 days, using information available before that date.”** This is a supervised binary-classification problem.
 
-**(c)** ZIP code: nominal, even if written as digits. Items bought: discrete count. Stars 1–5: ordinal. Purchase amount: usually treated as continuous in modelling, although currency has discrete smallest units.
+The five blueprint steps are:
 
-**(d)** Six EDA goals: understand distributions; find missing values; identify outliers; detect errors/duplicates; explore feature/target relationships; discover class imbalance and correlated features. Univariate = one variable (histogram, box plot, category bar chart). Bivariate = two (scatter plot or grouped box plot). Multivariate = several (correlation heatmap or pair plots).
+1. **Problem:** Clearly define the outcome to predict, the prediction time and the unit of prediction.
+2. **Goals:** Set measurable targets, such as identifying a useful proportion of customers who will cancel within a fixed contact budget.
+3. **Feasibility:** Check whether enough reliable historical data and cancellation labels are available.
+4. **Constraints:** Identify limits on cost, response time, privacy, computing resources and model explanation.
+5. **Stakeholders:** Identify the customers, retention team, managers and engineers who will use or be affected by the system.
 
-**(e)** Right skew has a long right tail, typically **mode < median < mean**. Left skew has a long left tail, typically **mean < median < mode**. These are common shapes, not universal mathematical rules. Positive correlation: variables tend to rise together; negative: one tends to fall as the other rises; zero Pearson correlation: no linear association, though a nonlinear relationship may remain.
+**(b) Data types and sources**
 
-```text
-Right skew:  peak /\____→ long tail
-Left skew:   long tail ←____/\ peak
-```
+| Data type | Explanation | Example |
+|---|---|---|
+| Structured | Has a fixed row-and-column schema | A customer table in a database |
+| Unstructured | Does not follow a fixed tabular schema | Images, audio or free-text reviews |
+| Semi-structured | Uses tags or keys, but allows flexible structure | JSON event records |
+| Time series | Records observations in time order | Daily sales or hourly temperature |
+
+Examples of sources are an internal sales warehouse, a public dataset repository, a weather API, permitted extraction of public website data, and manually labelled images.
+
+**(c) Types of variables**
+
+- **ZIP code: Nominal.** It identifies a location; arithmetic on its digits has no useful meaning.
+- **Number of items bought: Discrete.** It takes countable whole-number values.
+- **1–5 star rating: Ordinal.** The values have an order, but the difference between adjacent ratings need not represent an equal change in satisfaction.
+- **Purchase amount: Continuous for ordinary modelling.** It represents a measured numerical quantity, although money is recorded in fixed currency units.
+
+**(d) Goals and types of EDA**
+
+Exploratory Data Analysis (EDA) helps us understand the dataset before modelling. Its goals include understanding distributions, finding missing values, detecting outliers, identifying errors or duplicates, examining relationships and checking imbalance or redundancy.
+
+| Analysis | Number of variables | Suitable plots |
+|---|---|---|
+| Univariate | One | Histogram or box plot for numerical data; bar chart for categorical data |
+| Bivariate | Two | Scatter plot for two numerical variables; grouped box plot for a numerical and categorical variable |
+| Multivariate | More than two | Correlation heatmap or a set of pairwise plots |
+
+**(e) Skewness and correlation**
+
+A **right-skewed distribution** has a long tail towards larger values. In a typical single-peaked example, mode < median < mean because the large values pull the mean to the right.
+
+A **left-skewed distribution** has a long tail towards smaller values. Typically, mean < median < mode. These orders describe the usual exam sketches, rather than every possible distribution.
+
+Positive correlation means that the variables tend to increase together. Negative correlation means that one tends to decrease as the other increases. Zero Pearson correlation means no linear association; a nonlinear relationship may still exist.
+
+For the sketches, draw frequency vertically and the observed value horizontally. Put the long tail on the right for right skew and on the left for left skew.
+
+![Diagram to reproduce in the exam](assets/exam_diagrams/skewness.png)
 
 ## Q4 — Cleaning, scaling and encoding
 
@@ -84,26 +169,60 @@ Left skew:   long tail ←____/\ peak
 
 ### Answer
 
-**(a)** Delete missing rows when few are affected and deletion is unlikely to introduce bias or remove important groups. Danger: lost information and biased representation. For a skewed numeric column use the training median; for categories use the training mode or an explicit Missing category.
+**(a) Handling missing values**
 
-**(b)** Convert kg/lb to one unit; map spelling variants to one validated location code; remove genuine duplicate records while keeping legitimate repeated events; map Yes/Y/True/1 to one consistent label.
+Deleting rows is reasonable when only a small number of rows have missing values and the remaining rows still represent the population adequately. However, deletion reduces the available data and may introduce bias if the missing rows belong mainly to a particular group.
 
-**(c)** KNN and K-Means use distances, so large-scale features can dominate. Scaling improves gradient-descent conditioning and convergence. Ordinary axis-aligned trees compare one feature to a threshold, so positive unit changes preserve possible splits.
+For a skewed numerical column, the **median** is generally suitable because extreme values have less effect on it than on the mean. For a categorical column, use the **mode** or a separate “Missing” category. Estimate imputation values from the training set only.
 
-**(d)**
+**(b) Correcting inconsistent data**
 
-| Scaler | Formula | Range | Outliers | Suitable use |
+| Inconsistency | Correction |
+|---|---|
+| Mixed kg and lb | Convert all measurements to one unit |
+| “Californa” and “CA” for the same location | Map spelling variants and abbreviations to one verified standard value |
+| Duplicate records | Remove genuine duplicates while preserving legitimate repeated events |
+| Yes / Y / True / 1 | Map all equivalent values to a common representation, such as 1 |
+
+**(c) Why scaling is needed**
+
+KNN and K-Means depend on distances. If one feature has much larger numerical values, it can dominate the distance even when it is not more useful. Scaling makes the contributions of different features more comparable.
+
+In gradient descent, features with very different scales can create an elongated loss surface. This causes slow or unstable updates. Scaling often makes convergence faster and more stable.
+
+A standard decision tree compares one feature at a time with a threshold. Changing a feature from kilograms to grams changes the threshold, but not the ordering of the observations. Therefore, ordinary trees generally do not require feature scaling.
+
+**(d) Comparison of scalers**
+
+| Scaler | Transformation | Output range for training data | Outlier sensitivity | Suitable situation |
 |---|---|---|---|---|
-| Min-Max | (x−min)/(max−min) | Training values [0,1] | Sensitive | Bounded features, no major outliers |
-| Z-score | (x−μ)/σ | No fixed bounds | Sensitive mean/SD | Features needing comparable scale |
-| Max-Abs | x/max\|x\| | Training values [−1,1] | Sensitive | Sparse data; zero remains zero |
-| Robust | (x−median)/IQR | No fixed bounds | More resistant | Outlier-heavy numeric data |
+| Min-Max | (x−minimum)/(maximum−minimum) | Usually [0,1] | High: extremes determine the range | A bounded scale is useful and major outliers are absent |
+| Standardization | (x−mean)/standard deviation | No fixed range; mean 0 and variance 1 | High: mean and SD are affected | Comparable feature scales are needed |
+| Max-Abs | x/maximum absolute value | Within [−1,1] | High: uses the largest magnitude | Sparse data, because zero remains zero |
+| Robust | (x−median)/(Q3−Q1) | No fixed range | Lower: uses median and IQR | Data contains substantial outliers |
 
-Fit statistics only on training. New values can exceed the Min-Max or Max-Abs training range. Constant columns require special handling because a denominator can be zero.
+Fit each scaler only on training data. New observations may fall outside the training Min-Max range. A constant column needs special handling because its scale denominator can be zero.
 
-**(e)** Arbitrary codes create a false order and distance: a linear model treats Blue=2 as “twice” Green=1. Use ordinal encoding for genuinely ordered categories, integer codes for class labels, or categorical-aware algorithms that do not treat codes as ordered numeric quantities.
+**(e) Label encoding and false order**
 
-**(f)** With one-hot columns [Blue,Red,Green]: Red=(0,1,0), Blue=(1,0,0), Green=(0,0,1), Red=(0,1,0). With binary codes Blue=1, Red=2, Green=3: Red=10, Blue=01, Green=11, Red=10. For 1,000 categories: **1,000 one-hot columns** (999 if dropping a reference); **10 binary columns**, since 2¹⁰≥1000. Ordinal encoding suits Low<Medium<High.
+The codes Red=0, Green=1 and Blue=2 are arbitrary. A linear model treats these codes as ordered numerical values and assumes equal distances between them. This can create a relationship that does not exist in the categories.
+
+For unordered input categories, one-hot encoding is usually more appropriate. Integer encoding is safe for target class identifiers, for truly ordered categories, or for an algorithm that explicitly treats the codes as categorical values rather than ordinary numbers.
+
+**(f) One-hot, binary and ordinal encoding**
+
+Using one-hot columns [Blue, Red, Green]:
+
+| Colour | One-hot code | Binary code using Blue=1, Red=2, Green=3 |
+|---|---|---|
+| Red | (0,1,0) | 10 |
+| Blue | (1,0,0) | 01 |
+| Green | (0,0,1) | 11 |
+| Red | (0,1,0) | 10 |
+
+For 1,000 categories, full one-hot encoding creates **1,000 columns**. Dropping a reference category gives 999. Binary encoding needs **10 columns**, since 2⁹ < 1000 ≤ 2¹⁰.
+
+Ordinal encoding is appropriate when the categories have a meaningful order, such as Low < Medium < High.
 
 ## Q5 — Splits and modelling choices
 
@@ -113,17 +232,48 @@ Fit statistics only on training. New values can exceed the Min-Max or Max-Abs tr
 
 ### Answer
 
-**(a)** Training = homework; validation = practice exam; test = final exam. Repeated test-driven choices turn the test set into another validation set, making its score optimistic. Keep it locked for final evaluation.
+**(a) Training, validation and test sets**
 
-**(b)** Full-data scaling lets test/validation distributions affect training preprocessing. Correct order: split → fit preprocessing on training → transform validation/test using those fitted statistics → train/tune → final test. In cross-validation, fit preprocessing separately inside each training fold.
+The training set is like homework: the model learns from it. The validation set is like a practice exam: it is used to choose model settings and compare alternatives. The test set is like the final exam: it estimates performance after all model choices are complete.
 
-**(c)** Feature creation makes useful new inputs. An interaction is a combination such as Rainfall×Sunlight_Hours. **The paper does not supply a formula or inputs for its land-price Water_Availability_Index, and the local notes instead name Water_Sun_Index = Rainfall×Sunlight_Hours.** An illustrative water-availability feature is Rainfall/(Distance_to_water+ε), but this is an example, not a recoverable official formula. Filter selection uses statistics independently of a fitted predictor; embedded selection happens during fitting, e.g. Lasso.
+The test set should remain unused during development. If we repeatedly change the model based on its test score, the test set becomes another validation set and no longer provides a fair final assessment.
 
-**(d)** A baseline is a simple reference to beat. Regression: predict the training mean. Classification: predict the training majority class.
+**(b) Leakage from fitting a scaler before splitting**
 
-**(e)** Compare relevant errors, explanation needs, calibration, clinical usefulness, training/inference cost and scalability. An 85% explainable model may be preferable when explanations are essential, but 92% may be valuable if it reduces critical errors and can be safely validated. Accuracy alone cannot settle the choice.
+If a scaler is fitted on the full dataset, its mean, standard deviation or range contains information from the future validation and test observations. The training process has therefore used information that should have remained unseen. This is data leakage.
 
-**(f)** Parameters: regression weights, intercept, learned tree thresholds. Hyperparameters: learning rate, max_depth, n_estimators, k in KNN.
+The correct order is: **split the data → fit the scaler on training only → transform training, validation and test using that fitted scaler → train and evaluate**. During cross-validation, repeat the fitting step separately inside every training fold.
+
+**(c) Feature creation and feature selection**
+
+Feature creation means constructing a new input from existing information to make a useful relationship easier to learn. An interaction term combines two inputs, for example:
+
+**Water_Sun_Index = Rainfall × Sunlight_Hours.**
+
+Filter selection chooses features using measures such as variance or correlation, without repeatedly fitting the final model. Embedded selection occurs as part of model training; for example, Lasso can set some feature coefficients to zero.
+
+*Paper clarification:* The question asks for a land-price Water_Availability_Index but does not define its inputs or formula. The available course notes give the Water_Sun_Index above. A precise official formula for the differently named index cannot be recovered from the supplied material.
+
+**(d) Baseline model**
+
+A baseline is a simple reference model used to judge whether a more complex model provides a useful improvement. For regression, predicting the training-target mean is a common baseline. For classification, predicting the training majority class is a common baseline.
+
+**(e) Choosing a hospital model**
+
+The choice should consider the consequences of the model's errors, rather than accuracy alone. An explainable model helps doctors understand the main reasons for a prediction and may be easier to review. A model with higher accuracy may still be valuable if it reduces clinically important errors and can be validated appropriately.
+
+We should compare recall for serious conditions, false positives, calibration, explanation requirements, training time, prediction speed and deployment scale. Therefore, the 85% explainable model and the 92% black-box model should be evaluated against the hospital's actual needs before selecting either one.
+
+**(f) Parameters and hyperparameters**
+
+| Quantity | Type | Reason |
+|---|---|---|
+| Regression weights and intercept | Parameters | Learned from training data |
+| Learning rate | Hyperparameter | Chosen to control training |
+| max_depth | Hyperparameter | Sets the permitted tree complexity |
+| n_estimators | Hyperparameter | Sets the number of ensemble members |
+| k in KNN | Hyperparameter | Sets how many neighbours are considered |
+| A tree's final split thresholds | Parameters | Chosen from training data during fitting |
 
 ## Q6 — Training to deployment
 
@@ -133,17 +283,49 @@ Fit statistics only on training. New values can exceed the Min-Max or Max-Abs tr
 
 ### Answer
 
-**(a)** Parameters are w0,w1,w2. `MSE=(1/n)Σ(y_i−ŷ_i)²`. In the foggy-mountain picture, the gradient indicates the steepest local rise; move in the opposite direction. Convergence means updates/loss improvements become small near an optimum; it does not always guarantee the global optimum.
+**(a) Parameters, MSE and gradient descent**
 
-**(b)** MAE=5.2 means predictions are wrong by 5.2 target units on average. RMSE squares errors before averaging, so large misses matter more. R² compares SSE with the mean-only baseline SST. Translate metrics to business effects, such as cost per missed cancellation, before deciding whether a model is useful.
+For the model **ŷ = w0 + w1x1 + w2x2**, the parameters are the intercept w0 and the two feature weights w1 and w2.
 
-**(c)** Serialization saves a model's state for later reuse. `.pkl` commonly stores Python objects and is Python/library dependent; `.h5` is a hierarchical numeric format often used for model weights or older Keras models. Loading an untrusted pickle can execute arbitrary code.
+**MSE = (1/n) Σ(y_i−ŷ_i)².**
 
-**(d)** API deployment exposes predictions through requests; cloud describes where computation runs; edge runs on the device. They can overlap: a cloud-hosted API is common. Batch inference: nightly risk scores for all customers. Real-time: score one card transaction immediately.
+Gradient descent minimises the loss by repeatedly updating the parameters in the direction opposite to the gradient. In the foggy-mountain analogy, a person cannot see the whole mountain but can feel the local slope. Taking small downhill steps is similar to following the negative gradient. Convergence occurs when the loss and parameter updates stop changing substantially. For a general nonconvex loss, this does not necessarily mean that the global minimum has been reached.
 
-**(e)** A pre-2020 airline model can fail after pandemic restrictions change demand. Drift means the input distribution and/or input-target relationship changes. Periodic retraining uses a timetable; triggered retraining responds to measured drift/performance changes. Prometheus can monitor operational metrics, and MLflow can track model runs/versions and logged performance; appropriate data/label pipelines are still needed.
+**(b) Interpretation of regression metrics**
 
-**(f)** Frame problem → collect/label → EDA/clean → split → fit training preprocessing/features → train → validate/tune → final test → deploy → monitor/retrain. The sequence in the paper contains **more than two issues**: scaling before splitting leaks data; validation is reported as final evaluation without a held-out test; “deploy and stop” omits monitoring/retraining.
+MAE=5.2 means that the prediction differs from the actual value by **5.2 target units on average**, ignoring the direction of the error. RMSE gives more weight to large errors because it squares them before averaging. R² compares the model's squared error with the error of predicting the evaluation set's mean.
+
+A technical improvement must also produce a useful practical benefit. For example, a smaller prediction error may reduce inventory waste, while a higher recall may reduce missed cancellations. The cost of the system must be considered along with these benefits.
+
+**(c) Serialization**
+
+Serialization is the process of saving a trained model and its required state in a form that can be stored and loaded later. The same fitted preprocessing should also be saved so that future inputs are transformed consistently.
+
+A `.pkl` file commonly stores Python objects, but it depends on the Python environment and library versions. An `.h5` file uses the HDF5 format and can store model structure or numerical weights, depending on the framework. Loading an untrusted pickle is dangerous because the loading process can execute code.
+
+**(d) Deployment and inference modes**
+
+| Term | Meaning | Example |
+|---|---|---|
+| API deployment | Other software requests a prediction through an interface | An app sends transaction details to a fraud-scoring service |
+| Cloud deployment | The model runs on remote computing infrastructure | A centrally hosted prediction service |
+| Edge deployment | The model runs on the user's device or a nearby device | A camera performing object detection locally |
+| Batch inference | Many predictions are produced together at a scheduled time | Nightly customer-risk scores |
+| Real-time inference | A prediction is produced when a new input arrives | Scoring a payment before approval |
+
+An API can be hosted in the cloud; these deployment descriptions are not mutually exclusive.
+
+**(e) Model drift and retraining**
+
+Model drift occurs when the data distribution or the relationship between inputs and targets changes after deployment. A model trained on airline demand before 2020 could become unreliable when travel restrictions suddenly changed passenger behaviour.
+
+Periodic retraining updates the model at fixed intervals, such as monthly. Triggered retraining starts when monitoring detects a meaningful change in data or performance. Prometheus can monitor operational metrics, while MLflow can track model runs, versions and logged performance. Reliable performance monitoring also needs suitable outcome labels.
+
+**(f) Complete lifecycle and errors in the proposed sequence**
+
+The lifecycle is: **define the problem → collect and understand data → clean and split data → fit preprocessing on training → train → validate and tune → evaluate on the held-out test set → deploy → monitor and retrain**.
+
+The proposed sequence has three problems. First, scaling all rows before splitting causes leakage. Second, reporting validation performance as the final result omits an independent test evaluation. Third, deploying and stopping omits monitoring and retraining. Although the question asks for two errors, all three should be recognised.
 
 ## Q7 — Simple OLS derivation
 
@@ -153,30 +335,65 @@ Fit statistics only on training. New values can exceed the Min-Max or Max-Abs tr
 
 ### Answer
 
-**(a)** `ŷ=mx+c`, residual `e_i=y_i−(mx_i+c)`. Any real pair (m,c) defines a candidate line, giving infinitely many lines.
+**(a) Model and residual**
 
-**(b)** Sum = 10+5+4−10−3−6 = **0**. Positive and negative mistakes cancel even when predictions are poor.
+For CGPA x and stipend y, simple linear regression assumes:
 
-**(c)**
+**ŷ_i = mx_i + c**, where m is the slope and c is the intercept.
 
-| e | \|e\| | e² | d(e²)/de |
-|---|---:|---:|---:|
+The residual is **e_i = y_i−ŷ_i**. A positive residual means that the model underpredicts; a negative residual means that it overpredicts. There are infinitely many candidate lines because m and c can take infinitely many real values. OLS selects the pair that minimises the sum of squared residuals.
+
+**(b) Why signed errors are not a suitable loss**
+
+For the given errors:
+
+**Σe_i = 10+5+4−10−3−6 = 0.**
+
+The total is zero even though none of the predictions is exact. Positive and negative errors cancel. A useful loss should measure the size of the errors without allowing this cancellation, so absolute or squared errors are used.
+
+**(c) Absolute and squared loss**
+
+| Error e | Absolute loss | Squared loss | Derivative of e² with respect to e |
+|---:|---:|---:|---:|
 | 1 | 1 | 1 | 2 |
 | 2 | 2 | 4 | 4 |
 | 10 | 10 | 100 | 20 |
 
-Absolute loss grows linearly; squared loss grows quadratically. Therefore a very large error influences squared loss much more.
+Absolute loss grows linearly with error size. Squared loss grows quadratically, so an error of 10 has one hundred times the squared loss of an error of 1. Therefore, squared loss is more sensitive to outliers, while absolute loss is relatively more robust.
 
-**(d)** Absolute loss is not differentiable at zero and does not give the usual smooth normal-equation derivation. It can still be optimised using other methods. Closed-form: a direct formula; iterative: repeatedly improve an estimate.
+**(d) Absolute loss and solution methods**
 
-**(e)** Minimise `S=Σ(y_i−mx_i−c)²`.
+Absolute loss |e| is not differentiable at e=0. Therefore, it cannot be used in the same smooth differentiation steps that give the ordinary least-squares normal equations. It is still a valid loss and can be optimised using other methods.
 
-1. `∂S/∂c=−2Σ(y_i−mx_i−c)=0` ⇒ **c=ȳ−m x̄**.
-2. `∂S/∂m=−2Σx_i(y_i−mx_i−c)=0`.
-3. Substitute c, centre the variables, and rearrange: `mΣ(x_i−x̄)²=Σ(x_i−x̄)(y_i−ȳ)`.
-4. Hence **m=Sxy/Sxx**.
+A closed-form solution obtains the answer directly from a formula. An iterative solution starts from an initial estimate and repeatedly updates it, as in gradient descent.
 
-The Hessian is 2XᵀX, positive semidefinite because `vᵀXᵀXv=||Xv||²≥0`. Therefore the loss is convex. Slope is not identifiable if Sxx=0, meaning every x is equal.
+**(e) Derivation of the OLS slope and intercept**
+
+Start with the objective:
+
+**S(m,c) = Σ(y_i−mx_i−c)².**
+
+Differentiate with respect to c and set the derivative to zero:
+
+`∂S/∂c = −2Σ(y_i−mx_i−c) = 0`.
+
+Thus `Σy_i−mΣx_i−nc=0`. Divide by n:
+
+**c = ȳ−m x̄.**
+
+Now define the centred variables **u_i=x_i−x̄** and **v_i=y_i−ȳ**. Substituting the intercept gives:
+
+`S(m)=Σ(v_i−mu_i)²`.
+
+Differentiate with respect to m:
+
+`dS/dm = −2Σu_i(v_i−mu_i)=0`.
+
+Therefore `mΣu_i²=Σu_iv_i`, giving:
+
+**m = Σ(x_i−x̄)(y_i−ȳ) / Σ(x_i−x̄)².**
+
+The loss is convex because it is a sum of squares of linear expressions. In matrix form its Hessian is 2XᵀX, and `vᵀXᵀXv=||Xv||²≥0`. The slope formula fails when every x_i is equal, because its denominator is zero and the slope cannot be identified separately from the intercept.
 
 ## Q8 — Multiple linear regression
 
@@ -186,19 +403,64 @@ The Hessian is 2XᵀX, positive semidefinite because `vᵀXᵀXv=||Xv||²≥0`. 
 
 ### Answer
 
-**(a)** X has shape n×(p+1), θ has shape (p+1)×1, and ŷ has shape n×1. The ones column multiplies the intercept. With 200 rows and 5 features: **X 200×6; θ 6×1; ŷ 200×1**.
+**(a) Matrix representation and dimensions**
 
-**(b)** A vector dot product sums matching entry products, so `eᵀe=Σe_i²`. Expand:
+For n observations and p input features, include an intercept column:
 
-`(y−Xθ)ᵀ(y−Xθ)=yᵀy−yᵀXθ−θᵀXᵀy+θᵀXᵀXθ`.
+```text
+X = [1  x11  ...  x1p]       θ = [θ0]
+    [1  x21  ...  x2p]           [θ1]
+    [       ...      ]           [...]
+    [1  xn1  ...  xnp]           [θp]
+```
 
-The two middle terms are equal scalars, giving `yᵀy−2θᵀXᵀy+θᵀXᵀXθ`.
+The prediction equation is **ŷ=Xθ**. The dimensions are X: n×(p+1), θ: (p+1)×1 and ŷ: n×1. The column of ones allows θ0 to contribute the same intercept to every prediction.
 
-**(c)** Componentwise: a constant has derivative 0; `∂Σa_iθ_i/∂θ_j=a_j`; differentiating `Σ_iΣ_j θ_i A_ij θ_j` gives `(A+Aᵀ)θ`, equal to 2Aθ for symmetric A. Also `(XᵀX)ᵀ=XᵀX`.
+For 200 rows and 5 input features: **X is 200×6, θ is 6×1 and ŷ is 200×1**.
 
-**(d)** Set gradient `−2Xᵀy+2XᵀXθ=0`. Thus `XᵀXθ=Xᵀy`, and **θ̂=(XᵀX)⁻¹Xᵀy** when columns are independent. Perfect collinearity or more columns than independent rows makes the inverse fail. Use QR/SVD/pseudoinverse or regularisation as appropriate.
+**(b) Expanding the least-squares loss**
 
-**(e)** Gauss–Jordan has k pivot stages, each updating roughly k² entries, so O(k³). At k≈10,000 this is about 10¹²-scale arithmetic and O(k²) memory; forming XᵀX adds cost and can worsen conditioning. Iterative or numerically stable specialised solvers are often preferable.
+Let e=y−Xθ. The dot product eᵀe multiplies each residual by itself and adds the results, so **eᵀe=Σe_i²**.
+
+Expand the loss:
+
+`L(θ)=(y−Xθ)ᵀ(y−Xθ)`
+
+`=yᵀy−yᵀXθ−θᵀXᵀy+θᵀXᵀXθ`.
+
+The middle two terms are equal because they are transposes of the same scalar. Hence:
+
+**L(θ)=yᵀy−2θᵀXᵀy+θᵀXᵀXθ.**
+
+**(c) Required derivative identities**
+
+1. A constant does not change with θ, so its gradient is zero.
+2. Since `aᵀθ=Σa_jθ_j`, differentiating with respect to θ_j gives a_j. Therefore **∇(aᵀθ)=a**.
+3. For `q=θᵀAθ=Σ_iΣ_j A_ijθ_iθ_j`, the derivative with respect to θ_k is `Σ_j A_kjθ_j+Σ_i A_ikθ_i`. In vector form this is `(A+Aᵀ)θ`. If A is symmetric, **∇q=2Aθ**.
+
+Also, `(XᵀX)ᵀ=Xᵀ(Xᵀ)ᵀ=XᵀX`, so XᵀX is symmetric.
+
+**(d) Normal-equation derivation**
+
+Using the expansion above:
+
+`∇L=−2Xᵀy+2XᵀXθ`.
+
+Set the gradient to zero:
+
+**XᵀXθ̂=Xᵀy.**
+
+If X has independent columns, XᵀX is invertible and:
+
+**θ̂=(XᵀX)⁻¹Xᵀy.**
+
+The inverse does not exist when the columns are linearly dependent. This includes perfect multicollinearity or having more columns than independent observations. A pseudoinverse can still produce a least-squares solution, while Ridge changes the objective to improve stability.
+
+**(e) Computational cost**
+
+Gauss–Jordan elimination uses approximately k pivot stages. At each stage, eliminating entries updates approximately k² matrix entries. Therefore, inverting a k×k matrix has **O(k³)** time complexity and **O(k²)** storage requirements.
+
+With about 10,000 coefficients, the cubic term is about 10¹², so a direct inverse can be expensive. Forming XᵀX also costs time and memory. Iterative methods or appropriate numerical linear-algebra solvers are often more suitable for a large feature set.
 
 ## Q9 — Batch gradient descent
 
@@ -208,19 +470,61 @@ The two middle terms are equal scalars, giving `yᵀy−2θᵀXᵀy+θᵀXᵀXθ
 
 ### Answer
 
-**(a)** For a small move δ, `J(θ+δ)≈J(θ)+∇Jᵀδ`. Taking δ=−α∇J changes it by approximately `−α||∇J||²`. Update **θ←θ−α∇J**. Simultaneous means all new coordinates use the same old θ.
+**(a) Direction and simultaneous updates**
 
-**(b)** `J=(1/m)(Xθ−y)ᵀ(Xθ−y)` gives **∇J=(2/m)Xᵀ(Xθ−y)**. “Batch” uses every training row per update.
+The gradient points in the direction of the greatest local increase in the loss. Therefore, moving in the opposite direction reduces the loss for a sufficiently small step.
 
-**(c)** At zero weights, residuals are [−35,−55,−70].
+The update is **θ_new=θ_old−α∇J(θ_old)**, where α is the learning rate. All new coordinates must be calculated from the same old parameter vector. This is a simultaneous update.
 
-`Σr=−160; Σ(hours×r)=−710; Σ(attendance×r)=−12800`.
+Using the first-order approximation, the change along −α∇J is approximately `−α||∇J||²`, which is non-positive. This explains the downhill direction.
 
-Gradient = **(−106.6667,−473.3333,−8533.3333)**. With α=0.0001, new **θ=(0.010667,0.047333,0.853333)**. Attendance's large units create the largest gradient component. This is not proof it is the most important feature.
+**(b) Derivation of the batch gradient**
 
-**(d)** Small α: slow descent. Large α: overshooting, oscillation or divergence. Suitable α: stable, faster decrease. For f=θ², `θ_next=(1−2α)θ`. At α=1.1 the factor is −1.2: 1,−1.2,1.44,−1.728,…, so magnitudes grow.
+Let `J(θ)=(1/m)||Xθ−y||²`. Expanding gives:
 
-**(e)** Advantages: exact full-data gradient, smooth/reproducible updates. Disadvantages: costly updates on large data, learning-rate/conditioning sensitivity. The normal equation has no learning rate but can be expensive in feature dimension and singular; BGD needs repeated passes but avoids a matrix inverse.
+`J=(1/m)(θᵀXᵀXθ−2θᵀXᵀy+yᵀy)`.
+
+Differentiate:
+
+`∇J=(1/m)(2XᵀXθ−2Xᵀy)`.
+
+Therefore:
+
+**∇J=(2/m)Xᵀ(Xθ−y).**
+
+It is called batch gradient descent because each update uses all m training observations.
+
+**(c) One epoch on the NST data**
+
+The parameter order is (intercept, hours, attendance). At θ=(0,0,0), every prediction is zero, so the residuals ŷ−y are [−35,−55,−70].
+
+| Gradient sum | Calculation | Value |
+|---|---|---:|
+| Intercept | −35−55−70 | −160 |
+| Hours | 2(−35)+4(−55)+6(−70) | −710 |
+| Attendance | 60(−35)+80(−55)+90(−70) | −12800 |
+
+Multiply by 2/3 to obtain the gradient:
+
+**g=(−106.6667,−473.3333,−8533.3333).**
+
+With α=0.0001, the simultaneous update gives:
+
+**θ_new=(0.010667,0.047333,0.853333).**
+
+The attendance weight changes most because attendance has much larger numerical values. The update size alone does not show that attendance is the most important predictor.
+
+**(d) Effect of the learning rate**
+
+A very small learning rate produces slow progress. A very large rate can overshoot the minimum and cause oscillation or divergence. A suitable rate produces stable progress towards a low loss.
+
+For f(θ)=θ², the gradient is 2θ, so `θ_new=(1−2α)θ`. At α=1.1, this becomes `θ_new=−1.2θ`. Starting from 1, the values are **1, −1.2, 1.44, −1.728, …**. Their magnitudes increase, so the method diverges.
+
+**(e) Advantages, disadvantages and comparison**
+
+Advantages of BGD are that it uses the exact full-data gradient and gives smooth updates without sampling noise. Disadvantages are that every update requires a full pass through the data and that its speed depends on scaling and the learning rate.
+
+The normal equation gives a direct least-squares solution without a learning rate, but forming and solving the matrix system can be costly when the number of features is large. BGD avoids a matrix inverse but needs repeated updates.
 
 ## Q10 — SGD and mini-batches
 
@@ -230,36 +534,62 @@ Gradient = **(−106.6667,−473.3333,−8533.3333)**. With α=0.0001, new **θ=
 
 ### Answer
 
-**(a)** SGD updates after one example; mini-batch GD updates after a small group. For ordinary independent training data, shuffle to avoid persistent order effects and improve representative batches. Do not blindly shuffle time-series forecasting rows.
+**(a) SGD, mini-batch GD and shuffling**
 
-**(b)** With p features:
+Stochastic gradient descent updates the parameters after each training example. Mini-batch gradient descent updates them after averaging the gradients of a small group of examples.
 
-| Property | Batch GD | SGD | Mini-batch |
+For independent training examples, shuffling each epoch prevents a fixed ordering from repeatedly biasing the sequence of updates. It also helps each mini-batch represent the whole dataset. Time-dependent data requires a time-aware protocol rather than unrestricted shuffling.
+
+**(b) Comparison**
+
+Here m is the number of training rows, p is the number of features and b is the batch size.
+
+| Property | Batch GD | SGD | Mini-batch GD |
 |---|---|---|---|
-| Rows per update | m | 1 | b, or fewer in last batch |
+| Samples per update | m | 1 | b, except possibly the last batch |
 | Updates per epoch | 1 | m | ceil(m/b) |
-| Typical update cost | O(mp) | O(p) | O(bp) |
-| Gradient noise | None from sampling | High | Intermediate |
-| Use | Small/moderate data | Online streams | GPU/large datasets |
+| Typical cost per update | O(mp) | O(p) | O(bp) |
+| Sampling noise in gradient | None | High | Lower than single-row SGD |
+| Typical use | Small or moderate datasets | Online learning or individual streaming observations | Large datasets and efficient GPU training |
 
-**(c)** Noisy gradients can move nonconvex training away from shallow local minima/saddles; this is not needed to escape local minima of convex OLS. With fixed α, randomness can keep parameters fluctuating around the optimum. Decaying α can reduce this fluctuation.
+**(c) Effect of noisy updates**
 
-**(d)**
+In a nonconvex problem, SGD's random fluctuations can help the parameters move away from some shallow local minima or saddle regions. However, near a minimum, different examples may still produce different gradients. With a fixed learning rate, the parameters can therefore keep fluctuating instead of settling exactly. Reducing the learning rate over time can reduce these fluctuations. Convex OLS does not have non-global local minima to escape.
+
+**(d) Pseudocode**
 
 ```text
-SGD: for each epoch, shuffle the training examples
-       for each example (x,y):
-         g = gradient of that example at current θ
-         θ = θ − αg                 # update here
-Mini-batch: for each epoch, shuffle the training examples
-              for each batch B:
-                g = mean of row gradients at current θ
-                θ = θ − αg          # one update per batch
+SGD:
+Initialise θ
+For each epoch:
+    Shuffle the independent training examples
+    For each training example i:
+        Compute g_i using the current θ
+        Update θ ← θ − αg_i
+
+Mini-batch GD:
+Initialise θ
+For each epoch:
+    Shuffle the independent training examples
+    Divide the examples into batches
+    For each batch B:
+        Compute the mean gradient over B at the current θ
+        Update θ ← θ − αg_B
 ```
 
-**(e)** Going 16→256 generally reduces gradient noise and gives fewer updates per epoch, uses more memory and can improve GPU throughput. It may require learning-rate tuning. b=m gives BGD; b=1 gives SGD.
+For the final short batch, divide by its actual number of rows, not by the nominal batch size.
 
-**(f)** Use mini-batch updates fed by streaming chunks on the GPU. Full-batch updates over 50 million rows are slow and unwieldy; single-row SGD underuses GPU parallelism. If samples cannot be revisited, process them as a one-pass stream rather than assuming ordinary shuffled epochs.
+**(e) Increasing batch size from 16 to 256**
+
+A larger batch usually gives a less noisy gradient and makes fewer updates per epoch. It uses more memory and may improve GPU throughput, but the learning rate may need adjustment. It does not automatically guarantee better generalisation.
+
+If b=m, one update uses the whole dataset, giving BGD. If b=1, each update uses one observation, giving SGD.
+
+**(f) Suitable method for 50 million streaming rows**
+
+Mini-batch gradient descent is a suitable choice for a GPU because it processes manageable chunks while using parallel computation efficiently. Full BGD would require processing all 50 million rows before every update. Single-example SGD would make frequent updates but usually underuse the GPU.
+
+For a stream that cannot be revisited, train using arriving mini-batches rather than assuming that the entire dataset can be shuffled and reread for multiple epochs.
 
 ## Q11 — Regression metrics
 
@@ -271,22 +601,65 @@ Mini-batch: for each epoch, shuffle the training examples
 
 ### Answer
 
-**(a)** Let e_i=y_i−ŷ_i.
+**(a) Definitions, advantages and limitations**
 
-| Metric | Formula | Advantage | Weakness |
+Let e_i=y_i−ŷ_i be the prediction error for observation i.
+
+| Metric | Formula | Advantage | Limitation |
 |---|---|---|---|
-| MAE | Σ\|e_i\|/n | Target units, less outlier-sensitive | Penalises severe errors only linearly |
-| MAPE | (100/n)Σ\|e_i/y_i\| | Percentage comparison | Undefined at zero; unstable near zero |
-| MSE | Σe_i²/n | Smooth; emphasises big errors | Squared units; outlier-sensitive |
-| RMSE | √MSE | Target units; emphasises big errors | Outlier-sensitive |
+| Mean Absolute Error | MAE=(1/n)Σ\|e_i\| | Easy to interpret in the target's units; less affected by extreme errors than MSE | Does not give extra emphasis to very large errors |
+| Mean Absolute Percentage Error | MAPE=(100/n)Σ\|e_i/y_i\| | Expresses error as a percentage, helping compare different scales | Undefined when y_i=0 and unstable near zero |
+| Mean Squared Error | MSE=(1/n)Σe_i² | Smooth and strongly penalises large errors | Uses squared units and is sensitive to outliers |
+| Root Mean Squared Error | RMSE=√MSE | Returns to the target's units while emphasising large errors | Still sensitive to extreme errors |
 
-**(b)** Small denominators make MAPE huge. Cauchy–Schwarz gives `(Σ|e|)²≤nΣe²`; dividing by n² and taking a square root gives **MAE≤RMSE**.
+**(b) MAPE near zero and the RMSE–MAE relationship**
 
-**(c)** `TSS=Σ(y−ȳ)²`: mean-only baseline error. `RSS=Σ(y−ŷ)²`: model error. With training OLS and an intercept, `TSS=ESS+RSS`, where `ESS=Σ(ŷ−ȳ)²`. Thus **R²=1−RSS/TSS**. R² is negative when predictions are worse than the evaluation set's mean-only baseline. Constant targets make the ordinary denominator zero.
+MAPE divides the absolute error by the actual value. When the actual value is close to zero, even a small error can produce a very large percentage. When the actual value is zero, the ordinary formula is undefined.
 
-**(d)** On the same training rows, adding a feature expands the available OLS fits: setting its coefficient to zero recovers the old model, so minimum SSE cannot rise. This guarantee does not apply to validation R². **Adjusted R² = 1−(1−R²)(n−1)/(n−p−1)**. It charges for extra predictors through degrees of freedom.
+By the Cauchy–Schwarz inequality:
 
-**(e)** Average marks wrong: MAE. Costly large errors: RMSE (or direct cost). Different-size stores: MAPE if actuals stay safely away from zero. Different predictor counts: adjusted R² as a training summary; also compare held-out performance.
+`(Σ|e_i|)² ≤ nΣe_i²`.
+
+Dividing by n² gives `[(1/n)Σ|e_i|]² ≤ (1/n)Σe_i²`. Taking the non-negative square roots gives **MAE ≤ RMSE**. Equality holds when all absolute errors are equal.
+
+**(c) TSS, RSS and R²**
+
+The mean-only model predicts ȳ for every observation. Its total squared error is:
+
+**TSS=Σ(y_i−ȳ)².**
+
+The fitted model's remaining squared error is:
+
+**RSS=Σ(y_i−ŷ_i)².**
+
+For training OLS with an intercept, TSS can be separated into explained variation and residual variation:
+
+`TSS=ESS+RSS`, where `ESS=Σ(ŷ_i−ȳ)²`.
+
+Therefore, the explained proportion is:
+
+**R²=ESS/TSS=1−RSS/TSS.**
+
+R² is negative when the evaluated model has greater squared error than predicting the evaluation set's mean. This can occur on test data or for a model fitted with unsuitable constraints. For constant targets, TSS is zero and the ordinary ratio needs special handling.
+
+**(d) Adding features and adjusted R²**
+
+For OLS on the same training rows, a model with one extra feature can reproduce the old model by setting the new coefficient to zero. The best achievable training RSS therefore cannot increase, so ordinary training R² cannot decrease.
+
+With p predictors excluding the intercept:
+
+**Adjusted R² = 1−(1−R²)(n−1)/(n−p−1).**
+
+Equivalently, it compares RSS/(n−p−1) with TSS/(n−1). Adding features reduces the residual degrees of freedom. Adjusted R² increases only if the improvement in fit is sufficient to compensate for this penalty. The non-decreasing guarantee for ordinary R² does not apply to validation performance.
+
+**(e) Choosing suitable metrics**
+
+| Requirement | Suitable metric | Reason |
+|---|---|---|
+| Explain the average number of marks by which predictions are wrong | MAE | Direct interpretation in marks |
+| Give greater importance to large mistakes | RMSE | Large errors receive a quadratic penalty |
+| Compare stores with very different sales scales | MAPE, if actual sales stay away from zero | Expresses errors relatively as percentages |
+| Compare models with different predictor counts | Adjusted R², together with held-out performance | Accounts for predictor count while validation checks generalisation |
 
 ## Q12 — Polynomial regression
 
@@ -296,13 +669,34 @@ Mini-batch: for each epoch, shuffle the training examples
 
 ### Answer
 
-**(a)** `y≈β0+β1x+β2x²`; create z=x², then `y≈β0+β1x+β2z`, a plane in the expanded coordinates. It remains a curve when viewed only against x.
+**(a) Turning a curve into a linear model in expanded features**
 
-**(b)** Yes, the given model is linear regression because it is linear in β, even though its inputs contain squares/products.
+An upward-curving relationship can be modelled using:
 
-**(c)** Three original features give 3 linear, 3 square and 3 pairwise interaction terms: **9 nonconstant terms, 10 including intercept**. Degree d with all terms through d gives `choose(p+d,d)` including the constant. Larger degree increases flexibility, feature count, computational cost and overfitting risk.
+**ŷ=β0+β1x+β2x².**
 
-**(d)** x and x² are often strongly correlated on a positive/skewed range, but **not always**: a symmetric zero-centred distribution can give zero correlation. Replacing x by x−x̄ often reduces unnecessary correlation between linear and squared terms.
+Define a new feature z=x². The model becomes `ŷ=β0+β1x+β2z`, which is a plane in the three coordinates (x,z,y). Although the relationship is curved when plotted against x alone, it is linear in the coefficients and in the expanded feature coordinates.
+
+**(b) Is the given polynomial model linear regression?**
+
+Yes. The model contains x1², x1x2 and x2², but each coefficient appears only to the first power and the coefficients are added together. It is therefore **linear in the parameters β0,…,β5**. Linear regression does not require the original inputs themselves to appear only to the first power.
+
+**(c) Number of terms**
+
+For three features, a complete degree-two expansion contains:
+
+- Three linear terms: x1, x2, x3.
+- Three squared terms: x1², x2², x3².
+- Three interaction terms: x1x2, x1x3, x2x3.
+- One constant term for the intercept.
+
+Thus there are **9 nonconstant features, or 10 terms including the intercept**. As the degree grows, the model becomes more flexible, but feature count, computation, collinearity and overfitting risk also increase.
+
+**(d) Correlation between x and x² and the role of centring**
+
+When x mainly takes positive values, x² usually rises as x rises. This often creates strong correlation between the two columns. Such correlation can make coefficient estimates unstable.
+
+Replacing x by u=x−x̄ and using u and u² often reduces this unnecessary correlation and improves numerical stability. The correlation is not always high: for a symmetric distribution around zero, x and x² can have zero Pearson correlation.
 
 ## Q13 — Regression assumptions
 
@@ -312,15 +706,43 @@ Mini-batch: for each epoch, shuffle the training examples
 
 ### Answer
 
-**(a)** Linear conditional mean; normally distributed errors for usual exact small-sample inference; constant error variance; uncorrelated errors; no perfect multicollinearity, with severe collinearity avoided for stable estimation. OLS also needs zero conditional mean errors, `E[ε|X]=0`. Normality is not needed just to compute an OLS fit.
+**(a) Regression assumptions**
 
-**(b)** Plot A: random roughly constant-width scatter around zero; supports linearity and equal variance. Plot B: U-shape; violates linearity; add appropriate nonlinear terms/transformations. Plot C: fan-shaped spread; heteroscedasticity; consider a target transform, weighted least squares or robust standard errors. These plots alone do not prove normality or independence.
+1. **Linearity:** The conditional mean of the target is represented by the specified linear combination of features.
+2. **Normality of errors:** At fixed input values, errors are normally distributed when using the usual exact small-sample tests and confidence intervals.
+3. **Homoscedasticity:** The variance of the errors is constant across input values.
+4. **No autocorrelation:** Errors from different observations are not correlated in the way excluded by the model.
+5. **No perfect multicollinearity:** No feature column is an exact linear combination of other columns. Severe near-collinearity should also be avoided for stable coefficients.
 
-**(c)** Durbin–Watson≈2 suggests no lag-one correlation; **0.5 suggests strong positive autocorrelation**. Common with time series such as monthly sales and with ordered repeated measurements. Model the time dependence instead of ignoring it.
+OLS also requires the errors to have zero conditional mean, E[ε|X]=0, for the usual unbiasedness result. Normality is not required simply to calculate the least-squares coefficients.
 
-**(d)** If columns are dependent, there is v≠0 with Xv=0. Then XᵀXv=0, so XᵀX is singular and determinant zero. Here column3−column1−column2=0: choose v=(−1,−1,1).
+**(b) Interpretation of the residual plots**
 
-**(e)** Nearly collinear inputs make estimates unstable, standard errors large and coefficient signs sensitive to small changes. Fixes: remove/combine redundant inputs; use Ridge; collect data with more independent feature variation. PCA is another option when interpretability permits.
+| Plot | Interpretation | Appropriate response |
+|---|---|---|
+| A | Residuals are randomly scattered around zero with a roughly constant spread. This supports linearity and equal variance. | No correction is suggested by this plot alone. |
+| B | A U-shaped pattern shows a systematic curve left in the residuals. The linear mean specification is inadequate. | Add suitable polynomial terms, transform inputs or use an appropriate nonlinear model. |
+| C | The residual spread increases with fitted values. This indicates heteroscedasticity. | Consider a target transformation, weighted least squares, or heteroscedasticity-robust standard errors for inference. |
+
+A residual-versus-fitted plot does not by itself establish normality or independence. These require additional checks.
+
+**(c) Durbin–Watson statistic**
+
+The Durbin–Watson statistic is approximately 2 when lag-one residual correlation is absent. Values substantially below 2 indicate positive autocorrelation. Therefore, **DW=0.5 suggests strong positive serial correlation**: consecutive errors tend to have the same direction.
+
+This commonly occurs in time series such as monthly sales, daily prices or repeated measurements over time. Include appropriate lag or time-series structure rather than treating all observations as independent.
+
+**(d) Why perfect multicollinearity makes XᵀX singular**
+
+Perfect multicollinearity means that some nonzero vector v satisfies **Xv=0**. Multiplying by Xᵀ gives `XᵀXv=0`. Thus XᵀX has a nonzero vector in its null space and cannot be invertible. Therefore, **det(XᵀX)=0**.
+
+In the supplied matrix, the third column is the sum of the first two columns. Choose v=(−1,−1,1)ᵀ. Then Xv=0, which directly proves singularity for this example.
+
+**(e) High but imperfect multicollinearity**
+
+When features are strongly correlated but not exactly dependent, an OLS solution may still exist. However, small changes in the data can cause large changes in the coefficients. Standard errors become large, and signs or magnitudes can be difficult to interpret even when overall predictions remain reasonable.
+
+Three remedies are to remove or combine redundant features, use Ridge regularisation, and collect observations that provide more independent variation among the inputs.
 
 ## Q14 — Bias and variance
 
@@ -330,25 +752,80 @@ Mini-batch: for each epoch, shuffle the training examples
 
 ### Answer
 
-**(a)** `Y=f(X)+ε`, with `E[ε|X]=0`. At a fixed x, `Var(ε)=E[ε²]−E[ε]²=E[ε²]`. Noise is irreducible relative to the available inputs because training cannot predict its random part.
+**(a) Signal and irreducible noise**
 
-**(b)** Bias = `E[f̂(x)]−f(x)`; variance = `E[(f̂−E[f̂])²]`. In dartboard sketches, the bullseye is truth:
+Write the target as **Y=f(X)+ε**, where f(X) is the true predictable signal and ε is random noise with E[ε|X]=0.
 
-```text
-                    Low variance          High variance
-Low bias            Tight at bullseye     Spread around bullseye
-High bias           Tight off-centre      Spread around an off-centre mean
-```
+At a fixed input x:
 
-**(c)** Write `Y−f̂ = ε+(f−E[f̂])+(E[f̂]−f̂)`. On squaring and averaging, cross terms vanish because the centred terms have mean zero and fresh noise is independent of training. Remaining terms are **σ² + Bias² + Variance**.
+`Var(ε)=E[ε²]−(E[ε])²=E[ε²]`, because E[ε]=0.
 
-**(d)** Against model complexity, bias² generally falls, variance generally rises, and expected test error is often U-shaped. Low complexity: underfit. Middle minimum: useful trade-off. High complexity: overfit. This is a conceptual trend, not a universal curve for every model family.
+The noise is called irreducible because its random part cannot be predicted from the available inputs, even if the learning method recovers f perfectly. Better measurements or additional informative inputs may change how much noise remains in a revised problem.
 
-**(e)** Assuming these accuracies are inadequate for the task: 70%/68% suggests high bias; add useful features, increase suitable model capacity, reduce excessive regularisation. 99%/82% suggests high variance; regularise, simplify, or collect more representative data. Extra data usually helps the high-variance model more.
+**(b) Bias, variance and dartboard diagrams**
 
-**(f)** Plot error vertically and training-set size horizontally. High bias: training and validation errors approach a similar high level. High variance: very low training error and high validation error on small data; their gap often narrows as data increases. K-fold CV trains on k−1 folds and evaluates on the remaining fold, rotating and averaging. Use grouped or time-respecting folds when required.
+**Bias(f̂(x))=E[f̂(x)]−f(x).** It measures the systematic difference between the average fitted prediction and the true value.
 
-**(g)** Similar predictions plus an overly simple model point to low variance/high bias. Ten times more data usually cannot repair missing model flexibility. Improve features or increase appropriate model complexity first, then validate.
+**Var(f̂(x))=E[(f̂(x)−E[f̂(x)])²].** It measures how much the prediction changes when the training dataset changes.
+
+For each dartboard, place the true value at the centre and draw fitted predictions as dots:
+
+| Case | Pattern to draw |
+|---|---|
+| Low bias, low variance | A tight group centred on the bullseye |
+| Low bias, high variance | A wide spread whose average is near the bullseye |
+| High bias, low variance | A tight group away from the bullseye |
+| High bias, high variance | A wide spread whose average is away from the bullseye |
+
+![Diagram to reproduce in the exam](assets/exam_diagrams/bias_variance_dartboards.png)
+
+**(c) Derivation of the bias–variance decomposition**
+
+At a fixed x, let μ̂=E[f̂(x)]. Use a new target Y=f(x)+ε, with noise independent of the training data.
+
+`Y−f̂ = ε + [f−μ̂] + [μ̂−f̂]`.
+
+Square this expression and take expectations. The squared terms give:
+
+- E[ε²]=σ².
+- (f−μ̂)²=Bias².
+- E[(μ̂−f̂)²]=Variance.
+
+Each cross term is zero. Terms involving ε vanish because fresh noise has mean zero and is independent of the trained prediction. The remaining cross term vanishes because E[μ̂−f̂]=0.
+
+Therefore:
+
+**E[(Y−f̂(x))²] = Bias² + Variance + σ².**
+
+The best model balances bias and variance, but cannot remove the remaining random-noise term.
+
+**(d) Curves against model complexity**
+
+Draw model complexity on the horizontal axis and expected squared error on the vertical axis. Bias² generally decreases as complexity increases, while variance generally increases. Their sum with noise often forms a U-shaped test-error curve.
+
+The left region represents underfitting: the model is too simple. The middle minimum gives a useful balance. The right region represents overfitting: the model responds too strongly to details of the training sample. These are typical conceptual trends rather than a guaranteed curve for every model family.
+
+![Diagram to reproduce in the exam](assets/exam_diagrams/bias_variance_complexity.png)
+
+**(e) Diagnosing the two models**
+
+Assuming the accuracies are inadequate for the task, 70% training and 68% validation suggest **high bias**. The model performs similarly poorly on both sets. Improve useful features, increase suitable model capacity or reduce excessive regularisation.
+
+A model with 99% training and 82% validation accuracy suggests **high variance**. It fits training much better than unseen data. Use stronger regularisation, a simpler model, better validation or more representative training data. Additional data usually benefits this high-variance case more.
+
+**(f) Learning curves and cross-validation**
+
+A learning curve plots training and validation error against the training-set size. For high bias, both curves approach a relatively high error and stay close together. For high variance, a small dataset gives low training error but much higher validation error; the gap often narrows as more data is added.
+
+In k-fold cross-validation, split the available development data into k folds. Train on k−1 folds and evaluate on the remaining fold, repeating until every fold has been held out once. The average score gives a more reliable estimate than one arbitrary split. Use group-aware or time-aware folds when the observations are not independent.
+
+![Diagram to reproduce in the exam](assets/exam_diagrams/learning_curves.png)
+
+**(g) Evaluating the proposal to collect ten times more data**
+
+Very similar predictions from an overly simple model suggest low variance but high bias. More data can reduce sampling uncertainty, but it usually cannot repair a model that lacks the ability to represent the relationship.
+
+A better first action is to add meaningful features or increase suitable model complexity, then check whether validation performance improves. Collecting more data is more helpful when the main problem is high variance.
 
 ## Q15 — Feature relevance
 
@@ -358,15 +835,49 @@ High bias           Tight off-centre      Spread around an off-centre mean
 
 ### Answer
 
-**(a)** Relevant: adds predictive information. Irrelevant: contributes no useful signal for the task. Redundant: duplicates information already available. Selection keeps original features; extraction creates transformed features such as PCs.
+**(a) Feature types and dimensionality reduction**
 
-**(b)** Cells = 10^p: **100; 10,000; 1,000,000** for p=2,4,6. Data becomes sparse as dimensions grow.
+A relevant feature provides information that helps predict the target. An irrelevant feature does not provide useful predictive information for the task. A redundant feature repeats information already supplied by other features.
 
-**(c)** Variance measures feature spread, not relationship to the target. For a binary X, `E[X]=q` and `E[X²]=q`, so `Var(X)=q−q²=q(1−q)`.
+Feature selection keeps a subset of the original columns. Feature extraction creates new representations from the original columns, such as the principal components produced by PCA.
 
-**(d)** For symmetric x, `E[x]=0` and `E[x³]=0`, so covariance of x with x² is zero. Yet y=x² exactly. A linear correlation filter can miss perfect nonlinear signal.
+**(b) Curse of dimensionality**
 
-**(e)** CGPA_copy: remove one duplicate. Student_ID: normally remove as an identifier; check legitimate grouping/time meaning first. Scholarship_flag: flag for investigation, not automatic deletion; rare events may be predictive. Random_number: remove if confirmed random; low Pearson correlation alone is insufficient proof. Project_depth²: flag/check validation and conditioning; correlation 0.97 suggests redundancy but it may add useful curvature.
+If each feature is divided into 10 bins, p features produce **10^p cells**. Therefore:
+
+| Features p | Cells |
+|---:|---:|
+| 2 | 100 |
+| 4 | 10,000 |
+| 6 | 1,000,000 |
+
+For a fixed dataset size, observations become increasingly sparse as dimensions grow. It becomes harder to estimate local relationships, and much more data may be required.
+
+**(c) Variance threshold and binary-feature variance**
+
+Variance measures how much a feature changes across observations. It does not measure whether those changes are related to the target. A random number can have high variance but no useful signal.
+
+For a binary feature X with P(X=1)=q, we have E[X]=q. Since X²=X, E[X²]=q as well. Hence:
+
+**Var(X)=E[X²]−E[X]²=q−q²=q(1−q).**
+
+A rare binary feature has low variance, but it may still identify an important event.
+
+**(d) Zero correlation despite an exact relationship**
+
+For x=[−2,−1,0,1,2] and y=x², the target is determined exactly by x. However, the negative and positive x values have the same y values, so their linear covariance cancels. In particular, x̄=0 and Σx_i³=0, giving zero Pearson correlation.
+
+Pearson correlation detects linear association. A correlation-based filter can therefore remove a feature with a useful nonlinear relationship. Such filters should not be treated as a complete test of relevance.
+
+**(e) Feature decisions**
+
+| Feature | Decision | Explanation |
+|---|---|---|
+| CGPA_copy | Remove one copy | An exact duplicate adds no new information and creates collinearity. |
+| Student_ID | Usually remove | Uniqueness and high variance do not make an arbitrary identifier predictive for new students. Check whether any legitimate time or grouping information should be extracted separately. |
+| Scholarship_flag | Flag for investigation | Only 3% are positive, but the rare group may be highly relevant. Low variance alone is insufficient reason to delete it. |
+| Random_number | Remove if confirmed random | It adds noise rather than stable signal. Near-zero linear correlation by itself would not prove irrelevance. |
+| Project_depth² | Flag and validate | Its high correlation with Project_depth suggests collinearity, but the squared term may still represent useful curvature. |
 
 ## Q16 — Wrappers
 
@@ -378,16 +889,39 @@ High bias           Tight off-centre      Spread around an off-centre mean
 
 ### Answer
 
-**(a)** Filters can miss feature interactions and the needs of a particular predictor. Wrappers evaluate candidate subsets using a model and validation. There are 2^p total subsets and one empty set, hence **2^p−1 nonempty subsets**. At p=20: **1,048,575**.
+**(a) Why wrapper methods are useful**
 
-**(b)** Use the left and right score columns as separate runs, as instructed.
+Filter methods judge features using general statistics and may miss interactions or relationships that matter to a particular prediction algorithm. Wrapper methods train and evaluate a model on candidate subsets, so they measure how the chosen features work together for that model.
 
-- Backward: full set 0.89 → remove f3, obtaining **{f1,f2,f4}:0.91**. Its best two-feature subset is {f1,f2}:0.83, worse, so stop.
-- Forward: empty → **{f1}:0.63** → **{f1,f4}:0.80** → **{f1,f3,f4}:0.85**. Adding f2 gives 0.83, so stop.
+Each of p features has two choices: included or excluded. Therefore, there are 2^p subsets. Excluding the empty subset gives **2^p−1** nonempty subsets. For p=20:
 
-**(c)** Filters are cheap, usually model-independent and less exposed to repeated subset-search overfitting. Wrappers cost many fits, are model-specific and can overfit validation through extensive searching. Either can leak if performed outside folds.
+**2²⁰−1=1,048,575 subsets.**
 
-**(d)** Full-data ranking uses each validation fold's targets before evaluation. Select features separately inside the training portion of each fold; use nested CV if tuning requires an unbiased outer performance estimate.
+This explains why exhaustive selection becomes computationally expensive.
+
+**(b) Backward elimination and forward selection**
+
+The paper gives two separate cross-validation runs, so the same subset may have different scores in the left and right tables.
+
+**Backward elimination:** Start with {f1,f2,f3,f4}, score 0.89. Among the three-feature subsets, {f1,f2,f4} has the highest score, 0.91. Remove f3. The best available two-feature subset is {f1,f2}, score 0.83, which is worse than 0.91. Stop and choose **{f1,f2,f4}**.
+
+**Forward selection:** The best single feature is f1, score 0.63. Adding f4 gives {f1,f4}, score 0.80, better than the other two-feature candidates. Next, adding f3 gives {f1,f3,f4}, score 0.85. Adding f2 to obtain all four features reduces the score to 0.83. Stop and choose **{f1,f3,f4}**.
+
+**(c) Filter versus wrapper methods**
+
+| Aspect | Filter | Wrapper |
+|---|---|---|
+| Basis | Feature statistics such as correlation | A model's evaluated performance on subsets |
+| Computation | Usually low | High because many models may be fitted |
+| Model dependence | Usually independent of the final estimator | Specific to the estimator and its settings |
+| Interactions | Simple individual filters may miss them | Can capture useful combinations through evaluation |
+| Overfitting risk | Usually lower from subset search, but leakage is still possible | Repeated validation-based searching can overfit the validation scores |
+
+**(d) Feature-selection leakage**
+
+Ranking features on the full dataset before cross-validation lets the ranking use the labels of observations that will later act as validation data. The resulting scores are no longer an independent assessment and can be optimistic.
+
+Feature selection must be fitted inside each training fold, then applied to that fold's held-out data. If many subset choices are tuned and an unbiased final estimate is needed, use a separate test set or nested cross-validation.
 
 ## Q17 — PCA
 
@@ -397,19 +931,81 @@ High bias           Tight off-centre      Spread around an off-centre mean
 
 ### Answer
 
-**(a)** Centre so PCA describes variation around the mean rather than distance from the origin. Standardise mixed units when equal feature scale is appropriate; otherwise rupee-valued income may dominate age merely through units.
+**(a) Centring and standardisation**
 
-**(b)** `S=[[s11,s12,s13],[s12,s22,s23],[s13,s23,s33]]`, with variances on the diagonal. For centred Xc and z=Xc u, sample variance is `zᵀz/(n−1)=uᵀ[XcᵀXc/(n−1)]u=uᵀSu`.
+PCA should be applied to centred data so that it finds directions of variation around the data mean. Without centring, a direction can mainly describe the offset from the origin rather than the variation of interest.
 
-**(c)** Maximise uᵀSu subject to uᵀu=1. Lagrangian `uᵀSu−λ(uᵀu−1)` has derivative `2Su−2λu=0`, so **Su=λu**. At a unit eigenvector the variance is λ; choose the largest λ for PC1.
+When income is measured in rupees and age in years, their numerical scales differ greatly. If equal-scale treatment is appropriate, standardise each feature before PCA. Otherwise, a high-variance feature may dominate because of its units alone. Fit the centring and scaling values on training data only.
 
-**(d)** For orthonormal eigenvectors u_i,u_j, `Cov(z_i,z_j)=u_iᵀSu_j=λ_j u_iᵀu_j=0` when i≠j. Direction = eigenvector; loadings commonly mean its feature coefficients (some conventions scale these by √λ); score = a row's projection onto it. With W_k holding retained directions, `Z=XcW_k` and **X̂=ZW_kᵀ+1μᵀ**.
+**(b) Covariance matrix and projected variance**
 
-**(e)** Total eigenvalue sum=9.92. First three retain 8.80/9.92=88.71%, below 90%; first four retain 9.50/9.92=95.77%. **Keep 4 PCs**. Limitations: only linear structure; sensitive to scales/outliers; components may be hard to interpret and high variance need not mean target relevance.
+For three features, the sample covariance matrix is:
 
-**(f)** 97% may reflect salary's units rather than useful information. Examine scales/outliers, standardise when appropriate, refit PCA on training only and validate downstream prediction. Explained input variance alone does not demonstrate predictive quality.
+```text
+S = [Var(x1)     Cov(x1,x2)  Cov(x1,x3)]
+    [Cov(x2,x1)  Var(x2)     Cov(x2,x3)]
+    [Cov(x3,x1)  Cov(x3,x2)  Var(x3)   ]
+```
 
-**(g)** Prefer meaningful original features if doctor interpretability is mandatory. PCA mixes features. Three PCs retain **95%** (62+25+8), justified if compression matters and explanations plus held-out performance are acceptable. Two retain 87%; the choice depends on the accuracy/compression requirement.
+Let Xc be the centred data matrix and let u be a unit direction. The projected scores are z=Xc u. Since z is centred:
+
+`Var(z)=zᵀz/(n−1)`
+
+`=uᵀXcᵀXc u/(n−1)`.
+
+Using `S=XcᵀXc/(n−1)`, we obtain **Var(z)=uᵀSu**.
+
+**(c) Derivation of the principal direction**
+
+PCA chooses the unit direction with maximum projected variance:
+
+**Maximise uᵀSu subject to uᵀu=1.**
+
+The unit-length constraint prevents us from increasing variance simply by making u longer. Form the Lagrangian:
+
+`L(u,λ)=uᵀSu−λ(uᵀu−1)`.
+
+Set its derivative with respect to u to zero:
+
+`2Su−2λu=0`, hence **Su=λu**.
+
+Therefore, a principal direction must be an eigenvector of S. For a unit eigenvector, `uᵀSu=λuᵀu=λ`, so its projected variance equals its eigenvalue. **PC1 is the eigenvector corresponding to the largest eigenvalue.**
+
+**(d) Uncorrelated scores and reconstruction**
+
+Let u_i and u_j be orthonormal eigenvectors. Their scores have covariance:
+
+`Cov(z_i,z_j)=u_iᵀSu_j=λ_j u_iᵀu_j`.
+
+For i≠j, orthogonality gives `u_iᵀu_j=0`, so **different PC scores are uncorrelated**.
+
+A direction is an eigenvector in the original feature space. Its feature coefficients are commonly called loadings, although some conventions scale loadings by √λ. A score is the coordinate of one observation along that direction.
+
+If W_k contains the retained k directions, then **Z=XcW_k**. Reconstruct in the original coordinates using:
+
+**X̂=ZW_kᵀ+1μᵀ.**
+
+The mean must be added back because PCA was applied to centred data.
+
+**(e) Selecting the number of PCs and limitations**
+
+The total variance is `4.80+2.70+1.30+0.70+0.30+0.12=9.92`.
+
+The first three retain `8.80/9.92=88.71%`, below 90%. The first four retain `9.50/9.92=95.77%`. Therefore, **retain 4 PCs**.
+
+Three limitations are that PCA captures linear structure, is sensitive to units and outliers, and can reduce interpretability by mixing original features. Also, a direction with high input variance is not necessarily useful for predicting the target.
+
+**(f) Evaluating the 97% claim**
+
+The 97% explained variance cannot be accepted as evidence that one meaningful component is sufficient. Salary measured in rupees may dominate height and a 0–1 rating simply because of its scale.
+
+Inspect the units and outliers, standardise if equal-scale treatment is appropriate, then refit PCA on training data. Recheck the explained-variance ratios and evaluate the downstream model on held-out data. Explained input variance alone does not establish predictive quality.
+
+**(g) PCA for an interpretable medical model**
+
+PCA may be unsuitable when doctors must understand the effects of named original variables, because each component combines several features. Selecting meaningful original features may provide clearer explanations.
+
+The first two PCs retain 62%+25%=87%, while the first three retain **95%**. Keeping three can be justified when compression is valuable, that retained variance is sufficient, and the model still meets explanation and validation requirements. The decision should depend on the application, not only the variance percentage.
 
 ## Q18 — Ridge and Lasso
 
@@ -421,19 +1017,73 @@ High bias           Tight off-centre      Spread around an off-centre mean
 
 ### Answer
 
-**(a)** For a consistent convention use `J_R=(1/2)SSE+(λ/2)Σβ_j²` and `J_L=(1/2)SSE+λΣ|β_j|`, summing j over slopes. The intercept sets the target baseline and should not be shrunk with a shift of the coordinate origin. Scale features so penalty strength is comparable across units.
+**(a) Ridge and Lasso objectives**
 
-**(b)** Centre x and y. Ridge derivative is `−Sxy+mSxx+λm=0`, giving **m=Sxy/(Sxx+λ)**. Matrix differentiation gives `(XᵀX+λI)β=Xᵀy`. For λ>0, `vᵀ(XᵀX+λI)v=||Xv||²+λ||v||²>0`, so it is invertible. This I formula applies to penalised coefficients; with an intercept use a penalty diagonal `(0,1,…,1)`. A nonempty dataset still identifies its unpenalised constant column.
+Use the following normalisation, with the intercept excluded from the penalties:
 
-**(c)** For m>0, derivative `−Sxy+mSxx+λ=0` gives **m=(Sxy−λ)/Sxx**. Full solution: `m=sign(Sxy)max(|Sxy|−λ,0)/Sxx`. Lasso can reach exactly zero. Ridge with nonzero Sxy shrinks towards zero but is not exactly zero at finite λ; if Sxy=0, its slope is zero already.
+**Ridge: J_R=(1/2)Σ(y_i−ŷ_i)²+(λ/2)Σ_(j=1)^p β_j².**
 
-**(d)** L2 constraint regions are circles/spheres; L1 regions are diamonds with axis corners. Loss contours often first touch an L1 corner, giving zero coordinates. Lasso does not guarantee a unique or sparse solution in every degenerate case.
+**Lasso: J_L=(1/2)Σ(y_i−ŷ_i)²+λΣ_(j=1)^p |β_j|.**
 
-**(e)** Five relevant among fifty: Lasso. Many small correlated effects: Ridge. Correlated groups plus sparsity: Elastic Net, combining L1 and L2.
+Ridge shrinks coefficients smoothly. Lasso can both shrink coefficients and set some exactly to zero. The intercept is normally not penalised because it represents the baseline target level; shifting the origin should not introduce a penalty on that baseline. Features should be scaled so that different measurement units do not create unequal effective penalties.
 
-**(f)** Intended identification: **M1 OLS**, largest unshrunk coefficients; **M2 Ridge**, broadly shrunk without zeros; **M3 Lasso**, several exact zeros. This pattern is indicative, not a mathematical identification from vectors alone.
+**(b) Ridge slope and matrix derivation**
 
-**(g)** Choose **λ=1**, with validation MSE 9.8. λ=0 may have high variance; λ=100 shrinks excessively and can underfit with high bias. Use validation/CV, not training error, to select λ.
+After centring a single feature and the target, define `Sxx=Σ(x_i−x̄)²` and `Sxy=Σ(x_i−x̄)(y_i−ȳ)`.
+
+The Ridge objective as a function of slope m has derivative:
+
+`dJ_R/dm=−Sxy+mSxx+λm`.
+
+Set it to zero:
+
+`m(Sxx+λ)=Sxy`, giving **m=Sxy/(Sxx+λ)**.
+
+For a matrix of penalised coefficients:
+
+`∇J_R=Xᵀ(Xβ−y)+λβ=0`.
+
+Therefore, **β̂=(XᵀX+λI)⁻¹Xᵀy**.
+
+For λ>0 and v≠0:
+
+`vᵀ(XᵀX+λI)v=||Xv||²+λ||v||²>0`.
+
+Thus the penalised matrix is positive definite and invertible. If an intercept is included explicitly, replace I by **D=diag(0,1,…,1)** to avoid penalising it. With at least one observation, the intercept remains identifiable while the slopes are regularised.
+
+**(c) Lasso slope and exact zeros**
+
+For a positive slope m, |m|=m. The derivative is:
+
+`dJ_L/dm=−Sxy+mSxx+λ`.
+
+Setting it to zero gives **m=(Sxy−λ)/Sxx**, provided this result is positive. Considering positive, negative and zero solutions gives the complete formula:
+
+**m=sign(Sxy)max(|Sxy|−λ,0)/Sxx.**
+
+The interval |Sxy|≤λ produces an exactly zero slope. This is called soft thresholding. In Ridge, λ is added to the denominator; a nonzero Sxy gives a nonzero slope for every finite λ. A Ridge coefficient may already be zero when the relevant signal is zero, but Ridge does not generally create sparsity.
+
+**(d) Geometrical explanation**
+
+In two coefficient dimensions, a fixed L2 penalty gives a circle, while a fixed L1 penalty gives a diamond. The loss has contours centred around the unregularised solution. Under a constraint, the selected point is where the smallest possible loss contour first touches the allowed region.
+
+The L1 diamond has corners on the axes. Contact at a corner makes one coefficient zero, explaining why Lasso often selects features. The smooth L2 boundary generally shrinks several coefficients without setting them exactly to zero. Degenerate cases can still give non-unique Lasso solutions.
+
+**(e) Choosing a regulariser**
+
+| Situation | Choice | Reason |
+|---|---|---|
+| 50 features, only 5 expected to matter | Lasso | Can remove unhelpful features by setting coefficients to zero |
+| Many small effects with correlated inputs | Ridge | Retains distributed effects and stabilises correlated coefficients |
+| Correlated groups with some sparsity required | Elastic Net | Combines L1 feature selection with L2 stabilisation |
+
+**(f) Identifying the three models**
+
+M1 is the intended **OLS** fit because its coefficients are relatively large and unshrunk. M2 is the intended **Ridge** fit because the coefficients are broadly smaller but remain nonzero. M3 is the intended **Lasso** fit because several coefficients are exactly zero. These patterns support the identification; coefficient values alone are not a universal proof of the fitting method.
+
+**(g) Selecting λ using validation**
+
+Choose **λ=1**, because its validation MSE, **9.8**, is the smallest among the candidates. At λ=0, the model is unregularised and may have excessive variance. As λ becomes very large, the coefficients are strongly shrunk and the model may underfit with high bias. The best λ balances these effects using validation or cross-validation rather than training error alone.
 
 ## Q19 — Time-series basics
 
@@ -443,25 +1093,47 @@ High bias           Tight off-centre      Spread around an off-centre mean
 
 ### Answer
 
-**(a)** Random splitting mixes future information into training for earlier predictions. Trend: long-run movement (growing sales). Seasonality: repeated calendar pattern (December peak). Noise: unpredictable fluctuation.
+**(a) Time order and components of a series**
 
-**(b)** Weak stationarity requires constant mean, finite constant variance, and covariance depending only on time gap, not calendar time. A steadily rising line with fluctuations has changing mean. A flat-centred series whose fluctuations widen has changing variance.
+A time series contains observations in a meaningful sequence. Randomly shuffling forecasting rows can place future information in training while earlier observations are used for testing. This does not represent the real situation, where only the past is available to predict the future.
 
-**(c)** First differences: **5,5,5,7**. Differencing can remove a changing level/trend. Second differencing may be needed if first differences still have a changing mean; seasonal differencing uses `y_t−y_(t−s)` for persistent seasonal levels. Avoid unnecessary differencing.
+A **trend** is a long-term movement, such as steadily increasing yearly sales. **Seasonality** is a repeating pattern at a known interval, such as a sales peak every December. **Noise** is the remaining unpredictable fluctuation, such as an unexpected one-day change in demand.
 
-**(d)** Lag k is y_(t−k). Lag 1=yesterday, lag 2=two periods ago, lag 7=seven periods ago.
+**(b) Conditions for weak stationarity**
 
-| Current y | Lag 1 | Lag 2 |
+1. The mean E[Y_t] is constant over time.
+2. The variance Var(Y_t) is finite and constant over time.
+3. The covariance Cov(Y_t,Y_(t−k)) depends only on the lag k, not on the calendar time t.
+
+To show a changing mean, draw fluctuations around an upward-sloping centre line. To show a changing variance, draw a roughly horizontal centre line with fluctuations that become wider over time. Neither series is stationary in the stated sense.
+
+**(c) Differencing**
+
+The first difference is **Δy_t=y_t−y_(t−1)**. For [100,105,110,115,122], it gives:
+
+**[5,5,5,7].**
+
+Differencing removes a changing level and can make the mean more stable. If the first-differenced series still has a nonstationary mean, a second difference may be needed. For repeating seasonal level changes, a seasonal difference `y_t−y_(t−s)` may be suitable, where s is the seasonal period. Check the transformed series and avoid unnecessary differencing.
+
+**(d) Lag definitions and table**
+
+Lag 1 is the previous observation y_(t−1). Lag 2 is y_(t−2). Lag 7 is y_(t−7), which is the same weekday of the previous week for daily data.
+
+| Current value | Lag 1 | Lag 2 |
 |---:|---:|---:|
-| 10 | — | — |
-| 12 | 10 | — |
+| 10 | Not available | Not available |
+| 12 | 10 | Not available |
 | 13 | 12 | 10 |
 | 15 | 13 | 12 |
 | 18 | 15 | 13 |
 
-No lag-7 entry is available in this five-row series.
+There are only five observations, so no lag-7 feature is available for these rows.
 
-**(e)** A basic stationary AR model should not be applied blindly to rising, seasonal raw sales. Check stabilising transformations if variance grows, detrend/difference, and use seasonal differencing (s=12) or explicit seasonal terms as appropriate. Diagnose the result before choosing AR/seasonal ARIMA.
+**(e) Rising monthly sales with December peaks**
+
+The raw series has both trend and seasonality, so a simple stationary AR model should not be fitted without addressing them. First inspect whether a transformation, such as a logarithm for positive data, is needed to stabilise the variance. Then remove the trend using suitable detrending or first differencing. Address annual seasonality using seasonal terms or seasonal differencing with period 12.
+
+After preprocessing, check stationarity and the residual structure. A seasonal ARIMA model or a model with explicit seasonal effects may be more suitable than an ordinary AR model on the raw data.
 
 ## Q20 — AR, MA and ARIMA
 
@@ -473,15 +1145,39 @@ No lag-7 entry is available in this five-row series.
 
 ### Answer
 
-**(a)** `y_t=c+Σ_(j=1)^p φ_j y_(t−j)+ε_t`. c is intercept, φ_j lag effects, ε_t a new mean-zero shock. p=365 creates many parameters, loses early usable rows and risks overfitting/collinearity; seasonal structure may be represented more economically.
+**(a) Autoregressive model**
 
-**(b)** In AR models an old shock affects a later value, which affects the next, propagating its effect; hence the ACF can decay gradually. The supplied PACF has clear significant spikes at **lags 1 and 2**, then values within the confidence band: **p=2** is the intended choice for a stationary AR candidate.
+An AR(p) model uses the previous p observations:
 
-**(c)** Innovations are new, unpredictable shocks given past information. `y_t=μ+ε_t+Σ_(j=1)^q θ_j ε_(t−j)`. An MA model combines past shocks; a rolling mean averages observed values and is a different operation.
+**y_t=c+φ1y_(t−1)+φ2y_(t−2)+…+φ_py_(t−p)+ε_t.**
 
-**(d)** AR uses previous observations; MA uses previous innovations. ARIMA combines AR and MA after **I = integrated**, meaning d differences are applied to achieve a suitable stationary series.
+Here c is the intercept, φ_j measures the contribution of lag j, and ε_t is the new unpredictable shock. For stationary AR models, the coefficient values must also satisfy the appropriate stability conditions.
 
-**(e)** Train on earlier periods and test on later periods to imitate deployment. Use rolling/expanding validation; calculate features using only information available at each prediction time.
+Using p=365 introduces many coefficients and requires a long history. It removes the first 365 rows from complete-lag fitting and may cause overfitting and collinearity. If the aim is to represent annual seasonality, a smaller model with explicit seasonal lags may be more efficient.
+
+**(b) ACF decay and selection of p**
+
+In an AR model, a shock affects the current value. That value affects the next observation, which then affects later observations. This indirect propagation creates a gradually decaying ACF, sometimes called a ripple effect.
+
+The PACF removes the linear effects of the intervening lags. In the supplied figure, lags 1 and 2 have clear spikes outside the confidence band, while the later lags are within it. Therefore, **AR(2) is the suggested candidate**. Confirm the choice using validation and residual diagnostics rather than relying only on a visual rule.
+
+**(c) Innovations and the moving-average model**
+
+An innovation is the new, unpredictable part of an observation after accounting for the available past information. An MA(q) model is:
+
+**y_t=μ+ε_t+θ1ε_(t−1)+…+θ_qε_(t−q).**
+
+It combines the present shock and the previous q shocks. It is not a rolling mean. A rolling mean averages observed values over a moving window, whereas an MA model uses weighted innovations in a statistical model.
+
+**(d) AR, MA and ARIMA**
+
+AR represents dependence on past observed values. MA represents dependence on past shocks. ARIMA combines these two forms after differencing the series.
+
+In **ARIMA(p,d,q)**, p is the autoregressive order, d is the number of differences and q is the moving-average order. The letter I means “integrated”: the stationary model is fitted to a differenced series, and forecasts are converted back to the original level.
+
+**(e) Time-respecting evaluation**
+
+Train on earlier observations and evaluate on later observations. This imitates deployment, where the future is unknown. Rolling or expanding-window validation can provide several such evaluations. Lag and rolling features must use only values that would already be available at the particular forecast time.
 
 ## Q21 — Logistic regression
 
@@ -491,17 +1187,89 @@ No lag-7 entry is available in this five-row series.
 
 ### Answer
 
-**(a)** Linear regression can output values below 0 or above 1 and does not use a Bernoulli probability model. A 0.5 cut-off does not fix that. Logistic regression maps its score to [0,1] using a sigmoid and fits BCE.
+**(a) Why ordinary linear regression is unsuitable for a binary target**
 
-**(b)** z(8,75)=−8+5.6+3=**0.6**. z(6,55)=−8+4.2+2.2=**−1.6**. Since sigmoid is increasing and σ(0)=0.5, the 0.5 boundary is **−8+0.7CGPA+0.04Aptitude=0**, a straight line. The examples give p≈0.646 (class 1) and p≈0.168 (class 0).
+A binary target takes values 0 and 1, so its predicted probability should lie between 0 and 1. A linear-regression output is unrestricted and may fall outside this range. Applying a 0.5 cutoff does not make that output a valid probability model.
 
-**(c)** A step has zero derivative away from its jump and is undefined at it, making ordinary gradient training unsuitable. `σ(z)=1/(1+e^(−z))`; `σ(−z)=1/(1+e^z)=1−σ(z)`. Choose thresholds based on error costs, capacity and the application's needs.
+Logistic regression instead models a linear score and passes it through a sigmoid. This gives a probability in (0,1) and is fitted using the Bernoulli likelihood, or equivalently binary cross-entropy.
 
-**(d)** Correct-label likelihoods: **A=0.8×0.7×0.7×0.8=0.3136**; **B=0.65×0.45×0.55×0.55=0.08848125**. A fits the observed labels better by likelihood.
+**(b) Scores and decision boundary**
 
-**(e)** Bernoulli likelihood `L=Πp_i^y_i(1−p_i)^(1−y_i)`. Taking negative log and averaging gives `BCE=−(1/n)Σ[y logp+(1−y)log(1−p)]`. Individual losses: **0.10536; 2.30259; 2.30259** in the stated order. Confident wrong predictions are expensive.
+Given **z=−8+0.7(CGPA)+0.04(Aptitude)**:
 
-**(f)** `dσ/dz=e^(−z)/(1+e^(−z))²=p(1−p)`. For BCE, `dℓ/dp=(p−y)/[p(1−p)]`. Chain rule with `dz/dβ_j=x_j` gives **∂ℓ/∂β_j=(p−y)x_j**. MSE composed with sigmoid has an extra p(1−p) factor, so saturated wrong outputs can learn slowly; it also loses BCE's convexity in linear logistic coefficients.
+For (8.0,75): `z=−8+0.7(8)+0.04(75)=−8+5.6+3=0.6`.
+
+For (6.0,55): `z=−8+0.7(6)+0.04(55)=−8+4.2+2.2=−1.6`.
+
+The corresponding probabilities are approximately 0.646 and 0.168. At threshold 0.5, the first is class 1 and the second is class 0.
+
+Because σ(0)=0.5, the boundary is:
+
+**−8+0.7(CGPA)+0.04(Aptitude)=0.**
+
+This is a straight line in the two-feature plane.
+
+**(c) Step function, sigmoid and threshold**
+
+The step function jumps directly between 0 and 1. Its derivative is zero away from the jump and is undefined at the jump, so it does not provide useful gradients for ordinary gradient-based training.
+
+The sigmoid is **σ(z)=1/(1+e^(−z))**. It is smooth and converts a score to a probability. Also:
+
+`σ(−z)=1/(1+e^z)=e^(−z)/(1+e^(−z))=1−σ(z)`.
+
+The decision threshold is an application choice. A lower threshold may be chosen when missing a positive case is costly; a higher threshold may be chosen when false alarms are costly. It need not always be 0.5.
+
+**(d) Comparing likelihoods**
+
+For independent binary labels, multiply the probability assigned to each observed outcome. Use p for an actual 1 and 1−p for an actual 0.
+
+**L_A=0.80(1−0.30)(0.70)(1−0.20)=0.3136.**
+
+**L_B=0.65(1−0.55)(0.55)(1−0.45)=0.08848125.**
+
+Since L_A>L_B, Model A assigns greater probability to the observed labels and has the better likelihood on these examples.
+
+**(e) Deriving binary cross-entropy**
+
+For one Bernoulli observation:
+
+`P(y_i|x_i)=p_i^(y_i)(1−p_i)^(1−y_i)`.
+
+For independent observations:
+
+`L=Π_i p_i^(y_i)(1−p_i)^(1−y_i)`.
+
+Taking logarithms changes the product into a sum. Negating and dividing by n gives the mean loss:
+
+**J=−(1/n)Σ[y_i ln(p_i)+(1−y_i)ln(1−p_i)].**
+
+This is binary cross-entropy. Its individual values are:
+
+| y | p | Loss |
+|---:|---:|---:|
+| 1 | 0.9 | −ln(0.9)=0.10536 |
+| 1 | 0.1 | −ln(0.1)=2.30259 |
+| 0 | 0.9 | −ln(0.1)=2.30259 |
+
+The loss is small for a confident correct prediction and large for a confident wrong prediction.
+
+**(f) Sigmoid derivative and BCE gradient**
+
+For p=σ(z), differentiation gives:
+
+`dp/dz=e^(−z)/(1+e^(−z))²=p(1−p)`.
+
+For one observation, `ℓ=−y ln p−(1−y)ln(1−p)`. Therefore:
+
+`dℓ/dp=−y/p+(1−y)/(1−p)=(p−y)/[p(1−p)]`.
+
+Since `dz/dβ_j=x_j`, the chain rule gives:
+
+`∂ℓ/∂β_j=[(p−y)/(p(1−p))]p(1−p)x_j`.
+
+Hence **∂ℓ/∂β_j=(p−y)x_j**. For mean BCE, average these gradients across the rows.
+
+MSE combined with a sigmoid has an additional p(1−p) factor in its gradient. This can make learning very slow when a prediction is confidently wrong. It also does not retain the convexity of BCE in the coefficients of ordinary linear logistic regression.
 
 ## Q22 — Likelihood and extensions
 
@@ -511,17 +1279,73 @@ No lag-7 entry is available in this five-row series.
 
 ### Answer
 
-**(a)** Probability varies possible data with parameters fixed; likelihood varies parameters for the observed data. For a particular sequence with 7 heads, `L(p)=p⁷(1−p)³`: **L(0.5)=0.00097656; L(0.7)=0.00222357**. If the observation is an unordered count, multiply both by choose(10,7)=120: **0.11719 and 0.26683**; ranking/MLE are unchanged. `d logL/dp=k/p−(n−k)/(1−p)=0` gives **p̂=k/n=0.7**.
+**(a) Probability, likelihood and the Bernoulli MLE**
 
-**(b)** Normal log-likelihood contains `−Σ(x−μ)²/(2σ²)`. Differentiating with respect to μ gives `Σ(x−μ)/σ²=0`, hence **μ̂=x̄**. Bernoulli negative log-likelihood is the BCE sum shown in Q21; dividing by n gives mean BCE.
+Probability treats the parameter as fixed and asks how likely a possible dataset is. Likelihood treats the observed data as fixed and asks which parameter values explain it better.
 
-**(c)** From p=1/(1+e^(−z)), `p/(1−p)=e^z`, so **log[p/(1−p)]=z**. Holding other inputs fixed, a one-unit rise in a purely linear x1 with β1=0.8 multiplies odds by **e^0.8≈2.226**, not probability by 2.226.
+For a particular sequence containing k heads in n tosses:
 
-**(d)** Conditions: binary outcome for binary logistic; suitable independence; linearity of log-odds in the specified features; no severe collinearity; enough events for reliable estimation. Daily stock rows may be serially dependent; CGPA_copy creates perfect collinearity; 8 positives with 40 features is too sparse for a stable ordinary fit. Use time-aware modelling, remove the duplicate, and reduce/regularise features or collect more events respectively. Separation is another possible fitting problem.
+**L(p)=p^k(1−p)^(n−k).**
 
-**(e)** `x1²+x2²=4` is a circle of radius **2**, centred at (0,0). Increasing polynomial degree increases flexibility, often reducing bias but increasing variance.
+For 7 heads in 10 tosses, L(0.5)=0.5¹⁰=0.00097656 and L(0.7)=0.7⁷×0.3³=0.00222357. Thus p=0.7 gives the higher likelihood. If only the unordered head count is observed, both values are multiplied by choose(10,7)=120; the ranking is unchanged.
 
-**(f)** Here choose `J=mean BCE+λΣ_(j≥1)β_j²`. The extra slope gradient is **2λβ_j**; intercept has none. One-vs-Rest fits three binary class-versus-rest models and selects the largest score/probability. Softmax jointly normalises three scores: `p_k=e^z_k/Σe^z_l` and uses multiclass cross-entropy.
+To derive the MLE, take the log:
+
+`log L=k log p+(n−k)log(1−p)`.
+
+Set its derivative to zero:
+
+`k/p−(n−k)/(1−p)=0`.
+
+Multiplying by p(1−p) gives `k(1−p)−(n−k)p=0`, or `k−np=0`. Therefore, **p̂=k/n**, which is 0.7 here. The log-likelihood is concave on (0,1), so this stationary point is a maximum when 0<k<n.
+
+**(b) Normal MLE and Bernoulli BCE**
+
+For independent Normal observations with mean μ and variance σ², the log-likelihood is:
+
+`log L=−(n/2)log(2πσ²)−[1/(2σ²)]Σ(x_i−μ)²`.
+
+Differentiating with respect to μ gives `∂log L/∂μ=Σ(x_i−μ)/σ²`. Set it to zero:
+
+`Σx_i−nμ=0`, hence **μ̂=(1/n)Σx_i=x̄**.
+
+For Bernoulli observations, `L=Πp_i^y_i(1−p_i)^(1−y_i)`. Taking the negative log gives `−Σ[y_i logp_i+(1−y_i)log(1−p_i)]`, the BCE sum. Dividing by n gives mean BCE. Thus minimising BCE is equivalent to maximising the Bernoulli likelihood.
+
+**(c) Log-odds and coefficient interpretation**
+
+Starting with `p=1/(1+e^(−z))`, we obtain `1−p=e^(−z)/(1+e^(−z))`. Therefore:
+
+`p/(1−p)=e^z` and **ln[p/(1−p)]=z**.
+
+For a linear term β1x1 with β1=0.8, increasing x1 by one unit while holding other inputs fixed increases log-odds by 0.8. It multiplies the odds by **e^0.8≈2.226**. This is an odds multiplier, not a probability multiplier.
+
+**(d) Conditions and diagnosis**
+
+Binary logistic regression requires a binary target, suitable independence of observations, linear log-odds in the specified features, no severe multicollinearity and sufficient informative events for the fitted complexity.
+
+| Case | Problem | Response |
+|---|---|---|
+| Daily stock observations treated as independent rows | Serial dependence may violate independence | Use time-aware features, modelling and evaluation |
+| CGPA_copy added beside CGPA | Perfect multicollinearity | Remove one duplicate |
+| Eight positive cases with 40 features | Too few events for stable estimation; high overfitting risk | Reduce or regularise features and collect more positive examples |
+
+Complete separation can also cause ordinary unregularised logistic coefficients to grow without a finite optimum.
+
+**(e) Circular boundary and polynomial complexity**
+
+The boundary is `−4+x1²+x2²=0`, or **x1²+x2²=2²**. It is a circle of radius 2 centred at the origin. It is nonlinear in the original inputs even though the model is linear in its coefficients after feature expansion.
+
+Higher polynomial degree allows more complex boundaries. This often reduces bias but increases variance and overfitting risk, so degree should be selected using validation.
+
+**(f) L2 regularisation and three classes**
+
+Using the convention requested in this question:
+
+**J=mean BCE+λΣ_(j=1)^p β_j².**
+
+For each slope, the gradient is the ordinary BCE gradient plus **2λβ_j**. The intercept is not penalised. This convention uses λβ² rather than (λ/2)β², so its derivative has the factor 2.
+
+For three classes, **One-vs-Rest** fits three binary classifiers, each separating one class from the other two. Select the class with the largest appropriate score. **Softmax regression** fits class scores jointly and uses `p_k=e^(z_k)/Σ_l e^(z_l)` so the three probabilities sum to 1. It is trained using multiclass cross-entropy.
 
 ## Q23 — Classification metrics
 
@@ -533,17 +1357,41 @@ No lag-7 entry is available in this five-row series.
 
 ### Answer
 
-**(a)** Predicting every email “not spam” gives 95% accuracy but detects no spam. With spam positive: TP=spam flagged; FP=real mail flagged; FN=spam missed; TN=real mail passed.
+**(a) Accuracy under class imbalance**
 
-**(b)** Precision=TP/(TP+FP); recall=TP/(TP+FN); **F1=2PR/(P+R)=2TP/(2TP+FP+FN)**. The harmonic mean is low if either precision or recall is low; one strong value cannot hide the other weak one. Denominators of zero require a stated convention.
+If 95% of emails are not spam, a classifier that always predicts “not spam” has 95% accuracy but detects no spam. Accuracy hides this failure because the majority class dominates the total.
 
-**(c)** For class k: TP=diagonal entry; FN=rest of its row; FP=rest of its column; TN=all other entries. Repeat with each class as positive.
+Taking spam as the positive class: TP is spam correctly flagged; FP is real email wrongly flagged; FN is spam wrongly allowed through; TN is real email correctly allowed through.
 
-**(d)** Macro F1 gives every class equal weight: mean of per-class F1s. Weighted F1 weights each by its actual class count. They differ especially when class sizes and class-specific performance differ strongly. Macro F1 is not generally the harmonic mean of macro precision and macro recall.
+**(b) Precision, recall and F1**
 
-**(e)** Cancer screening: prioritise recall to miss fewer cases, with clinically acceptable false positives. Spam filtering that must preserve real mail: prioritise spam precision/low false-positive rate. Balanced three-class classification: macro F1 for equal class emphasis, plus accuracy and the confusion matrix.
+**Precision=TP/(TP+FP)** measures how many predicted positive cases are actually positive.
 
-**(f)** Lowering the threshold enlarges the positive set: recall cannot decrease on a fixed dataset. Precision often falls, but is **not guaranteed** to fall because it depends on labels of newly included examples.
+**Recall=TP/(TP+FN)** measures how many actual positive cases are detected.
+
+**F1=2PR/(P+R)=2TP/(2TP+FP+FN)** is the harmonic mean of precision and recall. It becomes low when either component is low, so a high value requires both reasonable precision and reasonable recall. A zero denominator requires a stated implementation convention.
+
+**(c) One-vs-rest confusion matrices**
+
+To evaluate one class k in a multiclass problem, treat class k as positive and combine all other classes into negative. The diagonal entry for k is TP. The other entries in its actual row are FN. The other entries in its predicted column are FP. All remaining entries are TN. Repeat this process separately for each class.
+
+**(d) Macro and weighted F1**
+
+Macro F1 is the simple average of the per-class F1 scores, giving every class equal importance. Weighted F1 weights each class's F1 by its number of actual observations.
+
+They differ substantially when the classes are imbalanced and performance differs across classes. A poorly handled rare class can strongly reduce macro F1 while having little effect on weighted F1. Macro F1 is the mean of the individual F1 scores, not generally the harmonic mean of macro precision and macro recall.
+
+**(e) Metric priorities**
+
+| Application | Priority | Explanation |
+|---|---|---|
+| Cancer screening | Recall/sensitivity | Missing a true case can delay treatment, so false negatives are especially costly. Specificity and other clinical constraints must still be checked. |
+| Spam filter that must preserve real email | Spam precision and a low false-positive rate | False spam alarms can hide important genuine messages. |
+| Balanced three-class product classification | Macro F1, alongside accuracy | Macro F1 gives all classes equal emphasis and checks both precision and recall. |
+
+**(f) Lowering the threshold**
+
+Lowering the threshold from 0.5 to 0.3 marks more observations as positive. On the same fixed dataset, true positives cannot decrease, so recall cannot decrease. False positives may increase and precision often falls. However, a precision decrease is not guaranteed: it depends on the labels of the newly included observations.
 
 ## Q24 — Decision trees and Gini
 
@@ -553,26 +1401,58 @@ No lag-7 entry is available in this five-row series.
 
 ### Answer
 
-**(a)** Root: Attendance≤74 at depth 0. Its Yes branch ends at Not Placed, depth 1. Its No branch leads to decision node Hours≤3.5 at depth 1; that node's Yes leaf is Not Placed and No leaf is Placed, both depth 2. A branch is an edge labelled Yes/No. Root and Hours node are a parent–child pair. S5: attendance68≤74 → **Not Placed**. S2: attendance80>74, hours4>3.5 → **Placed**. Depth counts edges from the root.
+**(a) Parts of the tree and prediction paths**
 
-**(b)** `Gini=1−Σp_k²`. Two independent replacement draws match with probability Σp_k², so mismatch probability is the complement. Basket: p_apple=3/5, p_orange=2/5; **Gini=1−9/25−4/25=12/25=0.48**.
+The root is **Attendance≤74?**, at depth 0. The Hours≤3.5? node is an internal decision node at depth 1. A branch is an edge connecting a test to its outcome, such as the Yes edge from the root. A leaf is a final prediction node, such as Placed.
 
-**(c)**
+The root and the Hours node form a parent–child pair. Count depth as the number of edges from the root: the root's Yes leaf, Not Placed, has depth 1. The two leaves below the Hours node have depth 2.
 
-| Test | Gini Yes | Gini No | Weighted Gini |
-|---|---:|---:|---:|
-| Field=Science | 1−(4/5)²−(1/5)²=0.3200 | 1−(2/5)²−(3/5)²=0.4800 | 0.4000 |
-| Education=UG | 0.3750 | 0.2778 | **0.3167** |
-| Education=PG | 0.4444 | 0.4898 | 0.4762 |
-| Education=PhD | 0 | 0.4898 | 0.3429 |
+For S5, Attendance=68≤74, so follow the root's Yes branch and predict **Not Placed**. For S2, Attendance=80>74, so move to the Hours node. Since Hours=4>3.5, follow No and predict **Placed**.
 
-Weight by child size out of 10. Choose **UG versus rest**, the lowest weighted impurity among listed tests. CART uses binary partitions; for three education categories, these one-versus-rest tests cover the unique binary partitions up to swapping children.
+**(b) Gini impurity as a mismatch probability**
 
-**(d)** Sort distinct numeric values; candidate thresholds are midpoints of adjacent distinct values. A squared-error regression tree chooses the split reducing within-leaf SSE/MSE. Leaf prediction is the mean because `dΣ(y_i−c)²/dc=−2Σ(y_i−c)=0` gives c=ȳ.
+For class proportions p1,…,pK:
 
-**(e)** Each split compares one feature to one threshold, so regions have axis-aligned boundaries: intervals in 1D, rectangles in 2D and boxes in 3D. Advantages: interpretable when small; nonlinear interactions; little scaling needed; classification and regression support. Limitations: overfit easily; unstable to data changes; greedy splits can miss better trees; axis-aligned piecewise-constant predictions approximate some shapes poorly and regression trees extrapolate poorly.
+**Gini=1−Σp_k².**
 
-**(f)** Classification: majority **Placed**, empirical probability 7/10=0.7. Regression: mean **(61+64+70)/3=65**.
+If we independently draw two items with replacement, the probability that both belong to class k is p_k². Summing gives the probability of matching classes. Its complement is the probability of a mismatch, which is Gini impurity.
+
+For three apples and two oranges, p_A=3/5 and p_O=2/5. Therefore:
+
+**Gini=1−(3/5)²−(2/5)²=12/25=0.48.**
+
+**(c) Selecting the categorical split**
+
+For each child, calculate `1−p_E²−p_U²`. Then weight the two child impurities by their sample counts out of 10.
+
+| Candidate | Yes E/U | No E/U | Gini Yes | Gini No | Weighted Gini |
+|---|---|---|---:|---:|---:|
+| Field=Science | 4/1 | 2/3 | 0.3200 | 0.4800 | 0.4000 |
+| Education=UG | 1/3 | 5/1 | 0.3750 | 0.2778 | **0.3167** |
+| Education=PG | 2/1 | 4/3 | 0.4444 | 0.4898 | 0.4762 |
+| Education=PhD | 3/0 | 3/4 | 0 | 0.4898 | 0.3429 |
+
+For example, UG gives `(4/10)(0.375)+(6/10)(0.277778)=0.316667`. Therefore, choose **UG versus the remaining education categories**. CART uses binary splits, so the categories are divided into two groups rather than three separate branches.
+
+**(d) Numerical thresholds and regression leaves**
+
+Sort the distinct numerical feature values. Generate candidate thresholds from the midpoints between neighbouring distinct values. Evaluate each allowed threshold and select the one with the best impurity reduction.
+
+For squared-error regression trees, impurity is based on within-node squared error or variance. A leaf predicts the mean target. To prove this, minimise `S(c)=Σ(y_i−c)²`. Its derivative is `−2Σ(y_i−c)`. Setting it to zero gives **c=Σy_i/n=ȳ**, and the second derivative 2n is positive.
+
+**(e) Boundary shapes, strengths and limitations**
+
+Each ordinary tree split tests only one feature against a threshold. Its boundary is therefore perpendicular to that feature's axis. Combining these tests produces intervals in 1D, rectangles in 2D and box-shaped regions in higher dimensions.
+
+Four advantages are that small trees are easy to interpret, they represent nonlinear interactions, they generally do not need scaling, and they support both classification and regression.
+
+Four limitations are that they can overfit, are unstable under small data changes, use greedy choices that may miss a better overall tree, and approximate smooth or diagonal relationships using many step-like regions. Regression trees also do not extrapolate beyond their learned leaf values.
+
+**(f) Leaf predictions**
+
+A classification leaf with 7 Placed and 3 Not Placed observations predicts **Placed**, the majority class. Its empirical Placed probability is 7/10=0.7.
+
+A squared-error regression leaf with [61,64,70] predicts the mean: **(61+64+70)/3=65**. The mean minimises the squared error within that leaf.
 
 ## Q25 — Entropy and pruning
 
@@ -584,25 +1464,69 @@ Weight by child size out of 10. Choose **UG versus rest**, the lowest weighted i
 
 ### Answer
 
-**(a)** `H=−Σp_k log₂p_k`; `IG=H(parent)−Σ(n_child/n_parent)H(child)`. Binary entropy is 0 at p=0 and 1, symmetric about 0.5, and has maximum **1 bit at p=0.5**: an upside-down bowl.
+**(a) Entropy and information gain**
 
-**(b)** A unique ID can create one pure child per training row, maximising training information gain while learning no reusable pattern. `SplitInfo=−Σq_j log₂q_j`, q_j=child-size fraction. **Gain ratio=IG/SplitInfo** penalises high-arity fragmentation; a gain screen is often used to avoid choosing a tiny-information split with an artificially high ratio.
+For class probabilities p_k, entropy is:
 
-**(c)**
+**H=−Σp_k log₂(p_k)**, with a zero-probability term treated as zero.
 
-| Method | Criterion | Arity | Features | Tasks |
-|---|---|---|---|---|
-| CART | Gini; squared error for regression | Binary | Numeric and categorical binary partitions in the algorithm | Classification/regression |
-| ID3 | Information gain | Usually multiway for categories | Mainly categorical in original form | Classification |
-| C4.5 | Gain ratio with gain safeguards | Multiway categorical; binary numeric thresholds | Categorical and numeric | Classification |
+For a split into children, information gain is:
 
-Library implementations may not support all categorical capabilities of the abstract algorithm.
+**IG=H(parent)−Σ_child (n_child/n_parent)H(child).**
 
-**(d)** max_depth: longest path allowed. min_samples_split: minimum rows for a node to be eligible to split. min_samples_leaf: minimum rows in each resulting leaf. max_leaf_nodes: cap total leaves. min_impurity_decrease: minimum required weighted gain. Six rows pass min_samples_split=4, but **a 1/5 split fails min_samples_leaf=2**.
+A useful split has low weighted child entropy and therefore high information gain. For two classes, binary entropy is zero at p=0 and p=1, reaches 1 bit at p=0.5 and is symmetric about 0.5. Draw it as an inverted bowl with these three points labelled.
 
-**(e)** `R_α(T)=R(T)+α|L(T)|`; larger α penalises size more. Weakest-link effective α is `[R(t)−R(T_t)]/(|L(T_t)|−1)`, the risk increase per removed leaf. Generate nested candidate trees, then choose α by validation/CV, often favouring simpler trees when performance is similar.
+![Diagram to reproduce in the exam](assets/exam_diagrams/binary_entropy.png)
 
-**(f)** Keep pruning **A** because 17/20 ties the original and the tree is smaller. Reject pruning **B** because it reduces validation accuracy to 16/20.
+**(b) Why Student ID is misleading and how gain ratio helps**
+
+A unique Student ID can divide the training data into one-observation groups. Every group is pure, so its entropy is zero and the training information gain is maximal. However, the split memorises identities rather than learning a pattern for unseen students.
+
+For child proportions q_j:
+
+**SplitInfo=−Σq_j log₂q_j.**
+
+**Gain ratio=Information gain / SplitInfo.**
+
+Split information measures how much the split fragments the data. The ratio reduces the preference for attributes with many outcomes. A gain screen is commonly used before comparing ratios so that an almost uninformative split does not win through a very small denominator.
+
+**(c) CART, ID3 and C4.5**
+
+| Aspect | CART | ID3 | C4.5 |
+|---|---|---|---|
+| Main classification criterion | Gini impurity | Information gain | Gain ratio with gain safeguards |
+| Regression criterion | Squared-error reduction | Not an original regression method | Primarily a classification method |
+| Split form | Binary | Usually multiway categorical | Multiway categorical and binary numerical thresholds |
+| Feature types in the algorithm | Numerical and categorical binary partitions | Mainly categorical in its original form | Categorical and numerical |
+| Main tasks | Classification and regression | Classification | Classification |
+
+The capabilities of a particular software library may differ from those of the abstract algorithm, especially for native categorical support.
+
+**(d) Pre-pruning controls**
+
+| Control | Meaning |
+|---|---|
+| max_depth | Limits the number of edges on a root-to-leaf path |
+| min_samples_split | Minimum observations required before a node is eligible to split |
+| min_samples_leaf | Minimum observations allowed in each resulting leaf |
+| max_leaf_nodes | Limits the total number of leaves |
+| min_impurity_decrease | Requires a minimum weighted reduction in impurity |
+
+A node with 6 rows satisfies min_samples_split=4. However, a split into 1 and 5 rows is **not allowed**, because the one-row child violates min_samples_leaf=2. All relevant conditions must hold.
+
+**(e) Cost-complexity pruning**
+
+The pruning objective is **R_α(T)=R(T)+α|L(T)|**, where R(T) is the tree's error or risk and |L(T)| is its leaf count. A larger α places a greater penalty on tree size.
+
+For subtree T_t rooted at t, its effective pruning value is:
+
+**α_t=[R(t)−R(T_t)]/[|L(T_t)|−1].**
+
+The numerator is the risk increase from replacing the subtree by one leaf; the denominator is the number of removed leaves. Repeatedly pruning the smallest effective value generates a sequence of smaller trees. Evaluate their α values using validation or cross-validation and select a suitable trade-off between error and complexity.
+
+**(f) Reduced-error pruning decisions**
+
+Keep the pruning of subtree A: validation accuracy stays at 17/20 while the tree becomes simpler. Reject the pruning of B: it reduces accuracy from 17/20 to 16/20. This rule accepts simplification when validation performance does not fall.
 
 ## Q26 — Ensembles and Random Forest
 
@@ -612,19 +1536,60 @@ Library implementations may not support all categorical capabilities of the abst
 
 ### Answer
 
-**(a)** Diverse errors can cancel: average(+4,−4)=0, whereas average(+4,+4)=+4. Identical mistakes cannot be removed by averaging.
+**(a) Why diversity matters**
 
-**(b)** Hard voting: majority predicted class. Soft voting: average class probabilities, then choose maximum. Stacking: train a meta-model on base-model predictions. Use out-of-fold predictions to keep the meta-model's training inputs from being unrealistically good in-sample fits; reserve separate evaluation data.
+An ensemble is useful when its members do not all make the same mistakes. For two equally weighted models with errors +4 and −4, the average error is zero. With errors +4 and +4, the average error is still +4. Thus averaging can cancel different errors, but cannot remove an error shared by every member.
 
-**(c)** Each bootstrap draw misses a given row with probability 1−1/n. Across n independent replacement draws, omission probability is **(1−1/n)^n→e⁻¹≈0.368**. Averaging diverse high-variance fits smooths their fluctuations, so bagging mainly reduces variance.
+**(b) Voting and stacking**
 
-**(d)** Random Forest randomises bootstrap rows for each tree and candidate features at each split. Temporarily excluding a dominant credit-score feature forces some trees to discover other signals, reducing correlation. n_estimators=tree count; max_features=candidate features per split; bootstrap=sample rows with replacement; max_samples=bootstrap sample size when enabled.
+Hard voting chooses the class predicted by the majority of models. Soft voting averages their class probabilities and chooses the class with the highest average probability. Stacking trains a second model, called a meta-model, to combine the base-model predictions.
 
-**(e)** OOB rows are omitted from a particular tree's bootstrap sample. For each training row, aggregate predictions only from trees for which it was OOB, then compare with its label. Extra Trees additionally randomise candidate split thresholds, often using the full sample by default rather than bootstrap sampling.
+The stacking meta-model should learn from out-of-fold predictions. Each such prediction comes from a base model trained without that observation. Using ordinary in-sample predictions would give the meta-model unrealistically accurate training inputs, which can cause leakage and poor generalisation.
 
-**(f)** Strengths: strong nonlinear performance; captures interactions; reduces single-tree variance; little feature scaling needed. Limitations: less interpretable than a small tree; larger storage/inference cost; regression extrapolation is weak; can still struggle with severe imbalance/noise and impurity importance can be biased.
+**(c) Bootstrap omission probability and bagging**
 
-**(g)** For M equal-variance trees with pairwise correlation ρ, `Var(mean)=σ²[ρ+(1−ρ)/M]`. A's factor is **0.9005**; B's is **0.403**. For similar individual variances, B has much lower ensemble variance. “Slightly weaker” may increase bias, so lower total test error is not guaranteed. More trees cannot remove A's large correlation floor 0.9σ².
+A bootstrap sample makes n independent draws with replacement from n rows. One draw excludes a particular row with probability 1−1/n. All n draws exclude it with probability:
+
+**P(omitted)=(1−1/n)^n → e⁻¹≈0.368.**
+
+Thus approximately 36.8% of rows are omitted from each large bootstrap sample. Bagging fits models to different bootstrap samples and averages or votes. Its main effect is to reduce variance by averaging fluctuations in the fitted models, especially when the base models are unstable and their errors are not perfectly correlated.
+
+**(d) Random choices and hyperparameters in a Random Forest**
+
+A Random Forest introduces randomness by using different bootstrap samples for different trees and by considering a random subset of features at each split.
+
+If credit score is always available and is very strong, many trees may choose it early and become similar. Temporarily excluding it from some candidate feature sets encourages alternative useful splits. This reduces prediction correlation and makes averaging more effective.
+
+| Setting | Meaning |
+|---|---|
+| n_estimators | Number of trees |
+| max_features | Number or fraction of features considered at a split |
+| bootstrap | Whether each tree uses sampling with replacement |
+| max_samples | Size of each bootstrap sample when bootstrap sampling is enabled |
+
+**(e) Out-of-bag evaluation and Extra Trees**
+
+A row is out-of-bag for a tree if that row was not included in the tree's bootstrap sample. To calculate an OOB score, predict each training row using only the trees for which it was OOB, combine those predictions and compare them with its true target.
+
+Extra Trees add randomness by choosing random candidate split thresholds instead of always searching all candidate thresholds. A good split is then chosen from the random candidates. Common implementations use the full dataset by default, though bootstrap sampling can also be configured.
+
+**(f) Strengths and limitations**
+
+Four strengths of Random Forest are strong nonlinear prediction, automatic representation of interactions, lower variance than a single deep tree, and little need for feature scaling.
+
+Four limitations are reduced interpretability compared with a small tree, greater memory and prediction cost, weak regression extrapolation beyond learned target ranges, and the need for care with severe imbalance or noisy data. Impurity-based feature importance can also favour features with many possible splits.
+
+**(g) Correlation and ensemble variance**
+
+For M trees with equal prediction variance σ² and common pairwise correlation ρ:
+
+**Var(average)=σ²[ρ+(1−ρ)/M].**
+
+This follows from adding M individual variances and M(M−1) pairwise covariances, then dividing by M².
+
+With M=200, Forest A has factor `0.9+0.1/200=0.9005`. Forest B has factor `0.4+0.6/200=0.403`. If individual variances are comparable, **Forest B has substantially lower ensemble variance**, despite slightly weaker individual trees.
+
+As M grows, the variance approaches ρσ². Forest A has a high correlation floor, so adding many more trees has little effect. Lower variance alone does not guarantee lower total test error if B has much greater bias, so confirm using validation.
 
 ## Q27 — Gradient boosting
 
@@ -634,19 +1599,76 @@ Library implementations may not support all categorical capabilities of the abst
 
 ### Answer
 
-**(a)** Bagging fits trees independently, usually on bootstrap samples, then averages/votes; its main effect is variance reduction. Boosting builds sequentially, fitting the loss's negative gradient left by the existing model; it can reduce bias strongly and also affects variance. Boosting is not guaranteed to reduce only one kind of error.
+**(a) Boosting versus bagging**
 
-**(b)** A constant F0 minimising Σ(y_i−F0)² is the mean. For per-row half-squared loss, `−∂L/∂F=y−F`: the residual. Fitting a tree to these values chooses a useful new prediction function in a downhill direction, hence “gradient descent in function space”. With full squared loss the gradient has an extra factor 2.
+| Aspect | Bagging | Boosting |
+|---|---|---|
+| Training | Models can be trained independently, often in parallel | Models are added sequentially |
+| Data or targets | Commonly uses bootstrap samples with original targets | Fits a correction based on the current ensemble's loss gradient |
+| Combination | Average or vote | Add weighted corrections |
+| Main purpose | Mainly reduce variance | Improve the fitted function, often reducing bias strongly |
 
-**(c)** `F_m=F_(m−1)+αT_m`; `F_M=F0+αΣ_(m=1)^M T_m`. Small α usually needs more trees but allows gradual fitting; large α can overshoot/overfit. Tune both together using validation/early stopping.
+Boosting can also affect variance, and either method can overfit in unsuitable settings. These effects are not exclusive guarantees.
 
-**(d)** Initial positive probability is N1/(N0+N1). Its log-odds gives **F0=ln(N1/N0)** when both classes exist. Score-based BCE is `log(1+e^F)−yF`; derivative **p−y**. Fit next pseudo-residuals **y−p**.
+**(b) Initial value and function-space gradient descent**
 
-**(e)** These targets are continuous, even for classification, so use a regression tree to fit them. A second-order Taylor approximation to BCE in a leaf gives derivative sum `Σ(p_i−y_i)+γΣp_i(1−p_i)=0`, so **γ=Σr_i/Σp_i(1−p_i)**. Multiply corrections by the learning rate in the model update.
+For squared-error regression, choose a constant F0 that minimises `Σ(y_i−F0)²`. Differentiating gives `−2Σ(y_i−F0)=0`, so **F0=ȳ**.
 
-**(f)** Shallow boosting trees make controlled incremental corrections. Random Forest often uses deeper trees to provide flexible, low-bias members whose variance is reduced by averaging. Excessive boosting depth/iterations can chase noise, outliers or leakage.
+For per-row half-squared loss `L=(1/2)(y−F)²`, differentiation gives `∂L/∂F=F−y`. Therefore, the negative gradient is **y−F**, the residual.
 
-**(g)** α=1 with 500 trees: aggressive, risks overshooting/overfit. α=0.01 with 20 trees: often too little fitting, underfit. 2,000 deep squared-loss trees with extreme outliers: likely memorise outliers/noise; consider robust loss, shallower trees and early stopping. Actual validation error must be measured; these are expected risks, not guaranteed outcomes.
+At each boosting stage, fit a tree to these negative-gradient values. The tree defines a new correction to the prediction function. Adding a small amount of this correction is called **gradient descent in function space**, because the object being improved is the whole prediction function rather than just one fixed coefficient vector.
+
+**(c) Boosting update and learning rate**
+
+**F_m(x)=F_(m−1)(x)+αT_m(x).**
+
+After M trees:
+
+**F_M(x)=F0(x)+αΣ_(m=1)^M T_m(x).**
+
+The learning rate α controls each tree's contribution. A small α usually requires more trees but makes each correction more cautious. A large α makes faster changes but may overshoot or fit noise. Tune α and the tree count together and use validation or early stopping.
+
+**(d) Initial score and pseudo-residuals for classification**
+
+The best constant positive-class probability is the positive fraction:
+
+`p0=N1/(N0+N1)`.
+
+Convert this to log-odds:
+
+**F0=ln[p0/(1−p0)]=ln(N1/N0)**, when both classes are present.
+
+Writing BCE in terms of the score F gives `L=ln(1+e^F)−yF`. Its derivative is `e^F/(1+e^F)−y=p−y`. Therefore, the next tree's target is the negative gradient:
+
+**r_i=y_i−p_i.**
+
+**(e) Regression trees for classification and leaf corrections**
+
+The pseudo-residuals y_i−p_i are continuous numbers, even though the original labels are binary. A regression tree is used to approximate these continuous corrections, while the final sigmoid converts the updated scores to class probabilities.
+
+For a leaf j, use a second-order Taylor approximation to the total BCE after adding a constant γ_j. The first derivative sum is Σ(p_i−y_i), and the second derivative sum is Σp_i(1−p_i). Setting the approximate derivative to zero gives:
+
+`Σ(p_i−y_i)+γ_jΣp_i(1−p_i)=0`.
+
+Hence:
+
+**γ_j=Σr_i / Σp_i(1−p_i)**, with the sums taken over that leaf.
+
+Multiply the correction by the learning rate when updating the ensemble score.
+
+**(f) Tree depth and overfitting**
+
+Boosting often uses shallow trees because each tree should make a limited correction, with many stages gradually building the function. Random Forest often uses deeper trees to obtain flexible low-bias members; averaging then reduces their variance.
+
+Boosting can overfit when it uses too many stages, excessive depth or an aggressive learning rate, especially when targets contain noise or extreme outliers. Validation-based stopping and suitable regularisation help control this.
+
+**(g) Evaluating configurations**
+
+- **Learning rate 1.0 with 500 trees:** Large corrections and many stages create a substantial risk of overfitting or unstable progress. Validation error may initially fall and then rise.
+- **Learning rate 0.01 with 20 trees:** The total adjustment may be too small, producing underfitting and a high validation error. More stages may be needed.
+- **2,000 deep trees with extreme target outliers:** Squared-error boosting may focus heavily on the outliers and memorise noise. Shallower trees, a robust loss and early stopping are suitable alternatives.
+
+These are expected risks. The actual effect must be checked on held-out data.
 
 ## Q28 — K-Means
 
@@ -656,19 +1678,64 @@ Library implementations may not support all categorical capabilities of the abst
 
 ### Answer
 
-**(a)** Customer groups: clustering. Items bought together: association-rule mining. Unusual transaction: anomaly detection. 100 features→2: dimensionality reduction. Next-word prediction: usually self-supervised sequence prediction, with labels derived from the text itself rather than a standard clustering task.
+**(a) Matching tasks**
 
-**(b)** A centroid is the arithmetic mean of a cluster's points. `WCSS=Σ_kΣ_(i∈C_k)||x_i−μ_k||²`. The optimal WCSS cannot increase when K increases because extra centroids can preserve or improve assignments. At K=n, singleton clusters give **0**. Actual imperfect local runs may not be monotone across K.
+| Example | Task |
+|---|---|
+| Grouping customers with similar behaviour | Clustering |
+| Finding items frequently bought together | Association-rule mining |
+| Detecting an unusual transaction | Anomaly detection |
+| Reducing 100 features to 2 | Dimensionality reduction |
+| Predicting the next word | Usually self-supervised sequence prediction |
 
-**(c)** Minimise the WCSS objective. A valid hard partition assigns every point to exactly one cluster, clusters do not overlap, and each required cluster is nonempty. Lloyd: initialise centroids → assign each point to nearest centroid → recompute means → repeat until stable. Each step does not increase WCSS; it reaches a local stable solution under usual tie/empty-cluster handling, not necessarily the global minimum.
+Next-word targets can be generated from the text itself. Therefore, this is usually described more precisely as self-supervised learning than as an ordinary clustering-style unsupervised task.
 
-**(d)** Plot WCSS against K and look for the bend where further improvements become small. The elbow is subjective and sometimes unclear; combine it with silhouette and the application's needs.
+**(b) Centroid and WCSS**
 
-**(e)** a_i=mean distance to other members of the same cluster. b_i=smallest mean distance to a different cluster. `S_i=(b_i−a_i)/max(a_i,b_i)`. Near 1: well separated; near 0: on a boundary/overlap; negative: another cluster is closer on average. A singleton usually receives silhouette 0 by convention.
+A centroid is the coordinate-wise mean of the observations assigned to a cluster. Within-Cluster Sum of Squares measures the total squared distance from each point to its own centroid:
 
-**(f)** K-Means prefers roughly compact, similarly spread clusters. Curved shapes and unequal spreads can be split badly; outliers pull means; unscaled dimensions dominate distance; poor starting centres lead to poor local optima. K-Means++ chooses spread-out starting centres probabilistically, improving typical initialisation, without guaranteeing the global optimum.
+**WCSS=Σ_(k=1)^K Σ_(i∈C_k)||x_i−μ_k||².**
 
-**(g)** **K=3** is a strong choice: highest silhouette 0.61 and large WCSS improvement from K=2. WCSS may suggest a bend near 3–4. WCSS measures compactness and always rewards extra optimal centres; silhouette balances within-cluster cohesion and between-cluster separation, so their suggestions can differ.
+The optimal WCSS cannot increase when K increases, because extra centres can preserve an existing solution or split a group more closely. At K=n, every observation can be its own cluster and **WCSS=0**. Independently fitted local solutions can sometimes fail to follow this monotonic pattern because of poor initialisation.
+
+**(c) Objective, valid partition and Lloyd's algorithm**
+
+K-Means minimises WCSS over the assignments and centroids. A valid hard partition satisfies three rules: every point is assigned, each point belongs to exactly one cluster, and the required clusters are nonempty.
+
+Lloyd's algorithm proceeds as follows:
+
+1. Choose K initial centroids.
+2. Assign every point to its nearest centroid.
+3. Replace each centroid with the mean of its assigned points.
+4. Repeat assignment and update until the assignments or centroids stop changing.
+
+The assignment step cannot increase the objective because each point chooses the nearest current centre. The update step cannot increase it because the mean minimises squared distances within a cluster. Since the objective is non-negative, the process reaches a stable local solution under suitable tie and empty-cluster handling. It is not guaranteed to find the global minimum.
+
+**(d) Elbow method**
+
+Fit several K values and plot WCSS against K. The elbow is the point after which additional clusters produce relatively small improvements. It suggests a compromise between compact clusters and model complexity.
+
+An elbow may be unclear or subjective, so it should be supported by silhouette scores, domain knowledge and the purpose of the grouping.
+
+**(e) Silhouette coefficient**
+
+For observation i, a_i is its mean distance to the other points in its own cluster. For every other cluster, calculate the mean distance from i to that cluster; b_i is the smallest of those means.
+
+**S_i=(b_i−a_i)/max(a_i,b_i).**
+
+A value near 1 indicates that the observation is close to its own cluster and well separated from others. A value near 0 suggests a boundary or overlapping groups. A negative value indicates that another cluster is closer on average. A singleton cluster usually receives silhouette 0 by convention.
+
+**(f) Limitations and initialisation**
+
+K-Means works best for compact clusters with reasonably similar spread. Curved groups may be divided incorrectly. Unequal-density or unequal-spread groups can be represented poorly. Outliers can pull a centroid away from the main group. Feature scales affect distances, and poor starting centroids can lead to an inferior local solution.
+
+K-Means++ chooses the first centre and then selects further centres with probability weighted by squared distance from the nearest chosen centre. This encourages spread-out initial centres and improves typical results, but does not guarantee a global optimum.
+
+**(g) Choosing K**
+
+Choose **K=3** as a strong candidate. It has the highest mean silhouette, **0.61**, and WCSS falls sharply from 410 at K=2 to 190 at K=3. The WCSS improvement becomes smaller at larger K, although K=4 may also be considered from the elbow shape.
+
+WCSS rewards compactness and decreases with additional optimal clusters. Silhouette also considers separation from other clusters. Since they measure different properties, they need not select the same K.
 
 ## Q29 — DBSCAN and soft clustering
 
@@ -678,29 +1745,59 @@ Library implementations may not support all categorical capabilities of the abst
 
 ### Answer
 
-**(a)** K-Means needs K beforehand, prefers compact shapes, is outlier-sensitive and assigns even isolated points to clusters. DBSCAN uses ε=neighbourhood radius and MinPts=minimum neighbourhood count **including the point itself**. Core: count≥MinPts. Border: non-core but inside a core's ε-neighbourhood. Noise: neither core nor border.
+**(a) Motivation and definitions**
 
-**(b)** With MinPts=4 and three other neighbours, count=4 including itself, so **core**. The common mistake is excluding the point itself.
+K-Means requires K in advance, prefers compact roughly spherical groups, is sensitive to outliers and assigns every observation to a cluster. These limitations motivate DBSCAN, which identifies connected dense regions and allows isolated observations to remain noise.
 
-**(c)** Visit a point; find ε-neighbours. If non-core, provisionally label noise. If core, start/expand a cluster, recursively visiting reachable core neighbourhoods and attaching border points. Continue with unvisited points. A previously marked noise point can later become a border point when reached from a core.
+In DBSCAN, **ε** is the neighbourhood radius. **MinPts** is the minimum number of observations in an ε-neighbourhood, **including the point itself**, required for a core point.
 
-**(d)** q is directly density-reachable from p if p is core and q is within ε of p. Density-reachable means there is a directed chain of such steps. Neither is generally symmetric when border points are involved. Density-connected means both are density-reachable from some common point; this relation is symmetric.
+- A **core point** has at least MinPts observations in its ε-neighbourhood.
+- A **border point** is not core but lies within ε of a core point.
+- A **noise point** is neither core nor border in the final clustering.
 
-**(e)**
+**(b) Counting the point itself**
+
+With MinPts=4, a point with three other neighbours has a neighbourhood count of **3+1=4**. Therefore, it is a core point. The common mistake is to exclude the point itself from the count.
+
+**(c) DBSCAN procedure**
+
+1. Choose an unvisited point and find its ε-neighbours.
+2. If it is not core, mark it provisionally as noise.
+3. If it is core, start a new cluster and add its neighbours.
+4. For every newly reached core point, expand the cluster through its neighbours. Include reachable border points without expanding through them.
+5. Repeat until all points have been visited.
+
+A point initially marked noise can later become a border point if it is reached from a core point. The initial noise label is therefore provisional.
+
+**(d) Density relationships**
+
+Point q is **directly density-reachable** from p if p is core and q is within ε of p. Point q is **density-reachable** from p if a chain of directly density-reachable steps connects p to q. These are not generally symmetric, because a border point may be reached from a core point but cannot expand the chain in reverse.
+
+Two points are **density-connected** if both are density-reachable from some common point. Density-connectedness is symmetric. For core points within the same density-connected component, reachability works in both directions.
+
+**(e) K-Means and DBSCAN**
 
 | Property | K-Means | DBSCAN |
 |---|---|---|
-| Shape | Compact, roughly spherical | Arbitrary density-connected shapes |
-| Number | Choose K | Emerges from ε and MinPts |
-| Outliers | Assigned to a centre | Can be labelled noise |
-| Unequal density | Often problematic | One global ε also struggles |
-| New points | Assign nearest centroid | No universal native predict rule; a chosen core-neighbour rule/extension is needed |
+| Cluster shape | Best for compact, roughly spherical groups | Can identify irregular connected shapes |
+| Number of clusters | K must be supplied | Emerges from ε, MinPts and the data |
+| Outliers | Assigned to a centroid | Can be labelled noise |
+| Varying density | Can struggle with unequal spreads and densities | A single global ε can also struggle with strongly varying densities |
+| New-point assignment | Assign to the nearest fitted centroid | Requires an explicit extension, such as a rule based on nearby fitted core points |
 
-**(f)** Hard clustering gives one cluster per point (or noise in DBSCAN). Soft clustering gives membership probabilities. A GMM models a weighted sum of Gaussian bell-shaped densities; posterior probabilities express relative membership. Winding GPS roads with glitches: **DBSCAN**. Two-genre viewer memberships: **GMM**. Five round groups and easy new-point assignment: **K-Means**.
+**(f) Hard clustering, soft clustering and GMM**
 
-**(g)** At ε=0.6, MinPts=3:
+Hard clustering assigns one membership to an observation; DBSCAN may instead label it noise. Soft clustering gives degrees or probabilities of membership in different groups.
 
-| Position | Neighbours including itself | Type |
+A Gaussian Mixture Model represents the data density as a weighted sum of Gaussian distributions. These distributions can overlap. For a new observation, posterior probabilities express how strongly it belongs to each component.
+
+Use **DBSCAN** for GPS pickups along winding roads with isolated glitches, because it can represent irregular shapes and noise. Use **GMM** for viewers who may belong to two genres and need percentage memberships. Use **K-Means** for five compact round groups when simple assignment of new points is required.
+
+**(g) One-dimensional DBSCAN example**
+
+At ε=0.6 and MinPts=3, count the point itself and include neighbours at exactly ε:
+
+| Position | Neighbour count | Type |
 |---:|---:|---|
 | 0 | 2 | Border |
 | 0.6 | 3 | Core |
@@ -711,7 +1808,9 @@ Library implementations may not support all categorical capabilities of the abst
 | 7.4 | 3 | Core |
 | 7.9 | 2 | Border |
 
-Clusters are {0,0.6,1.1,1.5} and {7.0,7.4,7.9}. With ε raised to 2.5, 4.0 neighbours only itself and 1.5, so it remains non-core but becomes **border**, attached to the left cluster because 1.5 is now core. It does not join the right cluster, whose nearest point is 3 units away.
+The clusters are **{0,0.6,1.1,1.5}** and **{7.0,7.4,7.9}**. Position 4.0 is noise.
+
+If ε increases to 2.5, position 4.0 has only itself and 1.5 in its neighbourhood, so it is still not core. However, 1.5 is now core and is exactly 2.5 units away. Therefore, **4.0 becomes a border point of the left cluster**. It does not connect to the right cluster, whose nearest point is 3 units away.
 
 # Worked Numericals
 
@@ -722,6 +1821,8 @@ Clusters are {0,0.6,1.1,1.5} and {7.0,7.4,7.9}. With ε raised to 2.5, 4.0 neigh
 ![N1 original question](assets/subjective_questions/N1_1.png)
 
 ### Answer
+
+**Method.** Use the minimum and maximum for Min-Max scaling, the population mean and standard deviation for standardisation, and the median and IQR for Robust scaling. Apply the same fitted values to every salary.
 
 Salaries: [20,25,30,35,40,200].
 
@@ -747,6 +1848,8 @@ Salaries: [20,25,30,35,40,200].
 ![N2 original question](assets/subjective_questions/N2_1.png)
 
 ### Answer
+
+**Method.** Fit the OLS line using centred sums, then evaluate every metric from the same residuals. Stipends and absolute prediction errors are measured in thousand rupees.
 
 **(a)** x̄=37.5/5=**7.5**; ȳ=240/5=**48**.
 
@@ -788,6 +1891,8 @@ Residual sum=−5+6+4−8+3=**0**, as expected for training OLS with an intercep
 
 ### Answer
 
+**Method.** Include a column of ones for the intercept. Form the normal equations, solve for the three coefficients, and verify the solution by substituting it into all four observations.
+
 **(a)** Include the intercept:
 
 ```text
@@ -817,6 +1922,8 @@ Subtracting the second from third gives θ2−θ1=1. Substituting into the first
 
 ### Answer
 
+**Method.** Use the gradient of the stated half-squared loss. For each update, compute both gradient components from the current old parameter vector and then update them simultaneously.
+
 Per-sample gradient is **(r,rx)**, where r=θ0+θ1x−y. Average these within each batch; α=0.1.
 
 **(a) BGD:** at θ=(0,0), r=[−3,−5,−7]. Mean gradient=`(−15/3,−34/3)=(−5,−11.3333)`. New **θ=(0.5,1.1333)**.
@@ -841,6 +1948,8 @@ Per-sample gradient is **(r,rx)**, where r=θ0+θ1x−y. Average these within ea
 
 ### Answer
 
+**Method.** Take the mean and population variance of the five fitted predictions. Bias is the mean prediction minus the stated true value; expected test MSE is bias squared plus model variance plus noise variance.
+
 Treat the five listed fitted predictions as equally likely training outcomes; divide variance by 5.
 
 **(a)** A: mean=(8+9+10+11+12)/5=10; true value10; bias=0; bias²=0; variance=(4+1+0+1+4)/5=**2**.
@@ -858,6 +1967,8 @@ B: mean=(6.5+7+7.5+7+7)/5=7; true value9; bias=−2; bias²=4; variance=(0.25+0+
 ![N6 original question](assets/subjective_questions/N6_1.png)
 
 ### Answer
+
+**Method.** The rows are actual classes and the columns are predicted classes. Build a separate class-versus-rest table for each class before calculating precision, recall and F1.
 
 **(a)** Correct=40+30+23=93. **Accuracy=93/120=0.775=77.5%**.
 
@@ -882,6 +1993,8 @@ Each binary matrix is `[[TP,FN],[FP,TN]]` when rows/columns are ordered positive
 ![N7 original question](assets/subjective_questions/N7_1.png)
 
 ### Answer
+
+**Method.** Centre the observations, divide cross-products by n−1 to obtain the sample covariance, and choose the unit eigenvector with the largest eigenvalue. Add the mean back during reconstruction.
 
 **(a)** Mean **μ=(5,5)**. Centred rows:
 
@@ -917,6 +2030,8 @@ Xc = [[−3,−3],
 
 ### Answer
 
+**Method.** Centre x and y to calculate Sxx and Sxy. With an unpenalised intercept, recover the intercept as ȳ−m x̄ after finding each penalised slope.
+
 **Source clarification:** N8(b) says “fill the table below”, but the question page omits that table. The numerical key supplies λ values **0,5,10,20,40**, used here. To reproduce it, use **half-SSE + (λ/2)m²** for Ridge and **half-SSE + λ|m|** for Lasso, with unpenalised intercept.
 
 **(a)** x̄=3, ȳ=7. Centred x=[−2,−1,0,1,2]; centred y=[−4,−3,1,2,4].
@@ -947,6 +2062,8 @@ OLS slope=**2.1**; intercept=7−2.1×3=**0.7**. **ŷ=0.7+2.1x**.
 
 ### Answer
 
+**Method.** For forecasting, replace unknown future shocks by their conditional mean, zero. In a multi-step AR forecast, reuse the previous forecast whenever the actual future value is unavailable.
+
 **(a)** First differences: **[3,4,3,6,4]**. Second differences: **[1,−1,3,−2]**.
 
 **(b)** Month7 forecast=`4+0.6(70)+0.3(66)=65.8`. Month8 forecast uses the forecast for month7: `4+0.6(65.8)+0.3(70)=64.48`.
@@ -966,6 +2083,8 @@ This uses the whole-series-mean ACF convention, as in the supplied key. Pearson 
 ![N10 original question](assets/subjective_questions/N10_1.png)
 
 ### Answer
+
+**Method.** Calculate the linear scores first, convert them to probabilities with the sigmoid, and use those same probabilities in BCE and the mean gradient. Do not round intermediate probabilities.
 
 **(a)** Score `z=−3+0.8x1+0.5x2`; `p=1/(1+e^(−z))`.
 
@@ -999,6 +2118,8 @@ Update β_new=β−0.5g gives **(−3.0143938,0.3869500,0.2934750)**. Keep full 
 ![N11 original question](assets/subjective_questions/N11_1.png)
 
 ### Answer
+
+**Method.** Count the class frequencies at the root and in each child. Weight child entropy or Gini by the number of observations in that child; an unweighted average is only correct for equally sized children.
 
 There are **6 Yes and 4 No**. Sunny has 1 Yes/3 No; Overcast 3 Yes/0 No; Rain 2 Yes/1 No. Windy=No has 5 Yes/1 No; Windy=Yes has 1 Yes/3 No.
 
@@ -1035,6 +2156,8 @@ Example for Sunny: `(4/10)(0.375)+(6/10)(10/36)=0.316667`. **CART ties Sunny-ver
 
 ### Answer
 
+**Method.** For each candidate threshold, use the target mean on each side and calculate the total child SSE. The pruning part uses the separate risk values supplied in its table, not the raw SSE values.
+
 **(a)** Root mean=(40+42+47+70+72+77)/6=**58**. Root SSE=`324+256+121+144+196+361=1402`.
 
 **(b)** At each threshold, predict the mean on each side and sum squared residuals.
@@ -1070,6 +2193,8 @@ Choose **T4 at 0.02**, **T2 at 0.05**.
 
 ### Answer
 
+**Method.** Hard voting combines predicted labels, while soft voting combines probabilities. In OOB evaluation, a row can be scored only using trees that did not train on that row.
+
 **(a)** Individual hard predictions at0.5: [1,0,0], so **hard vote=0**. Average probability=(0.90+0.40+0.45)/3=0.583333, so **soft vote=1**.
 
 **(b)** For n=10 replacement draws, omission probability=(9/10)¹⁰=**0.348678**. Expected inclusion fraction is 1−that=65.1322%.
@@ -1094,6 +2219,8 @@ Choose **T4 at 0.02**, **T2 at 0.05**.
 ![N14 original question](assets/subjective_questions/N14_1.png)
 
 ### Answer
+
+**Method.** For regression, start from the target mean and fit each tree to the current residuals. For classification, work in log-odds scores and use the stated second-order leaf corrections before applying the learning rate.
 
 **(a)** Regression mean **F0=11**, with residuals **[−7,−5,−3,3,5,7]**. MSE0=(49+25+9+9+25+49)/6=**27.6667**.
 
@@ -1122,6 +2249,8 @@ New probabilities: **left≈0.14613; right≈0.71123**. These corrections use th
 ![N15 original question](assets/subjective_questions/N15_1.png)
 
 ### Answer
+
+**Method.** Use Euclidean distance for assignments and silhouette, but squared Euclidean distance for WCSS. In DBSCAN, include the point itself when counting neighbours and include distances exactly equal to ε.
 
 **(a)** Start μ1=A=(1,1), μ2=B=(2,1). Compare squared Euclidean distances for assignments.
 
