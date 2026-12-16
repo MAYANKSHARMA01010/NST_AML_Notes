@@ -49,6 +49,7 @@ AML/
 │   ├── 08_Polynomial_Regression_and_Assumptions.md
 │   └── 09_Bias_Variance_and_Tradeoff.md
 ├── 02_Worksheets/                     # Theoretical & practical worksheets (Lectures 00 to 21)
+│   ├── Filled/                        # Filled worksheets for Lectures 00–21
 │   ├── Worksheet_00_Foundations_From_Code_to_Learning.pdf
 │   ├── Worksheet_01_ML_Project_Lifecycle_EDA_and_Preprocessing.pdf
 │   ├── Worksheet_02_ML_Project_Lifecycle_Feature_Engineering_and_Evaluation.pdf
@@ -244,6 +245,7 @@ AML/
 │           ├── .ipynb_checkpoints/
 │           └── Lab_20_AML_Lab_KMeans_Clustering_Student_TODO.ipynb
 ├── 05_Exam_Prep/                      # End-Semester exam pattern & practice question banks
+│   ├── AML_End_Sem_Pattern_and_Syllabus.pdf
 │   ├── AML_Practice_MCQs.pdf          # 50-question MCQ bank (Student Copy)
 │   ├── AML_Practice_Subjective.pdf    # Lectures 0–21: 29 subjective Qs + 15 numericals + key
 │   └── endsem.txt                     # Official End-Semester paper pattern & prep guidelines
@@ -253,6 +255,8 @@ AML/
 ---
 
 ## Course Module Map
+
+[Filled lecture worksheets (00–21)](02_Worksheets/Filled/)
 
 > 📖 **Master Syllabus:** See [All Worksheets Topics, Subtopics & Key Messages](docs/00_All_Worksheets_Topics_and_Key_Messages.md) for a complete structured summary of every worksheet (Lectures 00–21).
 
@@ -521,6 +525,7 @@ AML/
 
 | Resource | File | Description |
 | :--- | :--- | :--- |
+| **End-Semester Pattern & Syllabus** | [AML_End_Sem_Pattern_and_Syllabus.pdf](05_Exam_Prep/AML_End_Sem_Pattern_and_Syllabus.pdf) | Exam format and syllabus |
 | **Exam Pattern & Guidelines** | [endsem.txt](05_Exam_Prep/endsem.txt) | Official paper pattern (MCQs, True/False, Match, Very Short Answer, Numericals, Derivations) & weightage notes |
 | **MCQ Question Bank** | [AML_Practice_MCQs.pdf](05_Exam_Prep/AML_Practice_MCQs.pdf) | 50-question Student Copy MCQ bank covering concepts, math, and code-reasoning outputs |
 | **Subjective & Numerical Bank** | [AML_Practice_Subjective.pdf](05_Exam_Prep/AML_Practice_Subjective.pdf) | Lectures 0–21 bank: 29 subjective questions (Parts A–D), 15 numerical problems (N1–N15), and Numerical Answer Key |
