@@ -13,14 +13,12 @@ All materials are categorized into dedicated folders and cross-referenced module
 
 ## Past AML Quizzes
 
-All **2 quizzes / 54 questions** listed in the AML portal's Quiz Contests tab were archived on **11 December 2026**. Each archive includes the original question order, options, tables and figures, a quick answer key, and explanations. Added study clarifications are labelled separately from the portal explanations.
+All **2 quizzes / 54 questions** listed in the AML portal's Quiz Contests tab are compiled as formatted solution PDFs with quick answer keys, topic revision indices, original figures, portal explanations, and study clarifications:
 
-| Quiz | Date | Questions | PDF | Editable notes |
-| :--- | :--- | ---: | :--- | :--- |
-| Contest 1 - 2024 Batch | 25 September 2026 | 30 | [Solutions PDF](05_Exam_Prep/Past_Assessments/Contest_01_2026_Quiz_Solutions.pdf) | [Markdown](05_Exam_Prep/Past_Assessments/Contest_01_2026_Quiz_Solutions.md) |
-| Mid-Semester Part 2 - MCQs + Puzzles | 15 October 2026 | 24 | [Solutions PDF](05_Exam_Prep/Past_Assessments/Mid_Sem_2026_Quiz_Solutions.pdf) | [Markdown](05_Exam_Prep/Past_Assessments/Mid_Sem_2026_Quiz_Solutions.md) |
-
-See the [quiz archive index](05_Exam_Prep/Past_Assessments/README.md) for topic references and source details. This archive covers quizzes only.
+| Quiz | Date | Questions | Solutions PDF |
+| :--- | :--- | ---: | :--- |
+| Contest 1 - 2024 Batch | 25 September 2026 | 30 | [Contest_01_2026_Quiz_Solutions.pdf](05_Exam_Prep/Past_Assessments/Contest_01_2026_Quiz_Solutions.pdf) |
+| Mid-Semester Part 2 - MCQs + Puzzles | 15 October 2026 | 24 | [Mid_Sem_2026_Quiz_Solutions.pdf](05_Exam_Prep/Past_Assessments/Mid_Sem_2026_Quiz_Solutions.pdf) |
 
 ---
 
@@ -244,11 +242,17 @@ AML/
 │       └── solved/                    # Ready to solve in Jupyter with tracking
 │           ├── .ipynb_checkpoints/
 │           └── Lab_20_AML_Lab_KMeans_Clustering_Student_TODO.ipynb
-├── 05_Exam_Prep/                      # End-Semester exam pattern & practice question banks
+├── 05_Exam_Prep/                      # End-Semester exam pattern, study guides & question banks
 │   ├── AML_End_Sem_Pattern_and_Syllabus.pdf
+│   ├── AML_From_Zero_Written_Exam_Guide.pdf
 │   ├── AML_Practice_MCQs.pdf          # 50-question MCQ bank (Student Copy)
+│   ├── AML_Practice_MCQs_Solutions.pdf
 │   ├── AML_Practice_Subjective.pdf    # Lectures 0–21: 29 subjective Qs + 15 numericals + key
-│   └── endsem.txt                     # Official End-Semester paper pattern & prep guidelines
+│   ├── AML_Practice_Subjective_Solutions.pdf
+│   ├── endsem.txt                     # Official End-Semester paper pattern & prep guidelines
+│   └── Past_Assessments/
+│       ├── Contest_01_2026_Quiz_Solutions.pdf
+│       └── Mid_Sem_2026_Quiz_Solutions.pdf
 └── .upstream/                         # Hidden git mirror for aml_lab (used by sync_labs.sh)
 ```
 
@@ -525,10 +529,15 @@ AML/
 
 | Resource | File | Description |
 | :--- | :--- | :--- |
-| **End-Semester Pattern & Syllabus** | [AML_End_Sem_Pattern_and_Syllabus.pdf](05_Exam_Prep/AML_End_Sem_Pattern_and_Syllabus.pdf) | Exam format and syllabus |
-| **Exam Pattern & Guidelines** | [endsem.txt](05_Exam_Prep/endsem.txt) | Official paper pattern (MCQs, True/False, Match, Very Short Answer, Numericals, Derivations) & weightage notes |
-| **MCQ Question Bank** | [AML_Practice_MCQs.pdf](05_Exam_Prep/AML_Practice_MCQs.pdf) | 50-question Student Copy MCQ bank covering concepts, math, and code-reasoning outputs |
-| **Subjective & Numerical Bank** | [AML_Practice_Subjective.pdf](05_Exam_Prep/AML_Practice_Subjective.pdf) | Lectures 0–21 bank: 29 subjective questions (Parts A–D), 15 numerical problems (N1–N15), and Numerical Answer Key |
+| **End-Semester Pattern & Syllabus** | [AML_End_Sem_Pattern_and_Syllabus.pdf](05_Exam_Prep/AML_End_Sem_Pattern_and_Syllabus.pdf) | Official exam format, mark distribution, and 21-topic syllabus |
+| **Exam Pattern & Guidelines** | [endsem.txt](05_Exam_Prep/endsem.txt) | Course announcement covering written format & post-Mid-Sem weightage |
+| **Written Exam Study Guide** | [AML_From_Zero_Written_Exam_Guide.pdf](05_Exam_Prep/AML_From_Zero_Written_Exam_Guide.pdf) | Rapid 00–21 concept review, formulas, Try/Answer drills, and written rehearsal |
+| **MCQ Question Bank** | [AML_Practice_MCQs.pdf](05_Exam_Prep/AML_Practice_MCQs.pdf) | 50-question Student Copy MCQ bank covering concepts, math, and code reasoning |
+| **MCQ Complete Solutions** | [AML_Practice_MCQs_Solutions.pdf](05_Exam_Prep/AML_Practice_MCQs_Solutions.pdf) | Quick answer key, worksheet map, and worked explanations for Q1–Q50 |
+| **Subjective & Numerical Bank** | [AML_Practice_Subjective.pdf](05_Exam_Prep/AML_Practice_Subjective.pdf) | Lectures 0–21 bank: 29 subjective questions (Parts A–D), 15 numericals (N1–N15), and key |
+| **Subjective & Numerical Solutions** | [AML_Practice_Subjective_Solutions.pdf](05_Exam_Prep/AML_Practice_Subjective_Solutions.pdf) | Worksheet map, original question figures, diagrams, derivations, and worked answers |
+| **Contest 1 Quiz Solutions** | [Contest_01_2026_Quiz_Solutions.pdf](05_Exam_Prep/Past_Assessments/Contest_01_2026_Quiz_Solutions.pdf) | 30 questions with quick key, topic index, figures, and explanations |
+| **Mid-Semester Quiz Solutions** | [Mid_Sem_2026_Quiz_Solutions.pdf](05_Exam_Prep/Past_Assessments/Mid_Sem_2026_Quiz_Solutions.pdf) | 24 questions with quick key, topic index, figures, and explanations |
 
 ---
 
